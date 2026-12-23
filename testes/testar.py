@@ -43,7 +43,7 @@ def gera(g):
 def le(g,cod):
     g.goto('about:blank');g.goto('http://127.0.0.1:8123/#'+cod);g.wait_for_timeout(700)
     return g.evaluate("""()=>({tema:document.documentElement.dataset.tema,read:document.getElementById('read').className,folha:document.getElementById('folha').innerText,env:document.getElementById('envpx').getAttribute('fill'),cera:document.getElementById('sealpx').getAttribute('fill'),cena:[...document.querySelectorAll('#scene button:not([hidden])')].map(b=>b.id).filter(x=>x&&!['go','ler-direto'].includes(x)).join(),dica:document.getElementById('hint').textContent,visivel:!document.getElementById('scene').hidden})""")
-ALL=K+N+['aniversario','veraopassado','recomeco','correioelegante','depoisdachuva','cartasguardadas','jardimsecreto','cerrado','cafecombolo','amorverao','folhas','neve','fadas','gnomos','espacial','fogueira','rio','chuvatriste','pampadia','pampanoite','pantanaldia','pantanalnoite','amazoniadia','amazonianoite','aries','touro','gemeos','cancer','leao','virgem','libra','escorpiao','sagitario','capricornio','aquario','peixes','sitio','correios','primavera']
+ALL=K+N+['anonovo','aniversario','veraopassado','recomeco','correioelegante','depoisdachuva','cartasguardadas','jardimsecreto','cerrado','cafecombolo','amorverao','folhas','neve','fadas','gnomos','espacial','fogueira','rio','chuvatriste','pampadia','pampanoite','pantanaldia','pantanalnoite','amazoniadia','amazonianoite','aries','touro','gemeos','cancer','leao','virgem','libra','escorpiao','sagitario','capricornio','aquario','peixes','sitio','correios','primavera']
 def fecha(g): g.evaluate("[...document.querySelectorAll('.back-ed')].find(b=>b.textContent.includes('edição')).click()")
 with sync_playwright() as p:
     srv.shutdown();srv.server_close()
@@ -64,7 +64,11 @@ with sync_playwright() as p:
         c=gera(g);res=g.inner_text('#resumo');d=le(g,c);comp.append(len(c));falhas+=[] if d['tema']==k else [k];print(k,len(c),d['tema']==k,d['cena'],d['read'],'|',res)
     falhas+=g.erros
     print('erros',g.erros,'maior link',max(comp))
-    g.goto('http://127.0.0.1:8123/temas');g.wait_for_timeout(700);print('cartões',g.evaluate("document.querySelectorAll('.cartao').length"),'avisos',g.evaluate("document.querySelectorAll('.cartao .aviso').length"));b.close()
+    g.goto('http://127.0.0.1:8123/temas');g.wait_for_timeout(700);print('cartões',g.evaluate("document.querySelectorAll('.cartao').length"),'avisos',g.evaluate("document.querySelectorAll('.cartao .aviso').length"))
+    # o carimbo da biblioteca mostra a data em dd/mm/aaaa quando consegue entender o que foi escrito
+    for escrita,curta in (('23 de dezembro de 2026','23/12/2026'),('1º de maio de 2027','01/05/2027'),('3/1/27','03/01/2027'),('2026-12-23','23/12/2026'),('Natal de 2026','Natal de 2026'),('','')):
+        if g.evaluate('dataCurta',escrita)!=curta: falhas.append('data '+escrita)
+    b.close()
     b,g=abre(p,reduced_motion='reduce')
     for k in ALL+['noite','receita','orgulho','romance']:
         tema(g,k,para='Ana',assinatura='G');g.evaluate("document.getElementById('ver').click()");g.wait_for_timeout(100);g.evaluate("document.getElementById('go').click()")

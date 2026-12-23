@@ -6,6 +6,38 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v21 · 23/12/2026
+
+### Novidades
+
+- **Café com bolo** tem animação própria: o bolo vira um gato, que se levanta, anda e mostra a carta que estava embaixo dele. As cartas já enviadas continuam com a animação antiga.
+
+### Mudanças
+
+- O tema **Biblioteca** passou para a categoria Passeios. O carimbo do papel diz "Biblioteca Carta Animada" e mostra a data no formato dd/mm/aaaa.
+
+### Correções
+
+- **Entrega da Matilde:** em telas largas, uma segunda Matilde aparecia parada à direita. Agora ela pula da moita, deixa a carta, volta para o esconderijo e espia.
+
+### Bastidores
+
+- A montagem de teste da Cloudflare, que falhava em toda branch, tem agora a configuração que faltava.
+
+## v20 · 23/12/2026
+
+### Novidades
+
+- Tema **Ano-novo**, na categoria Festas: numa laje à noite, a rolha voa, os fogos estouram e a carta desce do maior deles, entre confetes. Vem com papel, carimbo e animação próprios.
+
+### Correções
+
+- Na página de temas, depois da prévia da animação, a página volta ao tema em que a pessoa tocou, e não ao começo da lista. Vale para o botão "Voltar aos temas" e para o voltar do navegador.
+
+### Bastidores
+
+- Teste automático da volta ao tema (`testes/volta.py`).
+
 ## v19 · 23/12/2026
 
 ### Acessibilidade
