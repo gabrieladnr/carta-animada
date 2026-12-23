@@ -6,6 +6,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v21 · 23/12/2026
+
+### Novidades
+
+- **Café com bolo** tem animação própria: o bolo vira um gato, que se levanta, anda e mostra a carta que estava embaixo dele. As cartas já enviadas continuam com a animação antiga.
+
+### Mudanças
+
+- O tema **Biblioteca** passou para a categoria Passeios. O carimbo do papel diz "Biblioteca Carta Animada" e mostra a data no formato dd/mm/aaaa.
+
+### Correções
+
+- **Entrega da Matilde:** em telas largas, uma segunda Matilde aparecia parada à direita. Agora ela pula da moita, deixa a carta, volta para o esconderijo e espia.
+
 ## v20 · 23/12/2026
 
 ### Novidades

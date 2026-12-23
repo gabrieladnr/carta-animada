@@ -181,7 +181,7 @@ const CENAS = {
       const F = {A:matilde(true), Z:matilde(false), B:matilde(true, true)};
       return fundo + `<clipPath id="cs-corte"><rect x="-60" y="-30" width="200" height="58"/></clipPath><g clip-path="url(#cs-corte)">${sprite('cs-mat', 31, 32, F, PX.matildeCores)}</g>`
         + chao + grupo('cs-moita', 20, 13, bitmap(m.rows, {v:'#5f9150', V:'#8cbc6c', s:'#44713f', f:'#d98c8c', F:'#f6c2bc', o:'#23402a'}, 0, 0))
-        + sprite('cs-mat2', 100, 6, F, PX.matildeCores) + cartinha(0, 0, true);
+        + `<g id="cs-frente" visibility="hidden">${sprite('cs-mat2', 44, 8, F, PX.matildeCores)}</g>` + cartinha(0, 0, true);
     },
     async abrir({ok, T, brilho, ciclo}){
       const a = $('cs-mat'), b = $('cs-mat2'), m = $('cs-moita'), e = $('cs-env');
@@ -192,23 +192,21 @@ const CENAS = {
       await ok(anim(a, [{transform:T(31,8)},{transform:T(31,2)}], {duration:350, easing:'steps(4)'})); await wait(350);
       a.dataset.f = 'Z'; await wait(130); a.dataset.f = 'A'; await wait(300);
       treme(); await ok(anim(a, [{transform:T(31,2)},{transform:T(31,32)}], {duration:280, easing:'steps(5)'}));
-      /* sai pulando com a carta, por cima da moita */
-      const pulo = async (x0, y0, x1, y1, alto, ms, leva) => {
-        b.dataset.f = 'B';
-        const k = [{transform:T(x0, y0)},{transform:T((x0 + x1)/2, Math.min(y0, y1) - alto), offset:.5},{transform:T(x1, y1)}];
-        if (leva) anim(e, k.map(q => ({...q, transform:q.transform + ' translate(5px,15px)'})), {duration:ms, easing:'steps(8)'});
-        await ok(anim(b, k, {duration:ms, easing:'steps(8)'})); b.dataset.f = 'A';
-      };
-      e.setAttribute('visibility', 'visible');
-      await pulo(38, 14, 56, 7, 9, 420, true); await wait(320);
-      b.dataset.f = 'Z'; await wait(130); b.dataset.f = 'A';
-      /* põe a carta no chão e foge */
-      await ok(anim(e, [{transform:T(61,22)},{transform:T(61,24)}], {duration:200, easing:'steps(2)'})); await wait(220);
-      await pulo(56, 7, 76, 7, 6, 300); await pulo(76, 7, 100, 7, 6, 300); await pulo(100, 7, 190, 7, 6, 420);
-      /* e volta para espiar */
-      await wait(250); treme();
-      await ok(anim(a, [{transform:T(24,32)},{transform:T(24,3)}], {duration:420, easing:'steps(6)'}));
-      brilho(64, 26, ['#e8b98a','#f3e8d4','#d98c8c','#7fa065']); await wait(420);
+      /* pula por cima da moita com a carta: sobe por trás e desce pela frente */
+      const frente = v => { $('cs-frente').setAttribute('visibility', v ? 'visible' : 'hidden'); };
+      const salto = (el, x0, y0, x1, y1, ms, easing) => anim(el, [{transform:T(x0, y0)},{transform:T(x1, y1)}], {duration:ms, easing});
+      a.dataset.f = 'B'; await ok(salto(a, 31, 26, 38, -7, 260, 'cubic-bezier(.2,.6,.5,1)'));
+      b.dataset.f = 'B'; anim(b, [{transform:T(38,-7)},{transform:T(38,-7)}], {duration:1}); frente(true); anim(a, [{transform:T(31,32)},{transform:T(31,32)}], {duration:1});
+      e.setAttribute('visibility', 'visible'); salto(e, 43, 8, 49, 23, 260, 'cubic-bezier(.5,0,.8,.5)');
+      await ok(salto(b, 38, -7, 44, 8, 260, 'cubic-bezier(.5,0,.8,.5)')); b.dataset.f = 'A'; treme(); await wait(420);
+      b.dataset.f = 'Z'; await wait(130); b.dataset.f = 'A'; await wait(250);
+      /* deixa a carta no chão e volta para o esconderijo */
+      await ok(anim(e, [{transform:T(49,23)},{transform:T(49,25)}], {duration:200, easing:'steps(2)'})); await wait(250);
+      b.dataset.f = 'B'; await ok(salto(b, 44, 8, 38, -7, 260, 'cubic-bezier(.2,.6,.5,1)'));
+      a.dataset.f = 'B'; frente(false); await ok(salto(a, 38, -7, 31, 32, 300, 'cubic-bezier(.5,0,.8,.5)')); treme(); a.dataset.f = 'A'; await wait(350);
+      /* e espia para ver se você achou */
+      await ok(anim(a, [{transform:T(31,32)},{transform:T(31,1)}], {duration:420, easing:'steps(6)'}));
+      brilho(54, 26, ['#e8b98a','#f3e8d4','#d98c8c','#7fa065']); await wait(420);
       a.dataset.f = 'Z'; await wait(130); a.dataset.f = 'A'; await wait(150);
     }
   },

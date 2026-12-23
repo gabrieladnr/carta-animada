@@ -2,7 +2,7 @@
 
 Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo modelo do Sítio Tapiti. As notas são uma leitura de quem cuida do site; as medidas são feitas por programa.
 
-**Última avaliação:** 23/12/2026 (v20) · **Nota média:** 3,4 de 5 ("definido")
+**Última avaliação:** 23/12/2026 (v21) · **Nota média:** 3,4 de 5 ("definido")
 
 ## Escala
 
@@ -34,12 +34,12 @@ Medidas de 23/12/2026, feitas por `testes/medir.py`.
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página, sem compressão | 808 KB | até 1.000 KB |
-| Peso da página, comprimida (gzip) | 214 KB | até 300 KB |
+| Peso da página, sem compressão | 815 KB | até 1.000 KB |
+| Peso da página, comprimida (gzip) | 217 KB | até 300 KB |
 | Primeira pintura, processador 4× mais lento, sem contar as fontes | 0,1 s | até 1,8 s |
-| Elementos em `/` | 14.474 | até 5.000 ⚠️ |
-| Elementos em `/escrever` | 14.474 | até 5.000 ⚠️ |
-| Elementos em `/temas` | 69.268 | até 20.000 ⚠️ |
+| Elementos em `/` | 14.476 | até 5.000 ⚠️ |
+| Elementos em `/escrever` | 14.476 | até 5.000 ⚠️ |
+| Elementos em `/temas` | 69.270 | até 20.000 ⚠️ |
 | Telas sem título principal (`<h1>`) único | 0 | até 0 |
 | Temas disponíveis | 70 | — |
 <!-- medidas:fim -->
@@ -79,3 +79,4 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 23/12/2026 | v19 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 23/12/2026 | v20 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
+| 23/12/2026 | v21 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |

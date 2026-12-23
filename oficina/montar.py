@@ -27,6 +27,7 @@ A=[["cafe","Café na varanda"],["broto","Broto crescendo"],["matilde","Matilde n
 E=[["bolso","Bolso de biblioteca","#cfae7c"],["estacao","Carimbo de estação","#efe3c6"]]
 exec(open('zodiaco.py',encoding='utf-8').read());P+=ZP;D+=ZD;A+=ZA
 exec(open('anonovo.py',encoding='utf-8').read())
+A+=[["gatobolo","Bolo que vira gato"]]
 lista('PAPEIS',P);lista('ENVS',E);lista('ANIMS',A)
 m=re.search(r'^const DESENHOS = .*$',s,re.M)[0]
 troca(m,m.replace('["liso"',','.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in D)+',["liso"'))
@@ -188,7 +189,7 @@ troca("{transform:'translate(8%,-60%) rotate(-10deg)', offset:.25},{transform:'t
 troca("{duration:1500, easing:'cubic-bezier(.5,0,.8,.6)'}","{duration:1150, easing:'cubic-bezier(.3,.1,.8,.7)'}")
 # --- cena: botão, desenho e abertura
 troca('  <button class="go" id="go">','  <!-- Cenas de jardim e bioma: um botão só para todas (veja CENAS no script) -->\n  <button class="gato cena" id="cena-sitio" hidden><svg viewBox="0 0 80 32" aria-hidden="true" id="sv-cena-sitio"></svg></button>\n  <button class="go" id="go">')
-troca('/* Monta a folha da carta (papel,',open('cenas/1-jardim-e-biomas.js',encoding='utf-8').read().replace('/* Mostra e desenha a cena',open('cenas/2-biblioteca-cinema-trem-bruxa.js',encoding='utf-8').read()+open('cenas/3-aniversario-verao-recomeco.js',encoding='utf-8').read()+open('cenas/4-estacoes-carteiro-magia.js',encoding='utf-8').read()+open('cenas/5-chuva-triste.js',encoding='utf-8').read()+open('cenas/6-gato-e-lobo-no-cerrado.js',encoding='utf-8').read()+open('cenas/7-pampa-pantanal-amazonia.js',encoding='utf-8').read()+open('cenas/8-zodiaco.js',encoding='utf-8').read()+open('cenas/9-ano-novo.js',encoding='utf-8').read()+'/* Mostra e desenha a cena')+'\n/* Monta a folha da carta (papel,')
+troca('/* Monta a folha da carta (papel,',open('cenas/1-jardim-e-biomas.js',encoding='utf-8').read().replace('/* Mostra e desenha a cena',open('cenas/2-biblioteca-cinema-trem-bruxa.js',encoding='utf-8').read()+open('cenas/3-aniversario-verao-recomeco.js',encoding='utf-8').read()+open('cenas/4-estacoes-carteiro-magia.js',encoding='utf-8').read()+open('cenas/5-chuva-triste.js',encoding='utf-8').read()+open('cenas/6-gato-e-lobo-no-cerrado.js',encoding='utf-8').read()+open('cenas/7-pampa-pantanal-amazonia.js',encoding='utf-8').read()+open('cenas/8-zodiaco.js',encoding='utf-8').read()+open('cenas/9-ano-novo.js',encoding='utf-8').read()+open('cenas/10-cafe-com-bolo.js',encoding='utf-8').read()+'/* Mostra e desenha a cena')+'\n/* Monta a folha da carta (papel,')
 troca("desenharNoel(); desenharVaral();\n  $('envpx')","desenharNoel(); desenharVaral(); desenharCenaSitio();\n  $('envpx')")
 troca("desenharAriranha(); desenharGatas();\n  aplicarTema();","desenharAriranha(); desenharGatas(); desenharCenaSitio();\n  aplicarTema();")
 troca("  if (C.anim === 'panela') {\n    await ok(","  if (CENAS[C.anim]) {\n    env = await abrirCenaSitio({ok, T, ciclo});\n  } else if (C.anim === 'panela') {\n    await ok(")
@@ -204,7 +205,7 @@ troca("  f += `<rect x=\"1\" y=\"29\" width=\"46\"","""  if (d.bolso) {
     f += `<g opacity=".7">${bitmap(q.rows, {c:d.postal}, 0, 0)}</g>`;
   }
 """+"  f += `<rect x=\"1\" y=\"29\" width=\"46\"")
-troca("  a.style.color = tinta &&","  /* o papel Ficha de biblioteca traz um carimbo com a data da carta */\n  if (c.papel === 'ficha') a.dataset.carimbo = c.data || '';\n  a.style.color = tinta &&")
+troca("  a.style.color = tinta &&","  /* o papel Ficha de biblioteca traz um carimbo com a data da carta */\n  if (c.papel === 'ficha') a.dataset.carimbo = dataCurta(c.data || '');\n  a.style.color = tinta &&")
 troca("'Tema '+NOME(C.tema), NOME(C.anim)]","'Tema '+TEMAS.find(t=>t[0]===C.tema)[1], ANIMS.find(t=>t[0]===C.anim)[1]]")
 # --- papéis
 def svg(w,h,rs):
@@ -362,7 +363,7 @@ for g in range(9):
         x,y=gx+rf.randrange(-7,8),gy+rf.randrange(-7,8);q=rf.choice([1,1,1,2]);ferr.append((max(0,x),max(0,y),q,q,'#a8703a',rf.choice([.22,.3,.38])))
 extra='''
 .p-ficha .sheet{background-color:var(--paper);background-image:linear-gradient(#b8463f,#b8463f),linear-gradient(#b8463f,#b8463f);background-repeat:no-repeat;background-size:100%% 2px,100%% 1px;background-position:0 22px,0 27px;padding-top:max(48px,min(7vw,64px));padding-bottom:104px}
-.p-ficha .sheet::before{content:"BIBLIOTECA\\A DEVOLVER COM CARINHO\\A" attr(data-carimbo);white-space:pre;position:absolute;left:clamp(16px,5vw,40px);bottom:26px;padding:6px 10px;border:2px solid #9a3b3b;outline:1px solid #9a3b3b;outline-offset:2px;color:#9a3b3b;font:700 11px/1.45 "Courier Prime","Courier New",monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;transform:rotate(-5deg);opacity:.85}
+.p-ficha .sheet::before{content:"BIBLIOTECA\\A CARTA ANIMADA\\A" attr(data-carimbo);white-space:pre;position:absolute;left:clamp(16px,5vw,40px);bottom:26px;padding:6px 10px;border:2px solid #9a3b3b;outline:1px solid #9a3b3b;outline-offset:2px;color:#9a3b3b;font:700 11px/1.45 "Courier Prime","Courier New",monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;transform:rotate(-5deg);opacity:.85}
 /* Ingresso: os furinhos são recortes de verdade (mask), nos dois lados */
 .p-ingresso .sheet{background-image:repeating-linear-gradient(90deg,#c98f3a 0 6px,transparent 6px 12px);background-size:calc(100%% - 72px) 2px;background-repeat:no-repeat;background-position:36px 52px;padding-top:80px;-webkit-mask:radial-gradient(circle at 0 50%%,#0000 7px,#000 7.5px) left top/51%% 26px repeat-y,radial-gradient(circle at 100%% 50%%,#0000 7px,#000 7.5px) right top/51%% 26px repeat-y;mask:radial-gradient(circle at 0 50%%,#0000 7px,#000 7.5px) left top/51%% 26px repeat-y,radial-gradient(circle at 100%% 50%%,#0000 7px,#000 7.5px) right top/51%% 26px repeat-y}
 .p-ingresso .sheet::before{content:"★ INGRESSO · VALE UMA CARTA ★";position:absolute;left:0;right:0;top:20px;text-align:center;color:#7c1526;font:700 clamp(11px,3vw,14px)/1.4 "Courier Prime","Courier New",monospace;letter-spacing:.08em}
@@ -432,6 +433,7 @@ exec(open('ajustes/2-nome-e-saudacao.py',encoding='utf-8').read())
 exec(open('ajustes/3-celular-e-rodape.py',encoding='utf-8').read())
 exec(open('ajustes/4-contraste.py',encoding='utf-8').read())
 exec(open('ajustes/5-volta-ao-tema.py',encoding='utf-8').read())
+exec(open('ajustes/6-cafe-e-biblioteca.py',encoding='utf-8').read())
 # --- hash da CSP: precisa bater com o script novo
 i=s.rindex('<script>')+8;j=s.rindex('</script>')
 h=base64.b64encode(hashlib.sha256(s[i:j].encode()).digest()).decode()

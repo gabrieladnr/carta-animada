@@ -44,6 +44,7 @@ Dentro de `site/`:
 | Celular, rodapé e listas com "Trocar" | `oficina/ajustes/3-celular-e-rodape.py` |
 | Cores com pouco contraste | `oficina/ajustes/4-contraste.py` |
 | Volta ao tema depois da prévia | `oficina/ajustes/5-volta-ao-tema.py` |
+| Animação do Café com bolo e carimbo da biblioteca | `oficina/ajustes/6-cafe-e-biblioteca.py` |
 | A página 404 | `oficina/pagina404.py` |
 
 `oficina/base/v12.html` é a versão 12, o ponto de partida. A montagem aplica as mudanças por cima dela, e o teste a usa para conferir se as cartas antigas ainda abrem.

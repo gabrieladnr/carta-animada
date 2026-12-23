@@ -27,7 +27,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kW4dwGxEP2sr/gSCpTks0UU0qrsOemJZLe/cPyZ6Ks8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H4T2ut+Fa50rHlDCodMSRvWiXFNrYxd3oNxPwMssQRs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Animada</title>
 <meta property="og:type" content="website">
@@ -790,7 +790,7 @@ body:has(#scene:not([hidden])) > .rodape{display:none}
 @keyframes csVaga{0%{transform:translate(0,0);opacity:.2}30%{opacity:1}60%{transform:translate(5px,-4px);opacity:.4}100%{transform:translate(-3px,3px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.cs-vapor,.cs-vaga,.noite i{animation:none}.read.p-sementes .sheet::before,.read.p-sementes .sheet .sign::before{transition:none}}
 .p-ficha .sheet{background-color:var(--paper);background-image:linear-gradient(#b8463f,#b8463f),linear-gradient(#b8463f,#b8463f);background-repeat:no-repeat;background-size:100% 2px,100% 1px;background-position:0 22px,0 27px;padding-top:max(48px,min(7vw,64px));padding-bottom:104px}
-.p-ficha .sheet::before{content:"BIBLIOTECA\A DEVOLVER COM CARINHO\A" attr(data-carimbo);white-space:pre;position:absolute;left:clamp(16px,5vw,40px);bottom:26px;padding:6px 10px;border:2px solid #9a3b3b;outline:1px solid #9a3b3b;outline-offset:2px;color:#9a3b3b;font:700 11px/1.45 "Courier Prime","Courier New",monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;transform:rotate(-5deg);opacity:.85}
+.p-ficha .sheet::before{content:"BIBLIOTECA\A CARTA ANIMADA\A" attr(data-carimbo);white-space:pre;position:absolute;left:clamp(16px,5vw,40px);bottom:26px;padding:6px 10px;border:2px solid #9a3b3b;outline:1px solid #9a3b3b;outline-offset:2px;color:#9a3b3b;font:700 11px/1.45 "Courier Prime","Courier New",monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;transform:rotate(-5deg);opacity:.85}
 /* Ingresso: os furinhos são recortes de verdade (mask), nos dois lados */
 .p-ingresso .sheet{background-image:repeating-linear-gradient(90deg,#c98f3a 0 6px,transparent 6px 12px);background-size:calc(100% - 72px) 2px;background-repeat:no-repeat;background-position:36px 52px;padding-top:80px;-webkit-mask:radial-gradient(circle at 0 50%,#0000 7px,#000 7.5px) left top/51% 26px repeat-y,radial-gradient(circle at 100% 50%,#0000 7px,#000 7.5px) right top/51% 26px repeat-y;mask:radial-gradient(circle at 0 50%,#0000 7px,#000 7.5px) left top/51% 26px repeat-y,radial-gradient(circle at 100% 50%,#0000 7px,#000 7.5px) right top/51% 26px repeat-y}
 .p-ingresso .sheet::before{content:"★ INGRESSO · VALE UMA CARTA ★";position:absolute;left:0;right:0;top:20px;text-align:center;color:#7c1526;font:700 clamp(11px,3vw,14px)/1.4 "Courier Prime","Courier New",monospace;letter-spacing:.08em}
@@ -1167,7 +1167,7 @@ TEMAS.sort((a, b) => a[1].localeCompare(b[1], 'pt'));
 const HERO = {primavera:{envelope:'rosa',cera:'amarelo',desenho:'flor'}, ipe:{envelope:'verde',cera:'lilas',desenho:'flor'}, verao:{envelope:'agua',cera:'laranja',desenho:'sol'}, outono:{envelope:'laranja',cera:'ferrugem',desenho:'folha'},
   inverno:{envelope:'lilas',cera:'roxo',desenho:'estrela'}, classico:{envelope:'aerea',cera:'vermelho',desenho:'coracao'}, correios:{envelope:'sol',cera:'mar',desenho:'bandeira'}, noite:{envelope:'preto',cera:'prata',desenho:'lua'}, romance:{envelope:'vermelho',cera:'rosa',desenho:'coracao'}, profundo:{envelope:'mar',cera:'prata',desenho:'onda'}, boteco:{envelope:'kraft',cera:'cobre',desenho:'nenhum'}, botanico:{envelope:'botanico',cera:'terracota',desenho:'flor'}, sitio:{envelope:'kraft',cera:'terracota',desenho:'patinha'}, cascudo:{envelope:'verde',cera:'verdeesc',desenho:'onda'}};
 const RESOLUCOES = [["16","16 bits"],["8","8 bits"],["32","32 bits"]];
-const ANIMS = [["nenhuma","Sem animação"],["panela","Panela no fogão"],["caixa","Caixa de correio"],["pombo","Pombo-correio"],["pomba","Pomba branca"],["gato","Gato-do-mato"],["lobo","Lobo-guará na fogueira"],["carteiro","Carteiro e vira-lata"],["ariranha","Ariranha no rio"],["gatas","Gatinhas e astros"],["yinyang","Yin-yang e o céu"],["unicornio","Unicórnio e arco-íris"],["cupido","Cupido e flechas"],["amorverao","Amor de verão"],["baleia","Baleia-jubarte"],["boteco","Copo no balcão"],["jardim","Jardim florescendo"],["tartaruga","Tartaruga marinha"],["mangueira","Mangueira e picolé"],["beijaflor","Beija-flor"],["picole","Picolé derretendo"],["cochilo","Gatinhas dormindo"],["noel","Papai Noel de bermuda"],["varal","Varal de bandeirinhas"],["cafe","Café na varanda"],["broto","Broto crescendo"],["matilde","Matilde na moita"],["banho","Jato e arco-íris"],["asabranca","Asa-branca e chuva"],["mandacaru","Mandacaru abrindo"],["ipe","Chuva de ipê"],["cupinzeiro","Cupinzeiro de luz"],["bromelia","Neblina e bromélia"],["cogumelos","Cogumelos brilhando"],["livro","Livro aberto"],["bilheteria","Bilheteria do cinema"],["trem","Trenzinho na serra"],["caldeirao","Caldeirão borbulhando"],["pena","Pena e pergaminho"],["pitangueira","Pitangueira crescendo"],["aniversario","Aniversário"],["correioelegante","Correio elegante"],["veraopassado","Garrafa na praia"],["recomeco","Broto no tronco"],["jardimsecreto","Portão do jardim secreto"],["outono","Folhas ao vento"],["inverno","Boneco de neve"],["fadas","Fadas nas campânulas"],["gnomos","Casinha dos gnomos"],["foguete","Foguete dos correios"],["lobocerrado","Lobo-guará no cerrado"],["chuvatriste","Barquinho na chuva"],["queroquero","Quero-quero no capim"],["fogodechao","Fogueira e estrelas"],["tuiuiu","Tuiuiú e cheia"],["luanagua","Lua na água"],["arara","Arara e chuva"],["vitoriaregia","Vitória-régia abrindo"],["aries","Carneiro e a pedra"],["touro","Touro e as flores"],["gemeos","Telefone de latinha"],["cancer","Caranguejo na areia"],["leao","Leão e a juba"],["virgem","Moça do trigo"],["libra","Balança em equilíbrio"],["escorpiao","Escorpião e a luz"],["sagitario","Flecha na estrela"],["capricornio","Cabra na montanha"],["aquario","Jarro de estrelas"],["peixes","Peixes e a fita"],["anonovo","Fogos da virada"]];
+const ANIMS = [["nenhuma","Sem animação"],["panela","Panela no fogão"],["caixa","Caixa de correio"],["pombo","Pombo-correio"],["pomba","Pomba branca"],["gato","Gato-do-mato"],["lobo","Lobo-guará na fogueira"],["carteiro","Carteiro e vira-lata"],["ariranha","Ariranha no rio"],["gatas","Gatinhas e astros"],["yinyang","Yin-yang e o céu"],["unicornio","Unicórnio e arco-íris"],["cupido","Cupido e flechas"],["amorverao","Amor de verão"],["baleia","Baleia-jubarte"],["boteco","Copo no balcão"],["jardim","Jardim florescendo"],["tartaruga","Tartaruga marinha"],["mangueira","Mangueira e picolé"],["beijaflor","Beija-flor"],["picole","Picolé derretendo"],["cochilo","Gatinhas dormindo"],["noel","Papai Noel de bermuda"],["varal","Varal de bandeirinhas"],["cafe","Café na varanda"],["broto","Broto crescendo"],["matilde","Matilde na moita"],["banho","Jato e arco-íris"],["asabranca","Asa-branca e chuva"],["mandacaru","Mandacaru abrindo"],["ipe","Chuva de ipê"],["cupinzeiro","Cupinzeiro de luz"],["bromelia","Neblina e bromélia"],["cogumelos","Cogumelos brilhando"],["livro","Livro aberto"],["bilheteria","Bilheteria do cinema"],["trem","Trenzinho na serra"],["caldeirao","Caldeirão borbulhando"],["pena","Pena e pergaminho"],["pitangueira","Pitangueira crescendo"],["aniversario","Aniversário"],["correioelegante","Correio elegante"],["veraopassado","Garrafa na praia"],["recomeco","Broto no tronco"],["jardimsecreto","Portão do jardim secreto"],["outono","Folhas ao vento"],["inverno","Boneco de neve"],["fadas","Fadas nas campânulas"],["gnomos","Casinha dos gnomos"],["foguete","Foguete dos correios"],["lobocerrado","Lobo-guará no cerrado"],["chuvatriste","Barquinho na chuva"],["queroquero","Quero-quero no capim"],["fogodechao","Fogueira e estrelas"],["tuiuiu","Tuiuiú e cheia"],["luanagua","Lua na água"],["arara","Arara e chuva"],["vitoriaregia","Vitória-régia abrindo"],["aries","Carneiro e a pedra"],["touro","Touro e as flores"],["gemeos","Telefone de latinha"],["cancer","Caranguejo na areia"],["leao","Leão e a juba"],["virgem","Moça do trigo"],["libra","Balança em equilíbrio"],["escorpiao","Escorpião e a luz"],["sagitario","Flecha na estrela"],["capricornio","Cabra na montanha"],["aquario","Jarro de estrelas"],["peixes","Peixes e a fita"],["anonovo","Fogos da virada"],["gatobolo","Bolo que vira gato"]];
 const TEMA_ANIM = {classico:"caixa", primavera:"unicornio", ipe:"pombo", verao:"mangueira", outono:"lobo", correios:"carteiro", inverno:"ariranha", noite:"yinyang", romance:"cupido", profundo:"baleia", boteco:"boteco", botanico:"jardim", sitio:"gato", cascudo:"tartaruga"};
 /* escolhas de carta que o tema traz junto */
 /* cores das miniaturas dos temas, quando as do fundo e da caixa não representam bem */
@@ -1181,6 +1181,13 @@ const NOME = k => ([...PAPEIS, ...LETRAS, ...ENVS, ...CERAS, ...DESENHOS, ...ANI
 const hoje = new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
 /* VAZIA: a carta "em branco", com os valores padrão de cada campo.
    C (mais abaixo) é a carta atual, que o editor vai preenchendo. */
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function dataCurta(original){
+  const texto = original.replace(/^\s*(\d{4})-(\d{1,2})-(\d{1,2})\s*$/, '$3/$2/$1');
+  const extenso = texto.match(/(\d{1,2})\s*º?\s*(?:de\s+)?([a-zç]{3,9})\.?\s*(?:de\s+)?(\d{4})/i), numeros = texto.match(/(?:^|\D)(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4}|\d{2})(?!\d)/);
+  const [d, m, a] = extenso ? [+extenso[1], MESES.indexOf(extenso[2].slice(0, 3).toLowerCase()) + 1, extenso[3]] : numeros ? [+numeros[1], +numeros[2], numeros[3]] : [0, 0, ''];
+  return d >= 1 && d <= 31 && m >= 1 && m <= 12 ? [String(d).padStart(2, '0'), String(m).padStart(2, '0'), a.length === 2 ? '20' + a : a].join('/') : original;
+}
 const VAZIA = {tinta:"auto",para:"",saudacao:"",local:"",data:hoje,texto:"",despedida:"Com carinho,",assinatura:"",papel:"areia",letra:"mao",envelope:"areia",cera:"cobre",desenho:"coracao",anim:"caixa",tema:"correios",resolucao:"16"};
 const CAMPOS = ["para","saudacao","local","data","texto","despedida","assinatura"];
 const CHAVES = ["para","saudacao","local","data","texto","despedida","assinatura","papel","letra","envelope","cera","desenho","anim","tema","resolucao","tinta"];
@@ -1267,18 +1274,18 @@ TEMA_PADRAO["cartasguardadas"]={"papel":"envelhecido","letra":"antiga","envelope
 TEMA_PADRAO["depoisdachuva"]={"papel":"cinza","letra":"mao","envelope":"cinza","cera":"mar","desenho":"guardachuva","tinta":"auto"}; HERO["depoisdachuva"]={"envelope":"cinza","cera":"mar","desenho":"guardachuva"}; TEMA_ANIM["depoisdachuva"]="caixa";
 TEMA_PADRAO["correioelegante"]={"papel":"pautado","letra":"bilhete","envelope":"areia","cera":"vermelho","desenho":"coracao","tinta":"auto"}; HERO["correioelegante"]={"envelope":"areia","cera":"vermelho","desenho":"coracao"}; TEMA_ANIM["correioelegante"]="correioelegante";
 TEMA_PADRAO["cerrado"]={"papel":"areia","letra":"mao","envelope":"ferrugem","cera":"verdeesc","desenho":"folha","tinta":"auto"}; HERO["cerrado"]={"envelope":"ferrugem","cera":"verdeesc","desenho":"folha"}; TEMA_ANIM["cerrado"]="lobocerrado";
-TEMA_PADRAO["cafecombolo"]={"papel":"manchado","letra":"mao","envelope":"vermelho","cera":"cobre","desenho":"patinha","tinta":"auto"}; HERO["cafecombolo"]={"envelope":"vermelho","cera":"cobre","desenho":"patinha"}; TEMA_ANIM["cafecombolo"]="cochilo";
+TEMA_PADRAO["cafecombolo"]={"papel":"manchado","letra":"mao","envelope":"vermelho","cera":"cobre","desenho":"patinha","tinta":"auto"}; HERO["cafecombolo"]={"envelope":"vermelho","cera":"cobre","desenho":"patinha"}; TEMA_ANIM["cafecombolo"]="gatobolo";
 TEMA_PADRAO["aniversario"]={"papel":"rosa","letra":"bilhete","envelope":"lilas","cera":"rosa","desenho":"estrela","tinta":"auto"}; HERO["aniversario"]={"envelope":"lilas","cera":"rosa","desenho":"estrela"}; TEMA_ANIM["aniversario"]="aniversario";
 /* o site começa no tema Básico, já com as escolhas dele (papel, envelope, animação...) */
 Object.assign(VAZIA, {tema:'basico'}, TEMA_PADRAO.basico || {}, {anim:TEMA_ANIM.basico || 'pomba'});
 /* Categorias do catálogo e do editor. Cada tema fica em uma só; um tema que não
    estiver em nenhuma aparece no fim, em "Outros". */
-const CATEGORIAS = [["Clássicos", ["basico", "classico", "correios", "cartasguardadas", "pergaminho", "biblioteca"]], ["Estações", ["ipe", "verao", "folhas", "neve", "depoisdachuva"]], ["Biomas", ["amazoniadia", "amazonianoite", "caatingadia", "caatinganoite", "cerradodia", "cerrado", "cerradonoite", "matadia", "matanoite", "pampadia", "pampanoite", "pantanaldia", "pantanalnoite"]], ["Jardim e quintal", ["botanico", "jardimsecreto", "recomeco", "broto", "banho", "matilde", "sitio", "pitanga"]], ["Amor e saudade", ["romance", "amorverao", "correioelegante", "veraopassado", "chuvatriste"]], ["Bichos", ["gatinhas", "profundo", "cascudo", "fogueira", "rio"]], ["Magia", ["primavera", "fadas", "gnomos", "bruxa", "noite"]], ["Mesa e casa", ["receita", "cafe", "cafecombolo", "boteco"]], ["Festas", ["anonovo", "aniversario", "natal", "orgulho"]], ["Passeios", ["cinema", "trem", "espacial"]], ["Zodíaco", ["aries", "touro", "gemeos", "cancer", "leao", "virgem", "libra", "escorpiao", "sagitario", "capricornio", "aquario", "peixes"]]];
+const CATEGORIAS = [["Clássicos", ["basico", "classico", "correios", "cartasguardadas", "pergaminho"]], ["Estações", ["ipe", "verao", "folhas", "neve", "depoisdachuva"]], ["Biomas", ["amazoniadia", "amazonianoite", "caatingadia", "caatinganoite", "cerradodia", "cerrado", "cerradonoite", "matadia", "matanoite", "pampadia", "pampanoite", "pantanaldia", "pantanalnoite"]], ["Jardim e quintal", ["botanico", "jardimsecreto", "recomeco", "broto", "banho", "matilde", "sitio", "pitanga"]], ["Amor e saudade", ["romance", "amorverao", "correioelegante", "veraopassado", "chuvatriste"]], ["Bichos", ["gatinhas", "profundo", "cascudo", "fogueira", "rio"]], ["Magia", ["primavera", "fadas", "gnomos", "bruxa", "noite"]], ["Mesa e casa", ["receita", "cafe", "cafecombolo", "boteco"]], ["Festas", ["anonovo", "aniversario", "natal", "orgulho"]], ["Passeios", ["biblioteca", "cinema", "trem", "espacial"]], ["Zodíaco", ["aries", "touro", "gemeos", "cancer", "leao", "virgem", "libra", "escorpiao", "sagitario", "capricornio", "aquario", "peixes"]]];
 /* Temas antigos: não aparecem mais para escolher, mas continuam aqui para que
    as cartas já enviadas com eles abram com as mesmas cores. */
 const APOSENTADOS = ['outono','inverno'];
 const porCategoria = (tudo, chave, atual) => { const lista = tudo.filter(t => !APOSENTADOS.includes(chave(t)) || chave(t) === atual); return [...CATEGORIAS, ['Outros', null]].map(([nome, ks]) => [nome, ks ? ks.map(k => lista.find(t => chave(t) === k)).filter(Boolean) : lista.filter(t => !CATEGORIAS.some(c => c[1].includes(chave(t))))]).filter(g => g[1].length); };
-const VERSAO_TEMAS = '2026-12-23a';
+const VERSAO_TEMAS = '2026-12-23b';
 const ORIG = JSON.parse(JSON.stringify({TEMAS, HERO, TEMA_ANIM}));
 let FONTE = '';
 try { FONTE = document.documentElement.outerHTML; } catch(e) {}
@@ -2003,7 +2010,7 @@ const opcoesV3=[["manchado","areia","kraft","pautado","aerea","rosa","agua","tel
 /* As listas acima são imutáveis: os links já enviados guardam a POSIÇÃO de cada opção.
    As opções criadas depois entram aqui, sempre no fim. Só os formatos 3 e 4 as conhecem;
    o formato 5 recusa a carta e codificar() usa sozinho o formato anterior. */
-const opcoesV4=opcoesV3.map((l,i)=>l.concat([["sementes","cordel","ceunoite","petalas","musgo","ficha","ingresso","passagem","grimorio","pergaminho","pitangas","envelhecido","folhasoutono","flocos","trevos","podefada","mapaestelar","chuvafina","escamas","ondas","fibra","fogo","terra","ar","maragua","virada"],[],["bolso","estacao"],[],["grao","semente","gota","florman","floripe","vagalume","bromelia","cogumelo","livro","pipoca","trem","caldeirao","pitanga","guardachuva","floco","asas","gnomo","planeta","barquinho","fogueira","peixe","cuia","tuiuiu","pluma","vitoria","saries","stouro","sgemeos","scancer","sleao","svirgem","slibra","sescorpiao","ssagitario","scapricornio","saquario","speixes","fogos"],["amorverao","cafe","broto","matilde","banho","asabranca","mandacaru","ipe","cupinzeiro","bromelia","cogumelos","livro","bilheteria","trem","caldeirao","pena","pitangueira","aniversario","correioelegante","veraopassado","recomeco","jardimsecreto","outono","inverno","fadas","gnomos","foguete","lobocerrado","chuvatriste","queroquero","fogodechao","tuiuiu","luanagua","arara","vitoriaregia","aries","touro","gemeos","cancer","leao","virgem","libra","escorpiao","sagitario","capricornio","aquario","peixes","anonovo"],["amorverao","veraopassado","jardimsecreto","recomeco","cartasguardadas","depoisdachuva","correioelegante","cerrado","cafecombolo","aniversario","cafe","broto","matilde","banho","caatingadia","caatinganoite","cerradodia","cerradonoite","matadia","matanoite","biblioteca","cinema","trem","bruxa","pergaminho","pitanga","folhas","neve","fadas","gnomos","espacial","fogueira","rio","chuvatriste","pampadia","pampanoite","pantanaldia","pantanalnoite","amazoniadia","amazonianoite","aries","touro","gemeos","cancer","leao","virgem","libra","escorpiao","sagitario","capricornio","aquario","peixes","anonovo"],[],[]][i]));
+const opcoesV4=opcoesV3.map((l,i)=>l.concat([["sementes","cordel","ceunoite","petalas","musgo","ficha","ingresso","passagem","grimorio","pergaminho","pitangas","envelhecido","folhasoutono","flocos","trevos","podefada","mapaestelar","chuvafina","escamas","ondas","fibra","fogo","terra","ar","maragua","virada"],[],["bolso","estacao"],[],["grao","semente","gota","florman","floripe","vagalume","bromelia","cogumelo","livro","pipoca","trem","caldeirao","pitanga","guardachuva","floco","asas","gnomo","planeta","barquinho","fogueira","peixe","cuia","tuiuiu","pluma","vitoria","saries","stouro","sgemeos","scancer","sleao","svirgem","slibra","sescorpiao","ssagitario","scapricornio","saquario","speixes","fogos"],["amorverao","cafe","broto","matilde","banho","asabranca","mandacaru","ipe","cupinzeiro","bromelia","cogumelos","livro","bilheteria","trem","caldeirao","pena","pitangueira","aniversario","correioelegante","veraopassado","recomeco","jardimsecreto","outono","inverno","fadas","gnomos","foguete","lobocerrado","chuvatriste","queroquero","fogodechao","tuiuiu","luanagua","arara","vitoriaregia","aries","touro","gemeos","cancer","leao","virgem","libra","escorpiao","sagitario","capricornio","aquario","peixes","anonovo","gatobolo"],["amorverao","veraopassado","jardimsecreto","recomeco","cartasguardadas","depoisdachuva","correioelegante","cerrado","cafecombolo","aniversario","cafe","broto","matilde","banho","caatingadia","caatinganoite","cerradodia","cerradonoite","matadia","matanoite","biblioteca","cinema","trem","bruxa","pergaminho","pitanga","folhas","neve","fadas","gnomos","espacial","fogueira","rio","chuvatriste","pampadia","pampanoite","pantanaldia","pantanalnoite","amazoniadia","amazonianoite","aries","touro","gemeos","cancer","leao","virgem","libra","escorpiao","sagitario","capricornio","aquario","peixes","anonovo"],[],[]][i]));
 
 /* Formato 5. Listas imutáveis e genéricas em português. O modelo de cada
    mensagem vive só durante a codificação ou leitura, sem dados de outras cartas. */
@@ -2581,7 +2588,7 @@ const CENAS = {
       const F = {A:matilde(true), Z:matilde(false), B:matilde(true, true)};
       return fundo + `<clipPath id="cs-corte"><rect x="-60" y="-30" width="200" height="58"/></clipPath><g clip-path="url(#cs-corte)">${sprite('cs-mat', 31, 32, F, PX.matildeCores)}</g>`
         + chao + grupo('cs-moita', 20, 13, bitmap(m.rows, {v:'#5f9150', V:'#8cbc6c', s:'#44713f', f:'#d98c8c', F:'#f6c2bc', o:'#23402a'}, 0, 0))
-        + sprite('cs-mat2', 100, 6, F, PX.matildeCores) + cartinha(0, 0, true);
+        + `<g id="cs-frente" visibility="hidden">${sprite('cs-mat2', 44, 8, F, PX.matildeCores)}</g>` + cartinha(0, 0, true);
     },
     async abrir({ok, T, brilho, ciclo}){
       const a = $('cs-mat'), b = $('cs-mat2'), m = $('cs-moita'), e = $('cs-env');
@@ -2592,23 +2599,21 @@ const CENAS = {
       await ok(anim(a, [{transform:T(31,8)},{transform:T(31,2)}], {duration:350, easing:'steps(4)'})); await wait(350);
       a.dataset.f = 'Z'; await wait(130); a.dataset.f = 'A'; await wait(300);
       treme(); await ok(anim(a, [{transform:T(31,2)},{transform:T(31,32)}], {duration:280, easing:'steps(5)'}));
-      /* sai pulando com a carta, por cima da moita */
-      const pulo = async (x0, y0, x1, y1, alto, ms, leva) => {
-        b.dataset.f = 'B';
-        const k = [{transform:T(x0, y0)},{transform:T((x0 + x1)/2, Math.min(y0, y1) - alto), offset:.5},{transform:T(x1, y1)}];
-        if (leva) anim(e, k.map(q => ({...q, transform:q.transform + ' translate(5px,15px)'})), {duration:ms, easing:'steps(8)'});
-        await ok(anim(b, k, {duration:ms, easing:'steps(8)'})); b.dataset.f = 'A';
-      };
-      e.setAttribute('visibility', 'visible');
-      await pulo(38, 14, 56, 7, 9, 420, true); await wait(320);
-      b.dataset.f = 'Z'; await wait(130); b.dataset.f = 'A';
-      /* põe a carta no chão e foge */
-      await ok(anim(e, [{transform:T(61,22)},{transform:T(61,24)}], {duration:200, easing:'steps(2)'})); await wait(220);
-      await pulo(56, 7, 76, 7, 6, 300); await pulo(76, 7, 100, 7, 6, 300); await pulo(100, 7, 190, 7, 6, 420);
-      /* e volta para espiar */
-      await wait(250); treme();
-      await ok(anim(a, [{transform:T(24,32)},{transform:T(24,3)}], {duration:420, easing:'steps(6)'}));
-      brilho(64, 26, ['#e8b98a','#f3e8d4','#d98c8c','#7fa065']); await wait(420);
+      /* pula por cima da moita com a carta: sobe por trás e desce pela frente */
+      const frente = v => { $('cs-frente').setAttribute('visibility', v ? 'visible' : 'hidden'); };
+      const salto = (el, x0, y0, x1, y1, ms, easing) => anim(el, [{transform:T(x0, y0)},{transform:T(x1, y1)}], {duration:ms, easing});
+      a.dataset.f = 'B'; await ok(salto(a, 31, 26, 38, -7, 260, 'cubic-bezier(.2,.6,.5,1)'));
+      b.dataset.f = 'B'; anim(b, [{transform:T(38,-7)},{transform:T(38,-7)}], {duration:1}); frente(true); anim(a, [{transform:T(31,32)},{transform:T(31,32)}], {duration:1});
+      e.setAttribute('visibility', 'visible'); salto(e, 43, 8, 49, 23, 260, 'cubic-bezier(.5,0,.8,.5)');
+      await ok(salto(b, 38, -7, 44, 8, 260, 'cubic-bezier(.5,0,.8,.5)')); b.dataset.f = 'A'; treme(); await wait(420);
+      b.dataset.f = 'Z'; await wait(130); b.dataset.f = 'A'; await wait(250);
+      /* deixa a carta no chão e volta para o esconderijo */
+      await ok(anim(e, [{transform:T(49,23)},{transform:T(49,25)}], {duration:200, easing:'steps(2)'})); await wait(250);
+      b.dataset.f = 'B'; await ok(salto(b, 44, 8, 38, -7, 260, 'cubic-bezier(.2,.6,.5,1)'));
+      a.dataset.f = 'B'; frente(false); await ok(salto(a, 38, -7, 31, 32, 300, 'cubic-bezier(.5,0,.8,.5)')); treme(); a.dataset.f = 'A'; await wait(350);
+      /* e espia para ver se você achou */
+      await ok(anim(a, [{transform:T(31,32)},{transform:T(31,1)}], {duration:420, easing:'steps(6)'}));
+      brilho(54, 26, ['#e8b98a','#f3e8d4','#d98c8c','#7fa065']); await wait(420);
       a.dataset.f = 'Z'; await wait(130); a.dataset.f = 'A'; await wait(150);
     }
   },
@@ -4368,6 +4373,59 @@ Object.assign(CENAS, {
     }
   }
 });
+/* ---- Café com bolo: o bolo era um gato, deitado em cima da carta ---- */
+Object.assign(CENAS, {
+  gatobolo:{
+    rotulo:'Cutucar o bolo', dica:'Toque no bolo. Ele está… ronronando?',
+    desenhar(){
+      /* parede de azulejo e prateleira com potes */
+      const parede = chaoLargo(9, 14, '#3a4a60') + chaoLargo(9, 1, '#50627c') + repete(8, x => ret(x, 10, 1, 13, '#32415a')) + chaoLargo(16, 1, '#32415a');
+      const pote = (x, h, c, l) => ret(x, 7 - h, 6, h, c) + ret(x, 7 - h, 1, h, l) + ret(x, 6 - h, 6, 1, '#e8dcc0') + ret(x + 2, 9 - h, 3, 2, '#e8dcc0', .8);
+      const prat = repete(40, (x, i) => pote(x + 2, 5, '#6f7f6a', '#9cb093') + pote(x + 10, 4, '#c98f45', '#eebb74') + pote(x + 18, 6, '#a2243a', '#cf4a5e') + (i % 2 ? pote(x + 28, 4, '#a2243a', '#cf4a5e') : '')) + chaoLargo(7, 2, '#8a6244') + chaoLargo(7, 1, '#b58a62');
+      /* mesa com toalha listrada */
+      const toalha = chaoLargo(23, 11, '#e9e0cc') + repete(6, x => ret(x, 23, 3, 11, '#c9404f', .75)) + chaoLargo(23, 1, '#fff8e8') + chaoLargo(31, 3, '#1f2a3a', .18);
+      const garrafa = quadro(17, 24).r(4, 5, 8, 17, 'v').r(12, 9, 3, 1, 'v').r(14, 10, 1, 6, 'v').r(12, 16, 3, 1, 'v').vol('v', 'V', 's').r(5, 1, 6, 4, 'b').r(4, 7, 8, 1, 'b').r(4, 19, 8, 1, 'b').borda('o');
+      const xicara = quadro(15, 10).r(2, 2, 8, 5, 'b').r(3, 7, 6, 1, 'b').r(10, 3, 2, 1, 'b').r(11, 4, 1, 2, 'b').r(10, 5, 2, 1, 'b').vol('b', 'B', 's').r(3, 2, 6, 1, 'k').borda('o');
+      const lc = {v:'#a62639', V:'#e0586a', s:'#741626', b:'#efe3cc', B:'#ffffff', k:'#5a3524', o:'#2a1720'};
+      const prato = bitmap(quadro(41, 5).r(2, 1, 37, 1, 'p').r(5, 2, 31, 1, 'q').r(10, 3, 21, 1, 'q').borda('o').rows, {p:'#ffffff', q:'#c4cede', o:'#2a1720'}, 20, 22);
+      /* bolo simples e gato todo laranja: os mesmos três tons, e o miolo do bolo é o claro do focinho */
+      const gc = {c:'#e08a35', C:'#f9bd74', d:'#b5641f', e:'#8fd05a', p:'#1c1210', n:'#c9603f', o:'#2a1720'};
+      const rosto = (q, x, y, olho) => { q.r(x - 1, y + 2, 3, 2, 'C').p(x, y + 2, 'n'); for (const X of [x - 4, x + 3]) olho ? q.r(X, y - 1, 2, 3, 'e').r(X + (X < x ? 1 : 0), y - 1, 1, 3, 'p') : q.r(X, y + 1, 2, 1, 'p'); return q; };
+      const orelhas = (q, x, y) => q.r(x - 5, y, 3, 3, 'c').p(x - 5, y - 1, 'c').p(x - 4, y + 1, 'n').r(x + 3, y, 3, 3, 'c').p(x + 5, y - 1, 'c').p(x + 4, y + 1, 'n');
+      const bolo = (or, olho, rabo) => { const q = quadro(38, 28);
+        if (rabo) q.curva(29, 21, 36, 21, 34, 12, 'c', 2); if (or) orelhas(q, 13, 11 - or);
+        /* casquinha assada em cima, um pouco estufada, e furinhos no miolo */
+        q.r(6, 12, 25, 12, 'c').r(8, 11, 21, 1, 'c').r(11, 10, 15, 1, 'c').vol('c', 'C', 'd').r(6, 12, 25, 2, 'd').r(8, 11, 21, 1, 'd').r(11, 10, 15, 1, 'C').r(7, 14, 23, 1, 'C'); for (const [x, y] of [[8,17],[21,17],[25,20],[28,16],[19,21],[23,15],[10,21],[27,22]]) q.r(x, y, 1, 1, x % 2 ? 'C' : 'd');
+        if (olho != null) q.r(8, 14, 11, 7, 'c').r(8, 14, 11, 1, 'C') && rosto(q, 13, 16, olho); return q.borda('o').rows; };
+      const pao = olho => { const q = quadro(38, 28).curva(28, 21, 36, 22, 34, 12, 'c', 2).el(20, 18, 10.5, 6, 'c'); orelhas(q, 13, 7).el(13, 13, 6, 4.8, 'c').r(9, 22, 6, 2, 'c').r(22, 22, 6, 2, 'c').vol('c', 'C', 'd'); return rosto(q, 13, 13, olho).borda('o').rows; };
+      const anda = f => { const q = quadro(38, 28).curva(28, 13, 35, 14, 33, 3, 'c', 2), a = f ? 1 : -1; for (const [x, k] of [[13,a],[17,-a],[24,a],[28,-a]]) q.lin(x, 16, x + k, 23, 'c', 2).r(x + k, 23, 2, 1, 'c'); q.el(21, 14, 9.5, 4.4, 'c'); orelhas(q, 11, 3).el(11, 9 , 6, 4.8, 'c').vol('c', 'C', 'd'); return rosto(q, 11, 9, true).borda('o').rows; };
+      const senta = olho => { const q = quadro(38, 28).curva(23, 23, 32, 24, 31, 15, 'c', 2).el(18, 18, 6.6, 6, 'c'); orelhas(q, 17, 1).el(17, 7, 6, 4.8, 'c').r(13, 17, 3, 7, 'c').r(18, 17, 3, 7, 'c').vol('c', 'C', 'd').r(16, 17, 2, 7, 'd').r(12, 19, 1, 5, 'd').r(21, 19, 1, 5, 'd').r(13, 23, 3, 1, 'C').r(18, 23, 3, 1, 'C'); return rosto(q, 17, 7, olho).borda('o').rows; };
+      const poses = {A:bolo(0), B:bolo(4), C:bolo(4, false, true), D:bolo(4, true, true), E:pao(true), F:anda(0), G:anda(1), H:senta(true), I:senta(false)};
+      const vapor = (x, y) => [0, 1].map(i => `<g class="cs-vapor" style="--i:${i}">${ret(x + i*3, y - i, 1, 2, '#fff8e8')}${ret(x + 1 + i*3, y - 2 - i, 1, 2, '#fff8e8')}</g>`).join('');
+      return parede + prat + toalha + bitmap(garrafa.rows, lc, 64, 3) + bitmap(xicara.rows, lc, 59, 18) + vapor(63, 16) + prato + cartinha(35, 16, true)
+        + `<g id="cs-bolo" style="transform:translate(22px,-1px)">${Object.entries(poses).map(([f, r]) => `<g class="gb g${f}"${f === 'A' ? '' : ' visibility="hidden"'}>${bitmap(r, gc, 0, 0)}</g>`).join('')}</g>`
+        + `<g id="cs-fumaca">${vapor(33, 7)}${vapor(43, 6)}</g>`;
+    },
+    async abrir({ok, T, brilho, todos}){
+      const g = $('cs-bolo'), e = $('cs-env');
+      /* mostra uma pose por vez: A bolo, B orelhas, C dormindo, D acordado, E pãozinho, F e G andando, H e I sentado */
+      const pose = f => todos('.gb').forEach(p => p.setAttribute('visibility', p.classList.contains('g' + f) ? 'visible' : 'hidden'));
+      const treme = n => anim(g, [{transform:T(22,-1)},{transform:T(21.5,-1)},{transform:T(22.5,-1)},{transform:T(22,-1)}], {duration:200, iterations:n, easing:'steps(3)'});
+      /* o bolo ronrona e, de repente, tem orelhas */
+      await ok(treme(3)); await wait(200);
+      pose('B'); $('cs-fumaca').setAttribute('visibility', 'hidden'); await wait(520);
+      pose('C'); await wait(520); pose('D'); await wait(420); pose('C'); await wait(130); pose('D'); await wait(330);
+      /* a massa vira pelo: ele se arredonda, espreguiça e fica de pé */
+      brilho(40, 16, ['#f9bd74','#e08a35','#b5641f']); pose('E'); await ok(anim(g, [{transform:T(22,-1)},{transform:T(22,-2)},{transform:T(22,-1)}], {duration:300, easing:'steps(3)'})); await wait(350);
+      /* sai andando para o lado, e a carta estava embaixo dele */
+      e.setAttribute('visibility', 'visible'); pose('F'); await wait(260);
+      let f = 0; const passo = setInterval(() => pose((f ^= 1) ? 'G' : 'F'), 150);
+      await ok(anim(g, [{transform:T(22,-1)},{transform:T(1,-1)}], {duration:1500, easing:'steps(21)'})); clearInterval(passo);
+      pose('H'); await wait(300); brilho(40, 18, ['#ffffff','#ffd98a','#e0586a']);
+      pose('I'); await wait(160); pose('H'); await wait(420);
+    }
+  }
+});
 /* Mostra e desenha a cena do Sítio escolhida (ou esconde o botão). É chamada
    por aplicar(), a cada escolha, e por fechar(), para voltar ao início. */
 function desenharCenaSitio(){
@@ -4398,7 +4456,7 @@ function folha(c, recebe){
      tinta escura sumiria, então ela vira um branco quente. */
   const papelEscuro = luminanciaTinta(COR[c.papel] || '#ffffff') < .2;
   /* o papel Ficha de biblioteca traz um carimbo com a data da carta */
-  if (c.papel === 'ficha') a.dataset.carimbo = c.data || '';
+  if (c.papel === 'ficha') a.dataset.carimbo = dataCurta(c.data || '');
   a.style.color = tinta && tinta[0] !== 'auto' ? tinta[2] : (papelEscuro ? '#f4f1ea' : tintaDoTema(c.tema));
   const add = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; a.append(e); return e; };
   add('p','when',[c.local, c.data].filter(Boolean).join(', '));
