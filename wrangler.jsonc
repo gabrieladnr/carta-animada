@@ -1,0 +1,15 @@
+{
+  // Configuração da Cloudflare. O nome precisa ser igual ao do projeto no painel.
+  "name": "server-carta-animada",
+  "compatibility_date": "2026-12-01",
+  // Só a pasta site/ vai para o ar; o resto do repositório não é publicado.
+  "assets": {
+    "directory": "./site",
+    // Endereço que não existe mostra a página 404.html.
+    "not_found_handling": "404-page"
+  },
+  // O domínio cartaanimada.com.br é cuidado no painel da Cloudflare, por isso não aparece aqui.
+  // Sem endereço extra em workers.dev:
+  "workers_dev": false,
+  "preview_urls": false
+}

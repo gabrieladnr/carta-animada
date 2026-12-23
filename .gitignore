@@ -1,0 +1,13 @@
+# Sobras de programas e do computador
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.DS_Store
+Thumbs.db
+# Nunca subir senhas ou chaves
+.env
+.env.*
+.dev.vars
+# Zips de versões antigas
+*.zip
