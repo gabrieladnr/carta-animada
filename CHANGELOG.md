@@ -6,6 +6,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v20 · 23/12/2026
+
+### Novidades
+
+- Tema **Ano-novo**, na categoria Festas: numa laje à noite, a rolha voa, os fogos estouram e a carta desce do maior deles, entre confetes. Vem com papel, carimbo e animação próprios.
+
+### Correções
+
+- Na página de temas, depois da prévia da animação, a página volta ao tema em que a pessoa tocou, e não ao começo da lista. Vale para o botão "Voltar aos temas" e para o voltar do navegador.
+
+### Bastidores
+
+- Teste automático da volta ao tema (`testes/volta.py`).
+
 ## v19 · 23/12/2026
 
 ### Acessibilidade

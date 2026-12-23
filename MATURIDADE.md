@@ -2,7 +2,7 @@
 
 Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo modelo do Sítio Tapiti. As notas são uma leitura de quem cuida do site; as medidas são feitas por programa.
 
-**Última avaliação:** 23/12/2026 (v19) · **Nota média:** 3,4 de 5 ("definido")
+**Última avaliação:** 23/12/2026 (v20) · **Nota média:** 3,4 de 5 ("definido")
 
 ## Escala
 
@@ -18,7 +18,7 @@ Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo mod
 
 | Área | Nota | Resumo |
 | --- | --- | --- |
-| Acessibilidade | 4 | Teste automático em 154 situações, sem problemas: todas as telas, no computador e no celular, e a abertura e a carta dos 69 temas. Há opção de ler sem animação. Falta testar com leitor de tela. |
+| Acessibilidade | 4 | Teste automático em 156 situações, sem problemas: todas as telas, no computador e no celular, e a abertura e a carta dos 70 temas. Há opção de ler sem animação. Falta testar com leitor de tela. |
 | Segurança e privacidade | 4 | A carta vai dentro do link e não passa por servidor. Só o script da própria página pode rodar. Testes conferem que código escrito numa carta não funciona. As fontes ainda vêm do Google. |
 | Qualidade dos testes | 4 | Todos os temas, as cartas antigas, segurança, acessibilidade e medidas rodam a cada envio. Só no Chromium; falta celular de verdade, Safari, Firefox e o PDF. |
 | Peso e desempenho | 3 | Um arquivo só, leve depois de comprimido. A página de temas desenha tudo de uma vez e tem elementos demais. |
@@ -34,14 +34,14 @@ Medidas de 23/12/2026, feitas por `testes/medir.py`.
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página, sem compressão | 792 KB | até 1.000 KB |
-| Peso da página, comprimida (gzip) | 210 KB | até 300 KB |
+| Peso da página, sem compressão | 808 KB | até 1.000 KB |
+| Peso da página, comprimida (gzip) | 214 KB | até 300 KB |
 | Primeira pintura, processador 4× mais lento, sem contar as fontes | 0,1 s | até 1,8 s |
-| Elementos em `/` | 14.339 | até 5.000 ⚠️ |
-| Elementos em `/escrever` | 14.339 | até 5.000 ⚠️ |
-| Elementos em `/temas` | 68.317 | até 20.000 ⚠️ |
+| Elementos em `/` | 14.474 | até 5.000 ⚠️ |
+| Elementos em `/escrever` | 14.474 | até 5.000 ⚠️ |
+| Elementos em `/temas` | 69.268 | até 20.000 ⚠️ |
 | Telas sem título principal (`<h1>`) único | 0 | até 0 |
-| Temas disponíveis | 69 | — |
+| Temas disponíveis | 70 | — |
 <!-- medidas:fim -->
 
 As medidas são feitas num servidor local, com o tamanho de tela de um celular. A primeira pintura não inclui a internet nem as fontes, então no uso real ela demora mais. A coluna "Meta" diz aonde queremos chegar; ⚠️ marca o que ainda não chegou lá.
@@ -52,7 +52,7 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 
 | Área | Pendência | Issue | Prioridade |
 | --- | --- | --- | --- |
-| Publicação | Fazer a Cloudflare publicar o que entra no `main` | #1 | P1 |
+| ~~Publicação~~ | ~~Fazer a Cloudflare publicar o que entra no `main`~~ (23/12/2026) | #1 | ~~P1~~ |
 | Acessibilidade | Testar o site com um leitor de tela | #4 | P2 |
 | Segurança | Guardar as fontes no próprio site, para o Google não receber dados de quem visita | #5 | P2 |
 | Segurança | Conferir na Cloudflare se o endereço sem https leva sempre ao seguro e decidir sobre o HSTS, que obriga o navegador a usar https | #6 | P2 |
@@ -78,3 +78,4 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 | Data | Versão | Média | Infra | Peso | Segurança | Navegação | Acessibilidade | Design | Programação | Testes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 23/12/2026 | v19 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
+| 23/12/2026 | v20 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |

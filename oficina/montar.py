@@ -26,6 +26,7 @@ D=[["grao","Grão de café"],["semente","Semente"],["gota","Gota"],["florman","F
 A=[["cafe","Café na varanda"],["broto","Broto crescendo"],["matilde","Matilde na moita"],["banho","Jato e arco-íris"],["asabranca","Asa-branca e chuva"],["mandacaru","Mandacaru abrindo"],["ipe","Chuva de ipê"],["cupinzeiro","Cupinzeiro de luz"],["bromelia","Neblina e bromélia"],["cogumelos","Cogumelos brilhando"],["livro","Livro aberto"],["bilheteria","Bilheteria do cinema"],["trem","Trenzinho na serra"],["caldeirao","Caldeirão borbulhando"],["pena","Pena e pergaminho"],["pitangueira","Pitangueira crescendo"],["aniversario","Aniversário"],["correioelegante","Correio elegante"],["veraopassado","Garrafa na praia"],["recomeco","Broto no tronco"],["jardimsecreto","Portão do jardim secreto"],["outono","Folhas ao vento"],["inverno","Boneco de neve"],["fadas","Fadas nas campânulas"],["gnomos","Casinha dos gnomos"],["foguete","Foguete dos correios"],["lobocerrado","Lobo-guará no cerrado"],["chuvatriste","Barquinho na chuva"],["queroquero","Quero-quero no capim"],["fogodechao","Fogueira e estrelas"],["tuiuiu","Tuiuiú e cheia"],["luanagua","Lua na água"],["arara","Arara e chuva"],["vitoriaregia","Vitória-régia abrindo"]]
 E=[["bolso","Bolso de biblioteca","#cfae7c"],["estacao","Carimbo de estação","#efe3c6"]]
 exec(open('zodiaco.py',encoding='utf-8').read());P+=ZP;D+=ZD;A+=ZA
+exec(open('anonovo.py',encoding='utf-8').read())
 lista('PAPEIS',P);lista('ENVS',E);lista('ANIMS',A)
 m=re.search(r'^const DESENHOS = .*$',s,re.M)[0]
 troca(m,m.replace('["liso"',','.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in D)+',["liso"'))
@@ -61,6 +62,7 @@ T=[("cafe","Varanda com café","Manchado de café","Bilhete","Kraft","Marrom ped
 ("amazoniadia","Amazônia · dia","Fibra de folha","Serifa","Verde-folha","Vermelho","Pena","Arara e chuva","","1F5A3C F2B92E 2A1A0E D63A2F F2796B 9E241C C9302C F3EBD0 F2B92E 2F6FB5"),
 ("amazonianoite","Amazônia · noite","Rosa","Cursiva","Verde-folha","Verde-escuro","Vitória-régia","Vitória-régia abrindo","","0F2A2E F2B8CC 2A1320 4E8A5B 82B88C 356540 F2B8CC FFF3F6 3C7A55 1F4A50")]
 T+=ZT
+T+=T_ANONOVO
 rgb=lambda h:[int(h.lstrip('#')[i:i+2],16) for i in(0,2,4)]
 hx=lambda v:'#'+''.join('%02x'%max(0,min(255,round(x))) for x in v)
 mix=lambda a,b,t:hx([x+(y-x)*t for x,y in zip(rgb(a),rgb(b))])
@@ -113,7 +115,7 @@ IC={'grao':["...xxx...","..xxx.xx.",".xxxx.xxx",".xxx.xxxx","xxxx.xxx.","xxx.xxx
 'fogueira':["....x....","...xx....","...xxx...","..xxxx.x.",".xx.xxxx.",".xx..xxx.","..xx.xx..","xx.xxx.xx","..xx.xx.."],
 'peixe':[".........","...xxx...","x.xxxxx..","xxxxxx.x.","xxxxxxxxx","xxxxxxxx.","x.xxxxx..","...xxx...","........."],
 'planeta':["...xxx..x","..xxxxxxx",".xxxxxxx.",".xxxxxx.x",".xxxxx.xx","xxxx..xxx","xx..xxxx.","x.xxxxx..","...xxx..."]}
-IC.update(ZIC)
+IC.update(ZIC);IC.update(IC_ANONOVO)
 troca('const ICON = {\n','const ICON = {\n'+''.join('  %s:%s,\n'%(k,json.dumps(v,separators=(',',':'))) for k,v in IC.items()))
 # --- link: opções novas entram numa lista à parte, só do formato 3/4
 V12=['amorverao','veraopassado','jardimsecreto','recomeco','cartasguardadas','depoisdachuva','correioelegante','cerrado','cafecombolo','aniversario']
@@ -186,7 +188,7 @@ troca("{transform:'translate(8%,-60%) rotate(-10deg)', offset:.25},{transform:'t
 troca("{duration:1500, easing:'cubic-bezier(.5,0,.8,.6)'}","{duration:1150, easing:'cubic-bezier(.3,.1,.8,.7)'}")
 # --- cena: botão, desenho e abertura
 troca('  <button class="go" id="go">','  <!-- Cenas de jardim e bioma: um botão só para todas (veja CENAS no script) -->\n  <button class="gato cena" id="cena-sitio" hidden><svg viewBox="0 0 80 32" aria-hidden="true" id="sv-cena-sitio"></svg></button>\n  <button class="go" id="go">')
-troca('/* Monta a folha da carta (papel,',open('cenas/1-jardim-e-biomas.js',encoding='utf-8').read().replace('/* Mostra e desenha a cena',open('cenas/2-biblioteca-cinema-trem-bruxa.js',encoding='utf-8').read()+open('cenas/3-aniversario-verao-recomeco.js',encoding='utf-8').read()+open('cenas/4-estacoes-carteiro-magia.js',encoding='utf-8').read()+open('cenas/5-chuva-triste.js',encoding='utf-8').read()+open('cenas/6-gato-e-lobo-no-cerrado.js',encoding='utf-8').read()+open('cenas/7-pampa-pantanal-amazonia.js',encoding='utf-8').read()+open('cenas/8-zodiaco.js',encoding='utf-8').read()+'/* Mostra e desenha a cena')+'\n/* Monta a folha da carta (papel,')
+troca('/* Monta a folha da carta (papel,',open('cenas/1-jardim-e-biomas.js',encoding='utf-8').read().replace('/* Mostra e desenha a cena',open('cenas/2-biblioteca-cinema-trem-bruxa.js',encoding='utf-8').read()+open('cenas/3-aniversario-verao-recomeco.js',encoding='utf-8').read()+open('cenas/4-estacoes-carteiro-magia.js',encoding='utf-8').read()+open('cenas/5-chuva-triste.js',encoding='utf-8').read()+open('cenas/6-gato-e-lobo-no-cerrado.js',encoding='utf-8').read()+open('cenas/7-pampa-pantanal-amazonia.js',encoding='utf-8').read()+open('cenas/8-zodiaco.js',encoding='utf-8').read()+open('cenas/9-ano-novo.js',encoding='utf-8').read()+'/* Mostra e desenha a cena')+'\n/* Monta a folha da carta (papel,')
 troca("desenharNoel(); desenharVaral();\n  $('envpx')","desenharNoel(); desenharVaral(); desenharCenaSitio();\n  $('envpx')")
 troca("desenharAriranha(); desenharGatas();\n  aplicarTema();","desenharAriranha(); desenharGatas(); desenharCenaSitio();\n  aplicarTema();")
 troca("  if (C.anim === 'panela') {\n    await ok(","  if (CENAS[C.anim]) {\n    env = await abrirCenaSitio({ok, T, ciclo});\n  } else if (C.anim === 'panela') {\n    await ok(")
@@ -429,6 +431,7 @@ exec(open('ajustes/1-temas-e-categorias.py',encoding='utf-8').read())
 exec(open('ajustes/2-nome-e-saudacao.py',encoding='utf-8').read())
 exec(open('ajustes/3-celular-e-rodape.py',encoding='utf-8').read())
 exec(open('ajustes/4-contraste.py',encoding='utf-8').read())
+exec(open('ajustes/5-volta-ao-tema.py',encoding='utf-8').read())
 # --- hash da CSP: precisa bater com o script novo
 i=s.rindex('<script>')+8;j=s.rindex('</script>')
 h=base64.b64encode(hashlib.sha256(s[i:j].encode()).digest()).decode()

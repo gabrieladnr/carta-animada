@@ -757,5 +757,16 @@
    "para": "Para Ana",
    "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
   }
+ },
+ "anonovo": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmktBhgENEZHQcOnw6NvIGUgY2Fmw6kg4p2k77iPBNh",
+  "aparece": {
+   "tema": "anonovo",
+   "estilo": "f-garamond p-virada",
+   "animacao": "cena-sitio:Estourar a garrafa da virada",
+   "dica": "Toque na garrafa: está quase na hora!",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
  }
 }

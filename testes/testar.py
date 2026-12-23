@@ -43,7 +43,7 @@ def gera(g):
 def le(g,cod):
     g.goto('about:blank');g.goto('http://127.0.0.1:8123/#'+cod);g.wait_for_timeout(700)
     return g.evaluate("""()=>({tema:document.documentElement.dataset.tema,read:document.getElementById('read').className,folha:document.getElementById('folha').innerText,env:document.getElementById('envpx').getAttribute('fill'),cera:document.getElementById('sealpx').getAttribute('fill'),cena:[...document.querySelectorAll('#scene button:not([hidden])')].map(b=>b.id).filter(x=>x&&!['go','ler-direto'].includes(x)).join(),dica:document.getElementById('hint').textContent,visivel:!document.getElementById('scene').hidden})""")
-ALL=K+N+['aniversario','veraopassado','recomeco','correioelegante','depoisdachuva','cartasguardadas','jardimsecreto','cerrado','cafecombolo','amorverao','folhas','neve','fadas','gnomos','espacial','fogueira','rio','chuvatriste','pampadia','pampanoite','pantanaldia','pantanalnoite','amazoniadia','amazonianoite','aries','touro','gemeos','cancer','leao','virgem','libra','escorpiao','sagitario','capricornio','aquario','peixes','sitio','correios','primavera']
+ALL=K+N+['anonovo','aniversario','veraopassado','recomeco','correioelegante','depoisdachuva','cartasguardadas','jardimsecreto','cerrado','cafecombolo','amorverao','folhas','neve','fadas','gnomos','espacial','fogueira','rio','chuvatriste','pampadia','pampanoite','pantanaldia','pantanalnoite','amazoniadia','amazonianoite','aries','touro','gemeos','cancer','leao','virgem','libra','escorpiao','sagitario','capricornio','aquario','peixes','sitio','correios','primavera']
 def fecha(g): g.evaluate("[...document.querySelectorAll('.back-ed')].find(b=>b.textContent.includes('edição')).click()")
 with sync_playwright() as p:
     srv.shutdown();srv.server_close()

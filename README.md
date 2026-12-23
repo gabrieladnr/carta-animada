@@ -38,10 +38,12 @@ Dentro de `site/`:
 |---|---|
 | O desenho ou o movimento de uma animação | `oficina/cenas/`, um arquivo por grupo de cenas |
 | Temas, papéis e carimbos dos signos | `oficina/zodiaco.py` |
+| Tema, papel e carimbo de Ano-novo | `oficina/anonovo.py` |
 | Outros temas, papéis, cores e categorias | `oficina/montar.py` e `oficina/ajustes/1-temas-e-categorias.py` |
 | Nome na abertura e saudação | `oficina/ajustes/2-nome-e-saudacao.py` |
 | Celular, rodapé e listas com "Trocar" | `oficina/ajustes/3-celular-e-rodape.py` |
 | Cores com pouco contraste | `oficina/ajustes/4-contraste.py` |
+| Volta ao tema depois da prévia | `oficina/ajustes/5-volta-ao-tema.py` |
 | A página 404 | `oficina/pagina404.py` |
 
 `oficina/base/v12.html` é a versão 12, o ponto de partida. A montagem aplica as mudanças por cima dela, e o teste a usa para conferir se as cartas antigas ainda abrem.
@@ -53,6 +55,7 @@ Dentro de `site/`:
 | `testes/verificar.py` | Montagem em dia, senhas esquecidas, política de segurança, links e documentos | 2 segundos, sem instalar nada |
 | `testes/seguranca.py` | Carta com código malicioso, links estragados e se o texto da carta sai do aparelho | 20 segundos |
 | `testes/links.py` | Se as cartas já enviadas abrem iguais | 1 minuto |
+| `testes/volta.py` | Se a página de temas volta ao tema tocado depois da prévia | 1 minuto |
 | `testes/medir.py` | Peso e tamanho das páginas | 1 minuto |
 | `testes/acessibilidade.py` | Contraste, nomes de botões e outras regras da WCAG 2.2 AA | 4 minutos |
 | `testes/testar.py` | Todos os temas e as cartas feitas na v12 | 5 minutos |
