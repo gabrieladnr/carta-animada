@@ -428,6 +428,7 @@ $('ler-direto').addEventListener('click', () => {""")
 exec(open('ajustes/1-temas-e-categorias.py',encoding='utf-8').read())
 exec(open('ajustes/2-nome-e-saudacao.py',encoding='utf-8').read())
 exec(open('ajustes/3-celular-e-rodape.py',encoding='utf-8').read())
+exec(open('ajustes/4-contraste.py',encoding='utf-8').read())
 # --- hash da CSP: precisa bater com o script novo
 i=s.rindex('<script>')+8;j=s.rindex('</script>')
 h=base64.b64encode(hashlib.sha256(s[i:j].encode()).digest()).decode()

@@ -1,0 +1,80 @@
+# Verificações do Carta animada, a cada envio ao main e a cada pull request.
+# O resultado aparece na aba "Actions" do GitHub: verde passou, vermelho falhou.
+# Atenção: a Cloudflare publica o main sem esperar este resultado. Se ficar vermelho,
+# corrija e envie de novo, ou volte à publicação anterior no painel da Cloudflare.
+name: Verificar o site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Só leitura: nada aqui pode mudar o repositório.
+permissions:
+  contents: read
+
+# Se chegar um envio novo, o teste do anterior para, para não gastar tempo à toa.
+concurrency:
+  group: verificar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rapida:
+    name: Montagem, segredos e documentos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python testes/verificar.py
+
+  navegador:
+    name: Segurança, links antigos e acessibilidade
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Instalar o navegador de teste e o axe-core
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --no-save axe-core@4
+      - name: Segurança
+        run: python testes/seguranca.py
+      - name: Cartas já enviadas
+        run: python testes/links.py
+      - name: Medidas (peso e tamanho)
+        run: python testes/medir.py
+      - name: Acessibilidade
+        run: python testes/acessibilidade.py
+
+  temas:
+    name: Todos os temas e as cartas da versão 12
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar o navegador de teste
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: python testes/testar.py

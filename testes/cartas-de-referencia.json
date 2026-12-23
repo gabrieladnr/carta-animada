@@ -1,0 +1,761 @@
+{
+ "basico": {
+  "codigo": "6AVBs_bCfdVG9MfT4YCC4YUEM8u",
+  "aparece": {
+   "tema": "basico",
+   "estilo": "f-sans p-sulfite",
+   "animacao": "pombo:Receber a carta da pomba branca",
+   "dica": "Toque na pomba branca para receber a carta.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "classico": {
+  "codigo": "6AWqMeSQvztwbwIM589524J7QHCC",
+  "aparece": {
+   "tema": "classico",
+   "estilo": "f-maquina p-aerea",
+   "animacao": "box:Abrir a caixa de correio",
+   "dica": "Toque na caixa de correio para abrir.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "correios": {
+  "codigo": "6AWr4Qz8tztwbwIM589524J7QBnR",
+  "aparece": {
+   "tema": "correios",
+   "estilo": "f-sans p-aereabr",
+   "animacao": "cena-sitio:Chamar o carteiro",
+   "dica": "Toque na rua para o carteiro passar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cartasguardadas": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkfBwQBAwMXQcOnw6NvIGUgY2Fmw6kg4p2k77iPIX1",
+  "aparece": {
+   "tema": "cartasguardadas",
+   "estilo": "f-antiga p-envelhecido",
+   "animacao": "pombo:Chamar o pombo-correio",
+   "dica": "Toque no pombo-correio para receber.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "pergaminho": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkdBwQBASYrQcOnw6NvIGUgY2Fmw6kg4p2k77iPDtV",
+  "aparece": {
+   "tema": "pergaminho",
+   "estilo": "f-antiga p-pergaminho",
+   "animacao": "cena-sitio:Desenrolar o pergaminho",
+   "dica": "Toque no pergaminho para a pena escrever.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "biblioteca": {
+  "codigo": "6FBKy78DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkZAB4BFyInAkHDp8OjbyBlIGNhZsOpIOKdpO-4jwDfN",
+  "aparece": {
+   "tema": "biblioteca",
+   "estilo": "f-mao p-ficha",
+   "animacao": "cena-sitio:Tirar o livro da estante",
+   "dica": "Toque no livro vermelho da estante.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "ipe": {
+  "codigo": "6AWlJGtNPztwbwIM589524J7QNLO",
+  "aparece": {
+   "tema": "ipe",
+   "estilo": "f-mao p-florido",
+   "animacao": "beijaflor:Chamar o beija-flor",
+   "dica": "Toque nas flores para chamar o beija-flor.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "verao": {
+  "codigo": "6AWm05O5NztvbwIM589524J7QQYn",
+  "aparece": {
+   "tema": "verao",
+   "estilo": "f-bilhete p-amarelo",
+   "animacao": "picole:Ver o picolé derreter",
+   "dica": "Toque no sol para esquentar o dia.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "folhas": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkgBw0JBC0tQcOnw6NvIGUgY2Fmw6kg4p2k77iPHap",
+  "aparece": {
+   "tema": "folhas",
+   "estilo": "f-antiga p-folhasoutono",
+   "animacao": "cena-sitio:Chamar o vento de outono",
+   "dica": "Toque no monte de folhas.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "neve": {
+  "codigo": "6FBHyz0DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkhBgMdLi5Bw6fDo28gZSBjYWbDqSDinaTvuI8Dhi",
+  "aparece": {
+   "tema": "neve",
+   "estilo": "f-garamond p-flocos",
+   "animacao": "cena-sitio:Tirar o chapéu do boneco de neve",
+   "dica": "Toque no boneco de neve.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "depoisdachuva": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkMABEDHAIYQcOnw6NvIGUgY2Fmw6kg4p2k77iPKob",
+  "aparece": {
+   "tema": "depoisdachuva",
+   "estilo": "f-mao p-cinza",
+   "animacao": "box:Abrir a caixa de correio",
+   "dica": "Toque na caixa de correio para abrir.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "amazoniadia": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkoBQsNJjg5QcOnw6NvIGUgY2Fmw6kg4p2k77iPC2L",
+  "aparece": {
+   "tema": "amazoniadia",
+   "estilo": "f-serifa p-fibra",
+   "animacao": "cena-sitio:Esperar a chuva passar",
+   "dica": "Toque na floresta e espere a chuva passar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "amazonianoite": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkFAgsWJzk6QcOnw6NvIGUgY2Fmw6kg4p2k77iPKEW",
+  "aparece": {
+   "tema": "amazonianoite",
+   "estilo": "f-cursiva p-rosa",
+   "animacao": "cena-sitio:Ver a vitória-régia abrir",
+   "dica": "Toque no botão da vitória-régia.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "caatingadia": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkVBxcHEhwhQcOnw6NvIGUgY2Fmw6kg4p2k77iPHTK",
+  "aparece": {
+   "tema": "caatingadia",
+   "estilo": "f-antiga p-cordel",
+   "animacao": "cena-sitio:Chamar a asa-branca",
+   "dica": "Toque no sertão para chamar a asa-branca.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "caatinganoite": {
+  "codigo": "6FBKy78DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkWBRwMCB0iCkHDp8OjbyBlIGNhZsOpIOKdpO-4jwD2J",
+  "aparece": {
+   "tema": "caatinganoite",
+   "estilo": "f-serifa p-ceunoite",
+   "animacao": "cena-sitio:Ver a flor de mandacaru abrir",
+   "dica": "Toque no mandacaru para a flor abrir.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cerradodia": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkXAA4VEx4jQcOnw6NvIGUgY2Fmw6kg4p2k77iPERD",
+  "aparece": {
+   "tema": "cerradodia",
+   "estilo": "f-mao p-petalas",
+   "animacao": "cena-sitio:Chamar o vento no ipê",
+   "dica": "Toque no ipê para o vento passar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cerrado": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkBABcWBDIaQcOnw6NvIGUgY2Fmw6kg4p2k77iPH88",
+  "aparece": {
+   "tema": "cerrado",
+   "estilo": "f-mao p-areia",
+   "animacao": "cena-sitio:Chamar o lobo-guará",
+   "dica": "Toque no cerrado para chamar o lobo-guará.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cerradonoite": {
+  "codigo": "6FBKy78DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkSCQoOFB8kCkHDp8OjbyBlIGNhZsOpIOKdpO-4jwMXC",
+  "aparece": {
+   "tema": "cerradonoite",
+   "estilo": "f-pixel p-preto",
+   "animacao": "cena-sitio:Acender o cupinzeiro",
+   "dica": "Toque no cupinzeiro para ele acender.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "matadia": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkJBgkKFSAlQcOnw6NvIGUgY2Fmw6kg4p2k77iPE68",
+  "aparece": {
+   "tema": "matadia",
+   "estilo": "f-garamond p-verde",
+   "animacao": "cena-sitio:Abrir a neblina",
+   "dica": "Toque na neblina para ela se abrir.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "matanoite": {
+  "codigo": "6FBKy78DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkYAAsGFiEmCkHDp8OjbyBlIGNhZsOpIOKdpO-4jwPTr",
+  "aparece": {
+   "tema": "matanoite",
+   "estilo": "f-mao p-musgo",
+   "animacao": "cena-sitio:Acender os cogumelos",
+   "dica": "Toque nos cogumelos para seguir a luz.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "pampadia": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkBAhYFJDQ1QcOnw6NvIGUgY2Fmw6kg4p2k77iPD8s",
+  "aparece": {
+   "tema": "pampadia",
+   "estilo": "f-cursiva p-areia",
+   "animacao": "cena-sitio:Chegar perto do quero-quero",
+   "dica": "Toque no capim, mas chegue devagar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "pampanoite": {
+  "codigo": "6FBKy78DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkWBxIIIjU2CkHDp8OjbyBlIGNhZsOpIOKdpO-4jwBjT",
+  "aparece": {
+   "tema": "pampanoite",
+   "estilo": "f-antiga p-ceunoite",
+   "animacao": "cena-sitio:Soprar o fogo de chão",
+   "dica": "Toque na fogueira para o fogo subir.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "pantanaldia": {
+  "codigo": "6FBHyz4DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmknBg0lNjdBw6fDo28gZSBjYWbDqSDinaTvuI8OFd",
+  "aparece": {
+   "tema": "pantanaldia",
+   "estilo": "f-sans p-ondas",
+   "animacao": "cena-sitio:Esperar a cheia",
+   "dica": "Toque na água para a cheia chegar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "pantanalnoite": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkMBhwEFDc4QcOnw6NvIGUgY2Fmw6kg4p2k77iPIVv",
+  "aparece": {
+   "tema": "pantanalnoite",
+   "estilo": "f-garamond p-cinza",
+   "animacao": "cena-sitio:Acordar os vaga-lumes",
+   "dica": "Toque no reflexo da lua.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "botanico": {
+  "codigo": "6AW1-_-DPztwbwIM589524J7QPSc",
+  "aparece": {
+   "tema": "botanico",
+   "estilo": "f-mao p-botanico",
+   "animacao": "jardim:Fazer o jardim crescer",
+   "dica": "Toque na terra para o jardim florescer.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "jardimsecreto": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkQAgsBAywVQcOnw6NvIGUgY2Fmw6kg4p2k77iPD90",
+  "aparece": {
+   "tema": "jardimsecreto",
+   "estilo": "f-cursiva p-botanico",
+   "animacao": "cena-sitio:Abrir o portão",
+   "dica": "Toque no portão para entrar no jardim.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "recomeco": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkBAAsHBCsWQcOnw6NvIGUgY2Fmw6kg4p2k77iPGaI",
+  "aparece": {
+   "tema": "recomeco",
+   "estilo": "f-mao p-areia",
+   "animacao": "cena-sitio:Fazer o sol nascer",
+   "dica": "Toque no tronco cortado para o dia nascer.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "broto": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkUAAQVEBkeQcOnw6NvIGUgY2Fmw6kg4p2k77iPAyJ",
+  "aparece": {
+   "tema": "broto",
+   "estilo": "f-mao p-sementes",
+   "animacao": "cena-sitio:Plantar as sementes",
+   "dica": "Toque no pacotinho para plantar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "banho": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkGAQwDERsgQcOnw6NvIGUgY2Fmw6kg4p2k77iPDCM",
+  "aparece": {
+   "tema": "banho",
+   "estilo": "f-bilhete p-agua",
+   "animacao": "cena-sitio:Abrir a mangueira",
+   "dica": "Toque na mangueira para abrir a água.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "matilde": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkDAAMJBxofQcOnw6NvIGUgY2Fmw6kg4p2k77iPA2A",
+  "aparece": {
+   "tema": "matilde",
+   "estilo": "f-mao p-pautado",
+   "animacao": "cena-sitio:Ver quem está atrás da moita",
+   "dica": "Toque na moita. Tem alguém ali…",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "sitio": {
+  "codigo": "6AW3qyfvNztwbwIM589524J7QGYU",
+  "aparece": {
+   "tema": "sitio",
+   "estilo": "f-mao p-amarelo",
+   "animacao": "cena-sitio:Chamar o gato-do-mato",
+   "dica": "Toque no mato para ver quem encontrou sua carta.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "pitanga": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkeAQ0KGycsQcOnw6NvIGUgY2Fmw6kg4p2k77iPGE0",
+  "aparece": {
+   "tema": "pitanga",
+   "estilo": "f-bilhete p-pitangas",
+   "animacao": "cena-sitio:Regar a pitangueira",
+   "dica": "Toque na mudinha para a pitangueira crescer.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "romance": {
+  "codigo": "6AWw7oY_vztwbwIM589524J7QEwc",
+  "aparece": {
+   "tema": "romance",
+   "estilo": "f-cursiva p-coracoes",
+   "animacao": "cupido:Chamar o cupido",
+   "dica": "Toque no coração para chamar o cupido.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "amorverao": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkFAgUPABcTQcOnw6NvIGUgY2Fmw6kg4p2k77iPKId",
+  "aparece": {
+   "tema": "amorverao",
+   "estilo": "f-cursiva p-rosa",
+   "animacao": "cupido:Chamar o cupido",
+   "dica": "Toque no coração para chamar o cupido.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "correioelegante": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkDAQMNACkZQcOnw6NvIGUgY2Fmw6kg4p2k77iPE2e",
+  "aparece": {
+   "tema": "correioelegante",
+   "estilo": "f-bilhete p-pautado",
+   "animacao": "varal:Acender as bandeirinhas",
+   "dica": "Toque nas bandeirinhas para receber o correio elegante.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "veraopassado": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkBBwMBBSoUQcOnw6NvIGUgY2Fmw6kg4p2k77iPIaq",
+  "aparece": {
+   "tema": "veraopassado",
+   "estilo": "f-antiga p-areia",
+   "animacao": "cena-sitio:Chamar a onda",
+   "dica": "Toque no mar para ver o que o verão deixou.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "chuvatriste": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmklAxEXITM0QcOnw6NvIGUgY2Fmw6kg4p2k77iPDEO",
+  "aparece": {
+   "tema": "chuvatriste",
+   "estilo": "f-maquina p-chuvafina",
+   "animacao": "cena-sitio:Esperar o barquinho de papel",
+   "dica": "Toque na água e espere um pouco.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "gatinhas": {
+  "codigo": "6AW8uKEyPztwbwIM589524J7QFHk",
+  "aparece": {
+   "tema": "gatinhas",
+   "estilo": "f-mao p-rosa",
+   "animacao": "cochilo:Acordar as gatinhas",
+   "dica": "Toque nas gatinhas para ver quem acorda.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "profundo": {
+  "codigo": "6AWyna6rtztwbwIM589524J7QDQS",
+  "aparece": {
+   "tema": "profundo",
+   "estilo": "f-garamond p-agua",
+   "animacao": "baleia:Chamar a baleia-jubarte",
+   "dica": "Toque no mar para chamar a baleia-jubarte.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cascudo": {
+  "codigo": "6AW-Z8mePztwbwIM589524J7QOkn",
+  "aparece": {
+   "tema": "cascudo",
+   "estilo": "f-mao p-agua",
+   "animacao": "tartaruga:Chamar a tartaruga marinha",
+   "dica": "Toque no mar para ver quem chega.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "fogueira": {
+  "codigo": "6FBKy78DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkWBwoIIgYyCkHDp8OjbyBlIGNhZsOpIOKdpO-4jwKpK",
+  "aparece": {
+   "tema": "fogueira",
+   "estilo": "f-antiga p-ceunoite",
+   "animacao": "lobo:Chamar o lobo-guará",
+   "dica": "Toque na fogueira para chamar o lobo-guará.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "rio": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkmAAsGIwgzQcOnw6NvIGUgY2Fmw6kg4p2k77iPHOR",
+  "aparece": {
+   "tema": "rio",
+   "estilo": "f-mao p-escamas",
+   "animacao": "ariranha:Chamar a ariranha",
+   "dica": "Toque na água para ver quem traz sua carta.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "primavera": {
+  "codigo": "6AWjdULhtztwbwIM589524J7QRAg",
+  "aparece": {
+   "tema": "primavera",
+   "estilo": "f-cursiva p-agua",
+   "animacao": "cena-sitio:Chamar o unicórnio",
+   "dica": "Toque nas nuvens para chamar o unicórnio.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "fadas": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkjAg8CHi8vQcOnw6NvIGUgY2Fmw6kg4p2k77iPGKd",
+  "aparece": {
+   "tema": "fadas",
+   "estilo": "f-cursiva p-podefada",
+   "animacao": "cena-sitio:Chamar as fadas",
+   "dica": "Toque nas flores para acordar as fadas.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "gnomos": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkiAQQNHzAwQcOnw6NvIGUgY2Fmw6kg4p2k77iPFrd",
+  "aparece": {
+   "tema": "gnomos",
+   "estilo": "f-bilhete p-trevos",
+   "animacao": "cena-sitio:Bater na porta do cogumelo",
+   "dica": "Toque na casinha de cogumelo.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "bruxa": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkcAhAOGiUqQcOnw6NvIGUgY2Fmw6kg4p2k77iPJQ4",
+  "aparece": {
+   "tema": "bruxa",
+   "estilo": "f-cursiva p-grimorio",
+   "animacao": "cena-sitio:Mexer o caldeirão",
+   "dica": "Toque no caldeirão para fazer o feitiço.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "noite": {
+  "codigo": "6AWtkDVoPztvbwIM589524J7QGz9",
+  "aparece": {
+   "tema": "noite",
+   "estilo": "f-yuji p-cinza",
+   "animacao": "cena-sitio:Tocar na água",
+   "dica": "Toque na água para as carpas girarem.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "receita": {
+  "codigo": "6AWgFvIKOztv7wIM589524J7QF6H",
+  "aparece": {
+   "tema": "receita",
+   "estilo": "f-mao p-pautado",
+   "animacao": "panela:Levantar a tampa da panela para receber a receita",
+   "dica": "Toque na panela para descobrir a receita.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cafe": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkAAQQFDxgdQcOnw6NvIGUgY2Fmw6kg4p2k77iPMb8",
+  "aparece": {
+   "tema": "cafe",
+   "estilo": "f-bilhete p-manchado",
+   "animacao": "cena-sitio:Sentir o cheiro do café",
+   "dica": "Toque no café para receber a carta.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cafecombolo": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkAABkABxQbQcOnw6NvIGUgY2Fmw6kg4p2k77iPMPs",
+  "aparece": {
+   "tema": "cafecombolo",
+   "estilo": "f-mao p-manchado",
+   "animacao": "cochilo:Acordar as gatinhas",
+   "dica": "Toque no gato para acordá-lo.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "boteco": {
+  "codigo": "6AW0TNcXPztvbwIM589524J7QMCV",
+  "aparece": {
+   "tema": "boteco",
+   "estilo": "f-bilhete p-guardanapo",
+   "animacao": "boteco:Chamar o copo no balcão",
+   "dica": "Toque no balcão para pedir a sua carta.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "aniversario": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkFAQ8CAigcQcOnw6NvIGUgY2Fmw6kg4p2k77iPMri",
+  "aparece": {
+   "tema": "aniversario",
+   "estilo": "f-bilhete p-rosa",
+   "animacao": "cena-sitio:Apagar as velinhas",
+   "dica": "Toque no bolo para apagar as velinhas.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "natal": {
+  "codigo": "6AW5WlBavzsy7wIJcA95vwJ7QBoV",
+  "aparece": {
+   "tema": "natal",
+   "estilo": "f-cursiva p-estrelas",
+   "animacao": "noel:Chamar o Papai Noel",
+   "dica": "Toque no coqueiro para chamar o Papai Noel.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "orgulho": {
+  "codigo": "6AW7CXjGtzsy7wIJcA95vwJ7QCPA",
+  "aparece": {
+   "tema": "orgulho",
+   "estilo": "f-sans p-arcoiris",
+   "animacao": "varal:Acender as bandeirinhas",
+   "dica": "Toque no varal para acender as bandeirinhas.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cinema": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkaAxQEGCMoQcOnw6NvIGUgY2Fmw6kg4p2k77iPINU",
+  "aparece": {
+   "tema": "cinema",
+   "estilo": "f-maquina p-ingresso",
+   "animacao": "cena-sitio:Comprar um ingresso",
+   "dica": "Toque na bilheteria para pegar o ingresso.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "trem": {
+  "codigo": "6FBKy78DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkbBh8JGSQpCUHDp8OjbyBlIGNhZsOpIOKdpO-4jwH74",
+  "aparece": {
+   "tema": "trem",
+   "estilo": "f-garamond p-passagem",
+   "animacao": "cena-sitio:Chamar o trem",
+   "dica": "Toque nos trilhos para o trem chegar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "espacial": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkkAwwIIDExQcOnw6NvIGUgY2Fmw6kg4p2k77iPNEU",
+  "aparece": {
+   "tema": "espacial",
+   "estilo": "f-maquina p-mapaestelar",
+   "animacao": "cena-sitio:Chamar o foguete dos correios",
+   "dica": "Toque na lua para o foguete pousar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "aries": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkpARkEKDo7QcOnw6NvIGUgY2Fmw6kg4p2k77iPEHK",
+  "aparece": {
+   "tema": "aries",
+   "estilo": "f-bilhete p-fogo",
+   "animacao": "cena-sitio:Atiçar o carneiro",
+   "dica": "Toque na pedra e saia da frente.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "touro": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkqBgsCKTs8QcOnw6NvIGUgY2Fmw6kg4p2k77iPDqI",
+  "aparece": {
+   "tema": "touro",
+   "estilo": "f-garamond p-terra",
+   "animacao": "cena-sitio:Chamar o touro",
+   "dica": "Toque nas flores, sem pressa.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "gemeos": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkrAAwDKjw9QcOnw6NvIGUgY2Fmw6kg4p2k77iPFFA",
+  "aparece": {
+   "tema": "gemeos",
+   "estilo": "f-mao p-ar",
+   "animacao": "cena-sitio:Puxar conversa",
+   "dica": "Toque no barbante do telefone de latinha.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cancer": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmksAhgNKz0-QcOnw6NvIGUgY2Fmw6kg4p2k77iPLRu",
+  "aparece": {
+   "tema": "cancer",
+   "estilo": "f-cursiva p-maragua",
+   "animacao": "cena-sitio:Chamar o caranguejo",
+   "dica": "Toque na areia e veja quem anda de lado.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "leao": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkpBxUILD4_QcOnw6NvIGUgY2Fmw6kg4p2k77iPBr2",
+  "aparece": {
+   "tema": "leao",
+   "estilo": "f-antiga p-fogo",
+   "animacao": "cena-sitio:Acordar o leão",
+   "dica": "Toque no leão, se tiver coragem.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "virgem": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkqBQAWLT9AQcOnw6NvIGUgY2Fmw6kg4p2k77iPCQz",
+  "aparece": {
+   "tema": "virgem",
+   "estilo": "f-serifa p-terra",
+   "animacao": "cena-sitio:Chamar a moça do trigo",
+   "dica": "Toque no trigal na hora da colheita.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "libra": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkrAgUELkBBQcOnw6NvIGUgY2Fmw6kg4p2k77iPRBT",
+  "aparece": {
+   "tema": "libra",
+   "estilo": "f-cursiva p-ar",
+   "animacao": "cena-sitio:Mexer na balança",
+   "dica": "Toque na balança para achar o equilíbrio.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "escorpiao": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmksAxIBL0FCQcOnw6NvIGUgY2Fmw6kg4p2k77iPJDm",
+  "aparece": {
+   "tema": "escorpiao",
+   "estilo": "f-maquina p-maragua",
+   "animacao": "cena-sitio:Chamar o escorpião",
+   "dica": "Toque na areia escura e espere.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "sagitario": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkpARAIMEJDQcOnw6NvIGUgY2Fmw6kg4p2k77iPNDQ",
+  "aparece": {
+   "tema": "sagitario",
+   "estilo": "f-bilhete p-fogo",
+   "animacao": "cena-sitio:Mirar na estrela",
+   "dica": "Toque na estrela mais brilhante.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "capricornio": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkqBQoMMUNEQcOnw6NvIGUgY2Fmw6kg4p2k77iPBwJ",
+  "aparece": {
+   "tema": "capricornio",
+   "estilo": "f-serifa p-terra",
+   "animacao": "cena-sitio:Incentivar a cabra",
+   "dica": "Toque na montanha para a cabra subir.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "aquario": {
+  "codigo": "6FBHyz4DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmkrFgwyREVBw6fDo28gZSBjYWbDqSDinaTvuI8JEk",
+  "aparece": {
+   "tema": "aquario",
+   "estilo": "f-sans p-ar",
+   "animacao": "cena-sitio:Virar o jarro",
+   "dica": "Toque no jarro para a água cair.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "peixes": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV3BEdhYmksAg8GM0VGQcOnw6NvIGUgY2Fmw6kg4p2k77iPECi",
+  "aparece": {
+   "tema": "peixes",
+   "estilo": "f-cursiva p-maragua",
+   "animacao": "cena-sitio:Chamar os peixes",
+   "dica": "Toque na concha no fundo do mar.",
+   "para": "Para Ana",
+   "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ }
+}

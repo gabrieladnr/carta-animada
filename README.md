@@ -10,7 +10,10 @@ O texto da carta fica dentro do próprio link. Não há servidor nem banco de da
 |---|---|
 | `site/` | O site pronto. **É só isto que vai para o ar.** |
 | `oficina/` | Os arquivos que montam o site: base, temas, cenas e ajustes |
-| `testes/` | O teste automático de todos os temas |
+| `testes/` | Os testes automáticos |
+| `CHANGELOG.md` | O que mudou em cada versão |
+| `MATURIDADE.md` | Como o site está em oito áreas, com notas, medidas e pendências |
+| `.github/workflows/` | Faz os testes rodarem no GitHub a cada envio |
 | `wrangler.jsonc` | A configuração da publicação na Cloudflare |
 
 Dentro de `site/`:
@@ -18,6 +21,7 @@ Dentro de `site/`:
 - `index.html`: o site inteiro.
 - `404.html`: a página animada para endereços que não existem.
 - `previa.png`: a imagem que aparece ao compartilhar o link.
+- `_headers`: os cabeçalhos de segurança que a Cloudflare manda com cada página.
 - `_redirects`: faz `/temas`, `/escrever` e as outras telas abrirem o `index.html`.
 
 ## Como mudar o site
@@ -26,8 +30,9 @@ Dentro de `site/`:
 
 1. Mude o arquivo certo em `oficina/` (tabela abaixo).
 2. Monte: `python oficina/montar.py`
-3. Teste: `python testes/testar.py`
-4. Envie para o GitHub (commit e push). A Cloudflare publica sozinha o que entrar no `main`.
+3. Verifique: `python testes/verificar.py`
+4. Anote a mudança no `CHANGELOG.md`, em "Não lançado".
+5. Envie para o GitHub (commit e push). A Cloudflare publica sozinha o que entrar no `main`.
 
 | Quero mudar… | Arquivo |
 |---|---|
@@ -36,9 +41,27 @@ Dentro de `site/`:
 | Outros temas, papéis, cores e categorias | `oficina/montar.py` e `oficina/ajustes/1-temas-e-categorias.py` |
 | Nome na abertura e saudação | `oficina/ajustes/2-nome-e-saudacao.py` |
 | Celular, rodapé e listas com "Trocar" | `oficina/ajustes/3-celular-e-rodape.py` |
+| Cores com pouco contraste | `oficina/ajustes/4-contraste.py` |
 | A página 404 | `oficina/pagina404.py` |
 
 `oficina/base/v12.html` é a versão 12, o ponto de partida. A montagem aplica as mudanças por cima dela, e o teste a usa para conferir se as cartas antigas ainda abrem.
+
+## Testes
+
+| Teste | O que confere | Tempo |
+|---|---|---|
+| `testes/verificar.py` | Montagem em dia, senhas esquecidas, política de segurança, links e documentos | 2 segundos, sem instalar nada |
+| `testes/seguranca.py` | Carta com código malicioso, links estragados e se o texto da carta sai do aparelho | 20 segundos |
+| `testes/links.py` | Se as cartas já enviadas abrem iguais | 1 minuto |
+| `testes/medir.py` | Peso e tamanho das páginas | 1 minuto |
+| `testes/acessibilidade.py` | Contraste, nomes de botões e outras regras da WCAG 2.2 AA | 4 minutos |
+| `testes/testar.py` | Todos os temas e as cartas feitas na v12 | 5 minutos |
+
+Todos rodam sozinhos no GitHub (aba **Actions**) a cada envio. No computador, basta o primeiro; os outros pedem `pip install playwright` e `playwright install chromium`, e o de acessibilidade também `npm install --no-save axe-core@4`.
+
+**A Cloudflare publica sem esperar os testes.** Se algum ficar vermelho, corrija e envie de novo, ou volte à publicação anterior no painel da Cloudflare.
+
+Ao criar um tema novo, rode `python testes/links.py --anotar` para guardar uma carta de referência dele.
 
 ## Regras para não quebrar cartas já enviadas
 

@@ -1,0 +1,51 @@
+# Mudanças
+
+O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As versões do site são números simples (v18, v19…). Aqui entra só o que muda para quem visita ou para quem cuida do site.
+
+## Não lançado
+
+Nada por enquanto.
+
+## v19 · 23/12/2026
+
+### Acessibilidade
+
+- Textos difíceis de ler ficaram mais nítidos: os links do fim da página inicial, os títulos das etapas em "Escrever", a palavra BRASIL no selo, a dica na abertura e a data dos termos.
+- Cores ajustadas para o texto contrastar com o fundo nos temas Clássico, Primavera, Unicórnio, Verão, Cerrado · entardecer, Sítio e Gatinhas.
+
+### Segurança
+
+- Cabeçalhos de segurança enviados pela Cloudflare: nenhum outro site pode mostrar o Carta animada dentro de uma moldura, e câmera, microfone e localização ficam desligados.
+
+### Bastidores
+
+- Testes automáticos de segurança, de acessibilidade, de medidas e das cartas já enviadas, que rodam no GitHub a cada envio.
+- Avaliação de maturidade (`MATURIDADE.md`) e este registro de mudanças.
+
+## v18 · 23/12/2026
+
+Primeira versão publicada pelo GitHub. Reúne tudo o que mudou desde a v12.
+
+### Novidades
+
+- 69 temas em 11 categorias, entre eles os seis biomas brasileiros, jardim e quintal, magia, passeios e os 12 signos do zodíaco, cada um com sua animação.
+- Papéis, carimbos e envelopes novos para acompanhar os temas.
+- Página 404 animada, com o vira-lata caramelo.
+- Nome de quem recebe em destaque na abertura.
+- O nome entra sozinho na saudação ("Querida" vira "Querida Ana,"), com uma caixinha para desligar.
+
+### Melhorias
+
+- Celular: carta com letra maior e folha mais larga, título da abertura em uma linha, página de temas compacta e botão "Ver a prévia" fixo.
+- Escrever: as listas ficam recolhidas e mostram a escolha atual, com o botão "Trocar".
+- Rodapé: tudo junto no centro no computador e em duas colunas no celular.
+- Animações refeitas: carteiro, unicórnio, yin-yang, gato-do-mato, aniversário, verão passado, recomeço, outono e inverno. A chuva ficou mais nítida, e o pombo voa para a frente.
+
+### Correções
+
+- Um carimbo aparecia solto no tema Pergaminho antigo.
+- Endereços com barra no final (`/temas/`) abrem a tela certa.
+
+## v12 · dezembro de 2026
+
+Versão que estava no ar antes do repositório. Está guardada em `oficina/base/v12.html`, e os testes conferem se as cartas feitas nela continuam abrindo.

@@ -1,0 +1,10 @@
+# Cabeçalhos de segurança. A Cloudflare lê este arquivo e manda estas linhas junto
+# com cada página; o próprio arquivo não aparece para quem visita.
+# A lista de scripts e estilos permitidos (CSP) fica dentro de cada página, porque a
+# impressão digital do script muda a cada montagem. Aqui vai só o que não cabe lá.
+/*
+  Content-Security-Policy: frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
