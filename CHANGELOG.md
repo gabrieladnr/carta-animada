@@ -20,6 +20,10 @@ Nada por enquanto.
 
 - **Entrega da Matilde:** em telas largas, uma segunda Matilde aparecia parada à direita. Agora ela pula da moita, deixa a carta, volta para o esconderijo e espia.
 
+### Bastidores
+
+- A montagem de teste da Cloudflare, que falhava em toda branch, tem agora a configuração que faltava.
+
 ## v20 · 23/12/2026
 
 ### Novidades
