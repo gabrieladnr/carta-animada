@@ -48,27 +48,28 @@ As medidas são feitas num servidor local, com o tamanho de tela de um celular. 
 
 ## Pendências por área
 
-Prioridade: P1 é a próxima a fazer, P2 é importante, P3 pode esperar.
+Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir. Prioridade: P1 é a próxima a fazer, P2 é importante, P3 pode esperar.
 
-| Área | Pendência | Prioridade |
-| --- | --- | --- |
-| Acessibilidade | Testar o site com um leitor de tela | P2 |
-| Segurança | Guardar as fontes no próprio site, para o Google não receber dados de quem visita | P2 |
-| Segurança | Conferir na Cloudflare se o endereço sem https leva sempre ao seguro e decidir sobre o HSTS, que obriga o navegador a usar https | P2 |
-| Segurança | Conferir a verificação em duas etapas nas contas do GitHub, da Cloudflare e do registro do domínio | P1 |
-| Testes | Abrir e escrever uma carta num celular de verdade, no Android e no iPhone | P1 |
-| Testes | Conferir o PDF e repetir os testes no Firefox e no Safari (WebKit) | P2 |
-| Peso | Desenhar os cartões de temas só quando aparecem na tela | P2 |
-| Peso | Montar o editor só quando a pessoa vai escrever, para aliviar a página inicial | P3 |
-| Navegação | Decidir se o tema passa a ser a primeira escolha visual | P2 |
-| Design | Revisar as miniaturas dos papéis, a começar pelo Areia | P2 |
-| Design | Mostrar a foto da animação nos cartões de temas, junto com o envelope | P2 |
-| Programação | Juntar a base e os ajustes num código só, em arquivos separados por assunto | P2 |
-| Publicação | Publicar só depois que os testes passarem, ou usar uma prévia antes do `main` | P2 |
+| Área | Pendência | Issue | Prioridade |
+| --- | --- | --- | --- |
+| Publicação | Fazer a Cloudflare publicar o que entra no `main` | #1 | P1 |
+| Acessibilidade | Testar o site com um leitor de tela | #4 | P2 |
+| Segurança | Guardar as fontes no próprio site, para o Google não receber dados de quem visita | #5 | P2 |
+| Segurança | Conferir na Cloudflare se o endereço sem https leva sempre ao seguro e decidir sobre o HSTS, que obriga o navegador a usar https | #6 | P2 |
+| Segurança | Conferir a verificação em duas etapas nas contas do GitHub, da Cloudflare e do registro do domínio | #2 | P1 |
+| Testes | Abrir e escrever uma carta num celular de verdade, no Android e no iPhone | #3 | P1 |
+| Testes | Conferir o PDF e repetir os testes no Firefox e no Safari (WebKit) | #7 | P2 |
+| Peso | Desenhar os cartões de temas só quando aparecem na tela | #8 | P2 |
+| Peso | Montar o editor só quando a pessoa vai escrever, para aliviar a página inicial | #9 | P3 |
+| Navegação | Decidir se o tema passa a ser a primeira escolha visual | #10 | P2 |
+| Design | Revisar as miniaturas dos papéis, a começar pelo Areia | #11 | P2 |
+| Design | Mostrar a foto da animação nos cartões de temas, junto com o envelope | #12 | P2 |
+| Programação | Juntar a base e os ajustes num código só, em arquivos separados por assunto | #13 | P2 |
+| Publicação | Publicar só depois que os testes passarem, ou usar uma prévia antes do `main` | #14 | P2 |
 
 ## Como manter em dia
 
-1. **Ao resolver uma pendência**, risque a linha com `~~` e a data, no mesmo envio.
+1. **Ao resolver uma pendência**, risque a linha com `~~` e a data no mesmo pull request, e feche a issue com `Closes #número`.
 2. **A cada versão nova no CHANGELOG**, rode `python testes/medir.py --gravar`, reveja as notas e acrescente uma linha ao histórico. O `testes/verificar.py` falha enquanto essa linha não existir.
 3. **Uma nota só sobe** quando as pendências P1 e P2 da área estiverem resolvidas.
 
