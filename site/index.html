@@ -27,7 +27,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qyPVpkmwNwamBWLz4Agm7xSODTOy9zTfarwMV74cTcA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FddsEP6NnnOcbz89+xotAVQQ/WxAENDoVmOePJ86mIo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Animada</title>
 <meta property="og:type" content="website">
@@ -303,6 +303,7 @@ button{cursor:pointer}
   <div class="acts" style="margin-top:10px"><button type="button" class="btn" id="lab-aplicar">Aplicar o que colei</button></div>
  </details>
  </div>
+ <div class="acts percurso-convite"><button type="button" class="btn" id="percurso-comecar"></button></div>
  <div class="filtro" id="lab-filtro" role="group" aria-label="Mostrar temas da categoria"></div>
  <div id="lab-cartoes"></div>
 </main>
@@ -658,6 +659,31 @@ button{cursor:pointer}
 .rodape{display:flex;gap:10px 30px;justify-content:space-between;align-items:flex-end;padding:26px 20px 34px;font-size:14px;color:var(--tx);opacity:.9}
 .rodape a{color:inherit;text-underline-offset:3px}
 .rodape a:hover{opacity:1;text-decoration-thickness:2px}
+/* Percurso pelos temas: a barra fica embaixo, com cores fixas, e a cena e a carta param acima dela (--barra é a altura) */
+.percurso-convite{margin:0 0 18px}
+.percurso{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px 16px;padding:14px 20px max(12px,env(safe-area-inset-bottom));background:var(--areia);color:var(--pedra)}
+.percurso-anda{position:absolute;inset:0 0 auto;height:4px;background:#5a3a2933}
+.percurso-anda i{display:block;height:100%;background:var(--pedra)}
+.percurso-nome{margin:0;line-height:1.3;font-size:14px}
+.percurso-nome b{display:block;font-size:17px}
+.percurso-botoes{display:flex;gap:4px}
+.percurso button{border:0;border-radius:999px;min-width:44px;min-height:44px;padding:8px 12px;background:none;color:inherit;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.percurso button:hover{background:#5a3a291f}
+.percurso button:focus-visible{outline:3px solid var(--pedra);outline-offset:1px}
+.percurso button:disabled{opacity:.45;cursor:default}
+.percurso svg{width:18px;height:18px;flex:none;fill:currentColor;shape-rendering:crispEdges}
+.percurso .percurso-ir,.percurso .percurso-ir:hover{background:var(--pedra);color:var(--areia);padding:8px 18px;white-space:nowrap}
+.percurso .back-ed{position:static;font-size:26px;line-height:1}
+@media(max-width:900px){.percurso-botoes span{display:none}}
+@media(max-width:620px){
+ .percurso{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+ .percurso .back-ed{grid-area:1/2;justify-self:end}
+ .percurso .percurso-ir{padding:8px 14px;font-size:14px}
+ .percurso-botoes{gap:0}
+}
+body:has(#percurso:not([hidden])) .scene.scene{min-height:calc(100svh - var(--barra,0px));padding-bottom:22px}
+body:has(#percurso:not([hidden])) .read.read{bottom:var(--barra,0px);padding-bottom:40px}
+body:has(#percurso:not([hidden])) :is(.scene .go,.scene .hint,.scene .ler-direto,.read .after,.read .rodape){display:none}
 /* Na cena de quem recebe, o rodapé sai de cena: a carta ocupa a tela inteira */
 body:has(#scene:not([hidden])) > .rodape{display:none}
 </style>
@@ -735,6 +761,19 @@ body:has(#scene:not([hidden])) > .rodape{display:none}
 </footer>
 </main>
 <div class="fly" id="fly" aria-hidden="true"></div>
+<!-- PERCURSO PELOS TEMAS: controles que aparecem sobre a cena (veja "percurso" no script) -->
+<section class="percurso" id="percurso" aria-label="Percurso pelos temas" hidden>
+ <div class="percurso-anda" aria-hidden="true"><i id="percurso-anda"></i></div>
+ <p class="percurso-nome" role="status"><b id="percurso-tema"></b> <span id="percurso-conta"></span></p>
+ <div class="percurso-botoes" role="group" aria-label="Controles da animação">
+  <button type="button" id="percurso-anterior" aria-label="Anterior"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h2v10H1zM9 1h2v10H9V9H7V8H5V7H3V5h2V4h2V3h2z"/></svg><span>Anterior</span></button>
+  <button type="button" id="percurso-pausa"></button>
+  <button type="button" id="percurso-repetir" aria-label="Repetir"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h5v1h2v2h1V1h1v5H7V5h2V4H8V3H4v1H3v4h1v1h4V8h2v1H9v1H8v1H4v-1H3V9H2V8H1V4h1V3h1z"/></svg><span>Repetir</span></button>
+  <button type="button" id="percurso-proxima" aria-label="Próxima"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 1h2v10H9zM1 1h2v2h2v1h2v1h2v2H7v1H5v1H3v2H1z"/></svg><span>Próxima</span></button>
+ </div>
+ <button type="button" class="percurso-ir" id="percurso-ir">Ir para a carta</button>
+ <button type="button" class="back-ed" id="percurso-fechar" aria-label="Fechar o percurso" title="Fechar o percurso" hidden>×</button>
+</section>
 
 <style>
 .read{position:fixed;inset:0;z-index:6;overflow-y:auto;padding:48px 16px 56px;display:none}
@@ -3031,7 +3070,7 @@ Object.assign(CENAS, {
     },
     async abrir({ok, T, brilho, todos}){
       const t = $('cs-trem'), r = $('cs-roda'), e = $('cs-env'), f = todos('.cs-fumo');
-      const gira = setInterval(() => r.setAttribute('visibility', r.getAttribute('visibility') === 'hidden' ? 'visible' : 'hidden'), 130 / VEL); ciclos.push(gira);
+      const gira = cadaTanto(() => r.setAttribute('visibility', r.getAttribute('visibility') === 'hidden' ? 'visible' : 'hidden'), 130 / VEL); ciclos.push(gira);
       const solta = (x, i) => anim(f[i % 8], [{opacity:.95, transform:T(x, -1)},{opacity:.7, transform:T(x - 8, -7), offset:.5},{opacity:0, transform:T(x - 18, -12)}], {duration:1300, easing:'steps(12)'});
       /* chega soltando fumaça e freia na plataforma */
       anim(t, [{transform:T(-96,4)},{transform:T(-14,4), offset:.7},{transform:T(6,4)}], {duration:2400, easing:'cubic-bezier(.2,.5,.5,1)'});
@@ -3043,7 +3082,7 @@ Object.assign(CENAS, {
       await ok(anim(e, [{transform:T(38,23)},{transform:T(38,21)},{transform:T(38,23)}], {duration:250, easing:'steps(3)'}));
       brilho(41, 25, ['#fbf1d8','#d9a441','#db7a63']);
       /* apita e segue viagem */
-      const g2 = setInterval(() => r.setAttribute('visibility', r.getAttribute('visibility') === 'hidden' ? 'visible' : 'hidden'), 110 / VEL); ciclos.push(g2);
+      const g2 = cadaTanto(() => r.setAttribute('visibility', r.getAttribute('visibility') === 'hidden' ? 'visible' : 'hidden'), 110 / VEL); ciclos.push(g2);
       solta(64, 0); solta(62, 1);
       anim(t, [{transform:T(6,4)},{transform:T(30,4), offset:.4},{transform:T(170,4)}], {duration:2200, easing:'cubic-bezier(.6,0,.9,.7)'}); await wait(950);
     }
@@ -4189,7 +4228,7 @@ Object.assign(CENAS, {
       return constel('virgem', 0, -9, '#5a6b3a', '#7f8f4a') + pas + serras(47, 9, 24, '#c9cf8a', '#e2e6a8') + moinho + chaoLargo(21, 13, '#d9ad4a') + trigo(25, 3, 2, 7, 12, ['#c4963a','#e0b860','#f0d080']) + `<g id="cs-moca" class="spr" data-f="A" visibility="hidden">${['A','B','C'].map(f => `<g class="c${f}">${moca(f)}</g>`).join('')}</g>` + `<g id="cs-fx" visibility="hidden">${feixe}</g>` + cartinha(0, 0, true) + trigo(35, 7, 2, 7, 12, ['#a87a28','#d9a840','#ffe08a']);
     },
     async abrir({ok, T, brilho, todos, fora}){
-      const m = $('cs-moca'), e = $('cs-env'), f = $('cs-fx'), pq = todos('.cs-pq'); let v = 0; ciclos.push(setInterval(() => { v ^= 1; pq.forEach((x, i) => x.setAttribute('visibility', i === v ? 'visible' : 'hidden')); }, 260));
+      const m = $('cs-moca'), e = $('cs-env'), f = $('cs-fx'), pq = todos('.cs-pq'); let v = 0; ciclos.push(cadaTanto(() => { v ^= 1; pq.forEach((x, i) => x.setAttribute('visibility', i === v ? 'visible' : 'hidden')); }, 260));
       /* vem pelo trigal, passando a mão nas espigas */
       m.setAttribute('visibility', 'visible'); await ok(anim(m, [{transform:T(-fora - 34,-4)},{transform:T(18,-4)}], {duration:1900 + fora*12, easing:'steps(34)'})); await wait(200);
       /* abaixa, escolhe com cuidado e ergue um feixe amarrado com fita */
@@ -4413,7 +4452,7 @@ Object.assign(CENAS, {
     async abrir({ok, T, brilho, todos, ciclo, topo}){
       const g = $('cs-gar'), rol = $('cs-rol'), e = $('cs-env'), ceu = $('cs-ceu2'), r = dado(9);
       const l0 = todos('.l0'), l1 = todos('.l1'); let vez = 0;
-      const pisca = setInterval(() => { vez ^= 1; l0.forEach(x => x.style.opacity = vez ? .45 : 1); l1.forEach(x => x.style.opacity = vez ? 1 : .45); }, 420);
+      const pisca = cadaTanto(() => { vez ^= 1; l0.forEach(x => x.style.opacity = vez ? .45 : 1); l1.forEach(x => x.style.opacity = vez ? 1 : .45); }, 420);
       /* a garrafa treme cada vez mais forte... */
       for (const d of [.5, .5, 1, 1]) await ok(anim(g, [{transform:T(34, -3)},{transform:T(34 - d, -3)},{transform:T(34 + d, -3)},{transform:T(34, -3)}], {duration:170, easing:'steps(4)'}));
       /* ...e a rolha voa para fora da tela, com a espuma atrás */
@@ -4481,7 +4520,7 @@ Object.assign(CENAS, {
       brilho(40, 16, ['#f9bd74','#e08a35','#b5641f']); pose('E'); await ok(anim(g, [{transform:T(22,-1)},{transform:T(22,-2)},{transform:T(22,-1)}], {duration:300, easing:'steps(3)'})); await wait(350);
       /* sai andando para o lado, e a carta estava embaixo dele */
       e.setAttribute('visibility', 'visible'); pose('F'); await wait(260);
-      let f = 0; const passo = setInterval(() => pose((f ^= 1) ? 'G' : 'F'), 150);
+      let f = 0; const passo = cadaTanto(() => pose((f ^= 1) ? 'G' : 'F'), 150);
       await ok(anim(g, [{transform:T(22,-1)},{transform:T(1,-1)}], {duration:1500, easing:'steps(21)'})); clearInterval(passo);
       pose('H'); await wait(300); brilho(40, 18, ['#ffffff','#ffd98a','#e0586a']);
       pose('I'); await wait(160); pose('H'); await wait(420);
@@ -4777,7 +4816,7 @@ Object.assign(CENAS, {
         todos('.cs-pet').slice(i*5, i*5 + 5).forEach((p, k) => anim(p, [{opacity:1, transform:T(x + k - 2, y)},{opacity:1, transform:T(x + k*2 - 6, y + 5), offset:.5},{opacity:0, transform:T(x + k*3 - 5, y + 11)}], {duration:900 + r()*400, easing:'steps(10)'}));
         ve('.cs-flo', false); ve('.cs-fr1', true); await wait(300); ve('.cs-fr1', false); ve('.cs-fr2', true); brilho(x, y, ['#ffffff','#e85a47','#f9b070']); await wait(200); }
       /* o sabiá chega pela direita com a carta no bico e pousa no galho */
-      let f = 0; const bate = () => setInterval(() => pose((f ^= 1) ? 'C' : 'B'), 110); let asas = bate();
+      let f = 0; const bate = () => cadaTanto(() => pose((f ^= 1) ? 'C' : 'B'), 110); let asas = bate();
       const longe = 86 + fora, voo = {duration:1700, easing:'cubic-bezier(.2,.5,.5,1)'}; e.setAttribute('visibility', 'visible');
       const rota = [[longe, -16],[66, -9],[46, -6],[38, -4]], offs = [0, .5, .8, 1];
       anim(e, rota.map(([x, y], i) => ({transform:`translate(${x - 38}px,${y + 4}px)`, offset:offs[i]})), voo);
@@ -4936,10 +4975,29 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let busy = false, timers = [], anims = [], andando = 0, ciclos = [];
 /* VEL: velocidade das animações (2 = metade do tempo, usada na prévia dos temas) */
 let VEL = 1;
-const wait = ms => new Promise(r => timers.push(setTimeout(r, still ? 0 : ms / VEL)));
+/* PAUSA: enquanto é true, nada anda. As esperas guardam quanto tempo ainda falta. */
+let PAUSA = false, paradas = [], ramoInicio = 0, ramoAltura = 0, ramoTempo;
+const contar = e => { e.desde = performance.now(); e.id = setTimeout(() => { timers.splice(timers.indexOf(e), 1); e.fim(); }, e.falta); };
+const wait = ms => new Promise(fim => { const e = {fim, falta:still ? 0 : ms / VEL}; timers.push(e); if (!PAUSA) contar(e); });
+/* setInterval que respeita a pausa e que fechar() encerra */
+const cadaTanto = (f, ms) => { const id = setInterval(() => { if (!PAUSA) f(); }, ms); ciclos.push(id); return id; };
+const parar = a => { a.pause(); paradas.push(a); };
+const pararTudo = () => document.getAnimations().forEach(a => { if (a.playState === 'running') parar(a); });
+function pausar(){
+  if (PAUSA) return; PAUSA = true;
+  timers.forEach(e => { clearTimeout(e.id); e.falta = Math.max(0, e.falta - (performance.now() - e.desde)); });
+  pararTudo();
+  /* o que começou no mesmo instante do toque */
+  requestAnimationFrame(() => { if (PAUSA) pararTudo(); });
+}
+function continuar(){
+  if (!PAUSA) return; PAUSA = false;
+  paradas.forEach(a => { if (a.playState === 'paused') a.play(); }); paradas = [];
+  timers.forEach(contar);
+}
 /* anim() usa a Web Animations API (element.animate), que anima direto no
    navegador, sem bibliotecas. fill:'forwards' mantém o último quadro. */
-const anim = (el, kf, o) => { if (!el) return null; const op = Object.assign({fill:'forwards'}, o); if (VEL !== 1) { if (typeof op.duration === 'number') op.duration /= VEL; if (op.delay) op.delay /= VEL; if (op.endDelay) op.endDelay /= VEL; } const a = el.animate(kf, Object.assign(op, still ? {duration:1} : {})); anims.push(a); return a; };
+const anim = (el, kf, o) => { if (!el) return null; const op = Object.assign({fill:'forwards'}, o); if (VEL !== 1) { if (typeof op.duration === 'number') op.duration /= VEL; if (op.delay) op.delay /= VEL; if (op.endDelay) op.endDelay /= VEL; } const a = el.animate(kf, Object.assign(op, still ? {duration:1} : {})); anims.push(a); if (PAUSA) parar(a); return a; };
 function faiscas(x, y, cores){
   for (let i = 0; i < 14; i++){
     const p = document.createElement('div'); p.className = 'px';
@@ -4985,7 +5043,7 @@ async function abrir(){
   let env;
   const ok = a => a ? a.finished.catch(() => new Promise(() => {})) : null;
   const T = (x, y, sx = 1, sy = 1) => `translate(${x}px,${y}px) scale(${sx},${sy})`;
-  const ciclo = (el, fs, ms) => { const id = setInterval(() => { el.dataset.f = fs[(fs.indexOf(el.dataset.f) + 1) % fs.length]; }, ms / VEL); ciclos.push(id); return id; };
+  const ciclo = (el, fs, ms) => { const id = cadaTanto(() => { el.dataset.f = fs[(fs.indexOf(el.dataset.f) + 1) % fs.length]; }, ms / VEL); return id; };
   if (CENAS[C.anim]) {
     env = await abrirCenaSitio({ok, T, ciclo});
   } else if (C.anim === 'panela') {
@@ -5468,7 +5526,7 @@ async function abrir(){
 }
 /* Para tudo: cancela esperas, animações e ciclos, e devolve a cena ao início. */
 function fechar(){
-  timers.forEach(clearTimeout); timers = [];
+  timers.forEach(e => clearTimeout(e.id)); timers = [];
   anims.forEach(a => { try { a.cancel(); } catch(e) {} }); anims = [];
   document.querySelectorAll('.px').forEach(p => p.remove());
   read.classList.remove('show','on','bg','direta'); scene.inert = false; fly.classList.remove('on'); fly.replaceChildren(); box.className = 'box'; $('pombo').className = 'pombo';
@@ -5488,6 +5546,7 @@ desenharNuvens();
    Numa carta curta, que não rola, ele cresce sozinho em alguns segundos. */
 function crescerRamo(){
   if (C.papel !== 'sementes' || !read.classList.contains('on')) return;
+  if (PAUSA) { clearTimeout(ramoTempo); ramoInicio += 250; ramoTempo = setTimeout(crescerRamo, 250); return; }
   const sobra = read.scrollHeight - read.clientHeight, curta = read.querySelector('.sheet').offsetHeight < read.clientHeight * .95;
   const p = still ? 1 : curta ? Math.min(1, (Date.now() - ramoInicio) / 9000) : Math.min(1, .08 + .92 * read.scrollTop / Math.max(1, sobra * .82));
   /* o ramo não encolhe quando a pessoa rola de volta */
@@ -5495,7 +5554,6 @@ function crescerRamo(){
   read.style.setProperty('--cresce', ramoAltura); read.classList.toggle('floriu', ramoAltura >= 1);
   if (curta && ramoAltura < 1) ramoTempo = setTimeout(crescerRamo, 250);
 }
-let ramoInicio = 0, ramoAltura = 0, ramoTempo;
 new MutationObserver(() => {
   const aberta = read.classList.contains('on');
   if (aberta && !ramoInicio) { ramoInicio = Date.now(); ramoAltura = 0; crescerRamo(); }
@@ -5778,7 +5836,7 @@ function iniciarEditor(){
     document.querySelectorAll('.cartao').forEach((c, i) => c.classList.toggle('ativo', +c.dataset.k === k));
   }
   function desenharCartoes(temas){
-    const raiz = $('lab-cartoes'), filtro = $('lab-filtro'); raiz.replaceChildren(); filtro.replaceChildren();
+    const raiz = $('lab-cartoes'), filtro = $('lab-filtro'); raiz.replaceChildren(); filtro.replaceChildren(); catalogo = temas; convidar('Todos');
     const grupos = porCategoria(temas, t => t.key), secoes = [];
     /* um botão por categoria; "Todos" mostra o catálogo inteiro */
     ['Todos', ...grupos.map(g => g[0])].forEach((nome, i) => {
@@ -5877,6 +5935,73 @@ function iniciarEditor(){
     botao.focus({preventScroll:true});
     setTimeout(() => { if ('scrollRestoration' in history) history.scrollRestoration = 'auto'; }, 400);
   }
+  /* ---- percurso: passa pelos temas em sequência, com a animação e depois o modelo da carta ----
+     Mostra a carta que a pessoa está escrevendo ou, se ela ainda não escreveu, uma de exemplo.
+     Nada é gravado: ao sair, a carta volta a ser a de antes. */
+  const EXEMPLO = {saudacao:'Oi!', texto:'Esta é uma carta de exemplo, com o papel, a letra e as cores deste tema.\n\nGostou? Toque em “Ir para a carta” e troque estas palavras pelas suas.', despedida:'Com carinho,', assinatura:'Carta Animada'};
+  const PAUSAR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pausar</span>', TOCAR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h2v1h2v1h2v1h2v1h1v2h-1v1H8v1H6v1H4v1H2z"/></svg><span>Continuar</span>', RECOMECAR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h2v1h2v1h2v1h2v1h1v2h-1v1H8v1H6v1H4v1H2z"/></svg><span>Recomeçar</span>';
+  const barra = $('percurso');
+  let catalogo = [], passos = [], passo = 0, acabou = false, minhaCarta = null;
+  function convidar(categoria){
+    $('percurso-comecar').textContent = categoria === 'Todos' ? '▶ Ver todas as animações em sequência' : '▶ Ver em sequência: ' + categoria;
+  }
+  $('lab-filtro').addEventListener('click', e => { const b = e.target.closest('button'); if (b) convidar(b.textContent); });
+  function botaoPausa(){
+    const b = $('percurso-pausa'); b.innerHTML = acabou ? RECOMECAR : PAUSA ? TOCAR : PAUSAR;
+    b.setAttribute('aria-label', b.textContent);
+  }
+  function medirBarra(){ if (!barra.hidden) document.documentElement.style.setProperty('--barra', barra.offsetHeight + 'px'); }
+  addEventListener('resize', medirBarra);
+  async function irAoPasso(n){
+    passo = Math.max(0, Math.min(passos.length - 1, n)); acabou = false;
+    const {t, categoria} = passos[passo];
+    continuar(); fechar();
+    C = Object.assign({}, minhaCarta, escreveu() ? {} : {...EXEMPLO, para:minhaCarta.para.trim() || 'você'}, {tema:t.key, tinta:'auto'}, t.esc, {anim:t.esc.anim || TEMA_ANIM[t.key] || minhaCarta.anim});
+    aplicar(true); scene.inert = true; scrollTo(0,0);
+    $('percurso-tema').textContent = t.nome;
+    $('percurso-conta').textContent = `${passo + 1} de ${passos.length} · ${categoria}`;
+    $('percurso-anda').style.width = (passo + 1) / passos.length * 100 + '%';
+    $('percurso-anterior').disabled = passo === 0; $('percurso-proxima').disabled = passo === passos.length - 1;
+    botaoPausa(); medirBarra();
+    /* fechar() cancela estas esperas: se a pessoa muda de tema, o que vem depois do await não acontece */
+    await wait(1400);
+    if (C.anim === 'nenhuma') read.classList.add('on','show','bg'); else await abrir();
+    if (still) return;   /* com movimento reduzido, quem passa de tema é a pessoa */
+    await wait(9000);
+    if (passo < passos.length - 1) irAoPasso(passo + 1); else { acabou = true; botaoPausa(); }
+  }
+  function sairDoPercurso(){
+    continuar(); fechar(); VEL = 1; scene.hidden = true; barra.hidden = true; $('percurso-fechar').hidden = true;
+    C = minhaCarta; minhaCarta = null; aplicar(false);
+  }
+  $('percurso-comecar').addEventListener('click', () => {
+    passos = [...document.querySelectorAll('#lab-cartoes .categoria:not([hidden])')].flatMap(sec => [...sec.querySelectorAll('.cartao')].map(cartao => ({cartao, categoria:sec.getAttribute('aria-label'), k:+cartao.dataset.k, t:catalogo[cartao.dataset.k]})));
+    if (!passos.length) return;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    minhaCarta = C; VEL = 2; lab.hidden = true; scene.hidden = false; barra.hidden = false; $('percurso-fechar').hidden = false; $('percurso-pausa').hidden = still;
+    irAoPasso(0); $(still ? 'percurso-proxima' : 'percurso-pausa').focus({preventScroll:true});
+  });
+  $('percurso-anterior').addEventListener('click', () => { irAoPasso(passo - 1); if (!passo) $('percurso-repetir').focus(); });
+  $('percurso-proxima').addEventListener('click', () => { irAoPasso(passo + 1); if (passo === passos.length - 1) $('percurso-repetir').focus(); });
+  $('percurso-repetir').addEventListener('click', () => irAoPasso(passo));
+  $('percurso-pausa').addEventListener('click', () => { if (acabou) return irAoPasso(0); if (PAUSA) continuar(); else pausar(); botaoPausa(); });
+  $('percurso-ir').addEventListener('click', () => {
+    const {t, k} = passos[passo]; sairDoPercurso(); usar(t, k); ed.hidden = false; scrollTo(0,0);
+    setTimeout(() => { if ('scrollRestoration' in history) history.scrollRestoration = 'auto'; }, 400);
+  });
+  /* Ao fechar, a página de temas abre no cartão do tema que estava passando */
+  $('percurso-fechar').addEventListener('click', () => {
+    const {cartao} = passos[passo]; sairDoPercurso(); lab.hidden = false;
+    voltaAoTema = {botao:[...cartao.querySelectorAll('button')].find(b => b.textContent === 'Prévia da animação'), altura:innerHeight * .7}; reencontrarTema();
+  });
+  document.addEventListener('keydown', e => {
+    if (barra.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+    const b = {ArrowLeft:'percurso-anterior', ArrowRight:'percurso-proxima', Escape:'percurso-fechar'}[e.key];
+    if (b) { e.preventDefault(); $(b).click(); }
+  });
+  /* Quem troca de aba ou de aplicativo não perde nenhum tema */
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !barra.hidden && !acabou && !still) { pausar(); botaoPausa(); } });
+
   const voltarLab = document.createElement('button');
   voltarLab.className = 'back-ed'; voltarLab.textContent = '← Voltar aos temas'; voltarLab.hidden = true; document.body.append(voltarLab);
   voltarLab.addEventListener('click', () => { fechar(); VEL = 1; $('go').hidden = false; $('hint').hidden = false; scene.hidden = true; voltarLab.hidden = true; devolverCarta(); lab.hidden = false; reencontrarTema(); });
@@ -6325,7 +6450,7 @@ async function rota(){
 
   /* Voltar/avançar do navegador: mostra a tela do novo endereço. */
   addEventListener('popstate', () => {
-    if (desfazendo) { desfazendo = false; return; }
+    if (desfazendo) { desfazendo = false; const m = telaVisivel(); if (m && m !== scene && ROTA_DA_TELA[m.id] !== caminho()) mudarEndereco(ROTA_DA_TELA[m.id], false); return; }
     if(tipoFragmento())return;
     if (previaAberta()) { [...document.querySelectorAll('.back-ed')].find(b => !b.hidden).click(); return; }
     mudarEndereco(ROTA_DA_TELA[mostrarTela(ROTAS[caminho()] || 'inicio')], true);
