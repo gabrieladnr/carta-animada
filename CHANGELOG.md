@@ -4,7 +4,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 ## Não lançado
 
-Nada por enquanto.
+### Mudanças
+
+- Os seis temas da categoria **Ateliê** foram para as categorias que já existiam, e a Ateliê saiu: Chocolate e céu e Café, matcha e céu em Mesa e casa; Rosa antigo em Amor e saudade; Ameixa e pistache, Pitanga madura e Pitangueira em Jardim e quintal.
 
 ## v23 · 24/12/2026
 
