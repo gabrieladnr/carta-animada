@@ -6,6 +6,17 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v23 · 24/12/2026
+
+### Novidades
+
+- Categoria **Ateliê**, com quatro temas feitos a partir das propostas de marca do P.S. escrito com cuidado. Cada um tem papel, carimbo, cor de lacre e animação próprios:
+  - **Chocolate e céu:** o avião do correio aéreo decola, volta e solta a carta de paraquedas.
+  - **Café, matcha e céu:** o matcha é batido na tigela e a carta sobe da espuma.
+  - **Rosa antigo:** a fita da caixa de lembranças se solta, a tampa abre e a carta sai entre pétalas secas.
+  - **Ameixa e pistache:** a cera derrete na vela, pinga no envelope e recebe o carimbo.
+- Três envelopes novos (Azul-céu, Matcha latte e Pistache) e quatro cores de lacre (Caramelo, Azul-céu, Rosa antigo e Ameixa), que servem para qualquer carta.
+
 ## v22 · 24/12/2026
 
 ### Novidades

@@ -28,7 +28,8 @@ E=[["bolso","Bolso de biblioteca","#cfae7c"],["estacao","Carimbo de estação","
 exec(open('zodiaco.py',encoding='utf-8').read());P+=ZP;D+=ZD;A+=ZA
 exec(open('anonovo.py',encoding='utf-8').read())
 A+=[["gatobolo","Bolo que vira gato"]]
-lista('PAPEIS',P);lista('ENVS',E);lista('ANIMS',A)
+exec(open('marca.py',encoding='utf-8').read())
+lista('PAPEIS',P);lista('ENVS',E);lista('CERAS',CE);lista('ANIMS',A)
 m=re.search(r'^const DESENHOS = .*$',s,re.M)[0]
 troca(m,m.replace('["liso"',','.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in D)+',["liso"'))
 # --- temas: nome, papel, letra, envelope, lacre, carimbo, animação, tinta, cores da planilha
@@ -64,6 +65,7 @@ T=[("cafe","Varanda com café","Manchado de café","Bilhete","Kraft","Marrom ped
 ("amazonianoite","Amazônia · noite","Rosa","Cursiva","Verde-folha","Verde-escuro","Vitória-régia","Vitória-régia abrindo","","0F2A2E F2B8CC 2A1320 4E8A5B 82B88C 356540 F2B8CC FFF3F6 3C7A55 1F4A50")]
 T+=ZT
 T+=T_ANONOVO
+T+=T_MARCA
 rgb=lambda h:[int(h.lstrip('#')[i:i+2],16) for i in(0,2,4)]
 hx=lambda v:'#'+''.join('%02x'%max(0,min(255,round(x))) for x in v)
 mix=lambda a,b,t:hx([x+(y-x)*t for x,y in zip(rgb(a),rgb(b))])
@@ -79,7 +81,7 @@ for k,nome,pap,let,env,cera,des,ani,tinta,cs in T:
     # destaque do título: a primeira cor do tema com contraste de pelo menos 4,5
     ti=next((c for c in (cx3,s1,cx,s4,cx2,acc) if con(c,bg)>=4.5),None) or tx
     h2=next(c for c in [mix(bg,'#000000',t/20) for t in range(20)] if con(c,'#ede4d3')>=5)
-    cor=dict(bg=bg,bg2=mix(bg,'#000000',.22),tx=tx,ti=ti,h2=h2,acc=acc,acct=acct,cx=cx,cx2=cx2,cx3=cx3,cxd=mix(cx,cx3,.35),cxd2=mix(cx3,'#ffffff',.4),s1=s1,s2=s2,s3=s3,s4=s4)
+    cor=dict(bg=bg,bg2=mix(bg,'#000000',.22),tx=tx,ti=ti,h2=h2,acc=acc,acct=acct,cx=cx,cx2=cx2,cx3=cx3,cxd=mix(cx,cx3,.35),cxd2=mix(cx3,'#ffffff',.4),s1=s1,s2=s2,s3=s3,s4=s4); cor.update(CORES_MARCA.get(k,{})); tx,ti,h2=cor['tx'],cor['ti'],cor['h2']
     print(nome,'tx %.1f ti %.1f acct %.1f h2 %.1f'%(con(tx,bg),con(ti,bg),con(acct,acc),con(h2,'#ede4d3')))
     linhas.append('  ["%s","%s",{%s}]'%(k,nome,','.join('%s:"%s"'%i for i in cor.items())))
     plan.append([nome,pap,let,env,cera,des,ani]+([tinta] if tinta else []))
@@ -116,11 +118,11 @@ IC={'grao':["...xxx...","..xxx.xx.",".xxxx.xxx",".xxx.xxxx","xxxx.xxx.","xxx.xxx
 'fogueira':["....x....","...xx....","...xxx...","..xxxx.x.",".xx.xxxx.",".xx..xxx.","..xx.xx..","xx.xxx.xx","..xx.xx.."],
 'peixe':[".........","...xxx...","x.xxxxx..","xxxxxx.x.","xxxxxxxxx","xxxxxxxx.","x.xxxxx..","...xxx...","........."],
 'planeta':["...xxx..x","..xxxxxxx",".xxxxxxx.",".xxxxxx.x",".xxxxx.xx","xxxx..xxx","xx..xxxx.","x.xxxxx..","...xxx..."]}
-IC.update(ZIC);IC.update(IC_ANONOVO)
+IC.update(ZIC);IC.update(IC_ANONOVO);IC.update(IC_MARCA)
 troca('const ICON = {\n','const ICON = {\n'+''.join('  %s:%s,\n'%(k,json.dumps(v,separators=(',',':'))) for k,v in IC.items()))
 # --- link: opções novas entram numa lista à parte, só do formato 3/4
 V12=['amorverao','veraopassado','jardimsecreto','recomeco','cartasguardadas','depoisdachuva','correioelegante','cerrado','cafecombolo','aniversario']
-novos=[[p[0] for p in P],[],[e[0] for e in E],[],[d[0] for d in D],['amorverao']+[a[0] for a in A],V12+[t[0] for t in T],[],[]]
+novos=[[p[0] for p in P],[],[e[0] for e in E],[c[0] for c in CE],[d[0] for d in D],['amorverao']+[a[0] for a in A],V12+[t[0] for t in T],[],[]]
 i=s.index('\n',s.index('const opcoesV3='))+1
 s=s[:i]+'''/* As listas acima são imutáveis: os links já enviados guardam a POSIÇÃO de cada opção.
    As opções criadas depois entram aqui, sempre no fim. Só os formatos 3 e 4 as conhecem;
@@ -189,12 +191,12 @@ troca("{transform:'translate(8%,-60%) rotate(-10deg)', offset:.25},{transform:'t
 troca("{duration:1500, easing:'cubic-bezier(.5,0,.8,.6)'}","{duration:1150, easing:'cubic-bezier(.3,.1,.8,.7)'}")
 # --- cena: botão, desenho e abertura
 troca('  <button class="go" id="go">','  <!-- Cenas de jardim e bioma: um botão só para todas (veja CENAS no script) -->\n  <button class="gato cena" id="cena-sitio" hidden><svg viewBox="0 0 80 32" aria-hidden="true" id="sv-cena-sitio"></svg></button>\n  <button class="go" id="go">')
-troca('/* Monta a folha da carta (papel,',open('cenas/1-jardim-e-biomas.js',encoding='utf-8').read().replace('/* Mostra e desenha a cena',open('cenas/2-biblioteca-cinema-trem-bruxa.js',encoding='utf-8').read()+open('cenas/3-aniversario-verao-recomeco.js',encoding='utf-8').read()+open('cenas/4-estacoes-carteiro-magia.js',encoding='utf-8').read()+open('cenas/5-chuva-triste.js',encoding='utf-8').read()+open('cenas/6-gato-e-lobo-no-cerrado.js',encoding='utf-8').read()+open('cenas/7-pampa-pantanal-amazonia.js',encoding='utf-8').read()+open('cenas/8-zodiaco.js',encoding='utf-8').read()+open('cenas/9-ano-novo.js',encoding='utf-8').read()+open('cenas/10-cafe-com-bolo.js',encoding='utf-8').read()+'/* Mostra e desenha a cena')+'\n/* Monta a folha da carta (papel,')
+troca('/* Monta a folha da carta (papel,',open('cenas/1-jardim-e-biomas.js',encoding='utf-8').read().replace('/* Mostra e desenha a cena',open('cenas/2-biblioteca-cinema-trem-bruxa.js',encoding='utf-8').read()+open('cenas/3-aniversario-verao-recomeco.js',encoding='utf-8').read()+open('cenas/4-estacoes-carteiro-magia.js',encoding='utf-8').read()+open('cenas/5-chuva-triste.js',encoding='utf-8').read()+open('cenas/6-gato-e-lobo-no-cerrado.js',encoding='utf-8').read()+open('cenas/7-pampa-pantanal-amazonia.js',encoding='utf-8').read()+open('cenas/8-zodiaco.js',encoding='utf-8').read()+open('cenas/9-ano-novo.js',encoding='utf-8').read()+open('cenas/10-cafe-com-bolo.js',encoding='utf-8').read()+open('cenas/11-propostas-de-marca.js',encoding='utf-8').read()+'/* Mostra e desenha a cena')+'\n/* Monta a folha da carta (papel,')
 troca("desenharNoel(); desenharVaral();\n  $('envpx')","desenharNoel(); desenharVaral(); desenharCenaSitio();\n  $('envpx')")
 troca("desenharAriranha(); desenharGatas();\n  aplicarTema();","desenharAriranha(); desenharGatas(); desenharCenaSitio();\n  aplicarTema();")
 troca("  if (C.anim === 'panela') {\n    await ok(","  if (CENAS[C.anim]) {\n    env = await abrirCenaSitio({ok, T, ciclo});\n  } else if (C.anim === 'panela') {\n    await ok(")
 troca("$('panela').addEventListener('click', abrir);","$('panela').addEventListener('click', abrir); $('cena-sitio').addEventListener('click', abrir);")
-troca("  azulesc:{e1:'#24366b'","  /* bolso colado na frente, com a ficha de empréstimo aparecendo; e carimbo redondo de estação */\n  bolso:{e1:'#cfae7c',e2:'#ab8a5a',e3:'#c2a06d',fb:'#1f3f8f',fc:'#f6efdc',f:'linhas',bolso:true},\n  estacao:{e1:'#efe3c6',e2:'#cdbd97',e3:'#e4d5b2',fb:'#a63d2f',fc:'#f3e6c8',f:'listras',postal:'#74281d'},\n  azulesc:{e1:'#24366b'")
+troca("  azulesc:{e1:'#24366b'","  /* bolso colado na frente, com a ficha de empréstimo aparecendo; e carimbo redondo de estação */\n  bolso:{e1:'#cfae7c',e2:'#ab8a5a',e3:'#c2a06d',fb:'#1f3f8f',fc:'#f6efdc',f:'linhas',bolso:true},\n  estacao:{e1:'#efe3c6',e2:'#cdbd97',e3:'#e4d5b2',fb:'#a63d2f',fc:'#f3e6c8',f:'listras',postal:'#74281d'},\n"+ENV_MARCA+"  azulesc:{e1:'#24366b'")
 troca("  f += `<rect x=\"1\" y=\"29\" width=\"46\"","""  if (d.bolso) {
     const q = quadro(48, 32).r(6, 15, 10, 9, 'f').r(7, 17, 8, 1, 'v').r(7, 19, 8, 1, 'a').r(4, 20, 14, 9, 'b').r(4, 20, 14, 1, 'l').r(4, 21, 1, 8, 'l').r(17, 21, 1, 8, 's').r(10, 20, 2, 1, 'f').r(7, 24, 8, 1, 's').r(7, 26, 5, 1, 's');
     f += bitmap(q.rows, {f:'#fbf6e6', v:'#9a3b3b', a:'#8fa3cf', b:'#b8945f', l:'#dcbf90', s:'#8f6f40'}, 0, 0);

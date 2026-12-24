@@ -39,6 +39,7 @@ Dentro de `site/`:
 | O desenho ou o movimento de uma animação | `oficina/cenas/`, um arquivo por grupo de cenas |
 | Temas, papéis e carimbos dos signos | `oficina/zodiaco.py` |
 | Tema, papel e carimbo de Ano-novo | `oficina/anonovo.py` |
+| Temas da categoria Ateliê, com papéis, envelopes, lacres e carimbos | `oficina/marca.py` |
 | Outros temas, papéis, cores e categorias | `oficina/montar.py` e `oficina/ajustes/1-temas-e-categorias.py` |
 | Nome na abertura e saudação | `oficina/ajustes/2-nome-e-saudacao.py` |
 | Celular, rodapé e listas com "Trocar" | `oficina/ajustes/3-celular-e-rodape.py` |

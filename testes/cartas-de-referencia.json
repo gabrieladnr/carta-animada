@@ -768,5 +768,49 @@
    "para": "Para Ana",
    "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
   }
+ },
+ "chocolateceu": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkuBSAYNUhIQcOnw6NvIGUgY2Fmw6kg4p2k77iPJ6G",
+  "aparece": {
+   "tema": "chocolateceu",
+   "estilo": "f-serifa p-ceunevoa",
+   "animacao": "cena-sitio:Ligar o avião do correio",
+   "dica": "Toque no avião: tem carta a bordo.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cafematcha": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkvACEZNklJQcOnw6NvIGUgY2Fmw6kg4p2k77iPC35",
+  "aparece": {
+   "tema": "cafematcha",
+   "estilo": "f-mao p-ramomatcha",
+   "animacao": "cena-sitio:Bater o matcha",
+   "dica": "Toque na tigela para bater o matcha.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "rosaantigo": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkwAiEaN0pKQcOnw6NvIGUgY2Fmw6kg4p2k77iPGR3",
+  "aparece": {
+   "tema": "rosaantigo",
+   "estilo": "f-cursiva p-rosapo",
+   "animacao": "cena-sitio:Abrir a caixa de lembranças",
+   "dica": "Puxe a fita da caixa de lembranças.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "ameixapistache": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkxBiIbOEtLQcOnw6NvIGUgY2Fmw6kg4p2k77iPETJ",
+  "aparece": {
+   "tema": "ameixapistache",
+   "estilo": "f-garamond p-ramoameixa",
+   "animacao": "cena-sitio:Derreter a cera do lacre",
+   "dica": "Toque na vela para lacrar a carta.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
  }
 }
