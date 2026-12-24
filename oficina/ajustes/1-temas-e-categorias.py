@@ -141,7 +141,7 @@ troca("(TEMAS.find(x => x[0] === C.tema) || TEMAS[0])[2]","(TEMAS.find(x => x[0]
 troca("|| HERO.primavera","|| HERO.basico || {}")
 troca("|| ORIG.TEMAS[0])[2]","|| ORIG.TEMAS.find(t => t[0] === 'basico'))[2]")
 # --- categorias
-CAT=[("Clássicos","basico classico correios cartasguardadas pergaminho"),("Estações","ipe verao folhas neve depoisdachuva"),
+CAT=[("Clássicos","basico classico correios cartasguardadas pergaminho"),("Ateliê","chocolateceu cafematcha rosaantigo ameixapistache pitangamadura florpitanga"),("Estações","ipe verao folhas neve depoisdachuva"),
 ("Biomas","amazoniadia amazonianoite caatingadia caatinganoite cerradodia cerrado cerradonoite matadia matanoite pampadia pampanoite pantanaldia pantanalnoite"),("Jardim e quintal","botanico jardimsecreto recomeco broto banho matilde sitio pitanga"),
 ("Amor e saudade","romance amorverao correioelegante veraopassado chuvatriste"),("Bichos","gatinhas profundo cascudo fogueira rio"),
 ("Magia","primavera fadas gnomos bruxa noite"),("Mesa e casa","receita cafe cafecombolo boteco"),("Festas","anonovo aniversario natal orgulho"),("Passeios","biblioteca cinema trem espacial"),("Zodíaco"," ".join(SIG))]
@@ -201,6 +201,6 @@ troca("function bitmap(rows, cores, x0, y0){","function bitmap(rows, cores, x0 =
 # medidas da tela em pixels da cena: "fora" é o que sobra de cada lado e "topo", acima; servem para os personagens entrarem de fora da tela
 troca("  await CENAS[C.anim].abrir({...ferramentas, brilho,","  const cx = sv.getBoundingClientRect(), un = cx.width/80 || 1, fora = Math.max(6, Math.ceil(cx.left/un)), topo = Math.max(10, Math.ceil(cx.top/un));\n  await CENAS[C.anim].abrir({...ferramentas, brilho, fora, topo,")
 troca('["cerrado","Cerrado",','["cerrado","Cerrado · entardecer",')
-troca("'2026-12-22n'","'2026-12-23b'")
+troca("'2026-12-22n'","'2026-12-24a'")
 
-troca(".p-telegrama .sheet{border:2px",zpapel()+papel_virada()+".p-telegrama .sheet{border:2px")
+troca(".p-telegrama .sheet{border:2px",zpapel()+papel_virada()+papeis_marca()+".p-telegrama .sheet{border:2px")

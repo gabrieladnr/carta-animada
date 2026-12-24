@@ -768,5 +768,71 @@
    "para": "Para Ana",
    "texto": "23 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
   }
+ },
+ "chocolateceu": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkuBSAZNUhIQcOnw6NvIGUgY2Fmw6kg4p2k77iPJ7U",
+  "aparece": {
+   "tema": "chocolateceu",
+   "estilo": "f-serifa p-caldacaramelo",
+   "animacao": "cena-sitio:Esquentar o chocolate",
+   "dica": "Toque na caneca e olhe para o céu.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "cafematcha": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkvACEZNklJQcOnw6NvIGUgY2Fmw6kg4p2k77iPC35",
+  "aparece": {
+   "tema": "cafematcha",
+   "estilo": "f-mao p-ramomatcha",
+   "animacao": "cena-sitio:Bater o matcha",
+   "dica": "Toque na tigela para bater o matcha.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "rosaantigo": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkwAiEaN0pKQcOnw6NvIGUgY2Fmw6kg4p2k77iPGR3",
+  "aparece": {
+   "tema": "rosaantigo",
+   "estilo": "f-cursiva p-rosapo",
+   "animacao": "cena-sitio:Abrir a caixa de lembranças",
+   "dica": "Puxe a fita da caixa de lembranças.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "ameixapistache": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkxBiIcOEtLQcOnw6NvIGUgY2Fmw6kg4p2k77iPIkG",
+  "aparece": {
+   "tema": "ameixapistache",
+   "estilo": "f-garamond p-ameixaspistaches",
+   "animacao": "cena-sitio:Balançar o galho da ameixeira",
+   "dica": "Toque no galho: tem ameixa madura.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "pitangamadura": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkyByMeG0xMQcOnw6NvIGUgY2Fmw6kg4p2k77iPD7Q",
+  "aparece": {
+   "tema": "pitangamadura",
+   "estilo": "f-antiga p-sucopitanga",
+   "animacao": "cena-sitio:Esperar a pitanga amadurecer",
+   "dica": "Toque na pitanga para ela amadurecer.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "florpitanga": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkzASQdOU1NQcOnw6NvIGUgY2Fmw6kg4p2k77iPPHi",
+  "aparece": {
+   "tema": "florpitanga",
+   "estilo": "f-bilhete p-florpitangueira",
+   "animacao": "cena-sitio:Chamar o sabiá",
+   "dica": "Toque nas flores e espere o sabiá.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
  }
 }

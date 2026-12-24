@@ -6,6 +6,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v23 · 24/12/2026
+
+### Novidades
+
+- Categoria **Ateliê**, com seis temas feitos a partir das propostas de marca do P.S. escrito com cuidado. Cada um tem papel, carimbo, cor de lacre e animação próprios:
+  - **Chocolate e céu:** o vapor do chocolate quente vira nuvem, chove caramelo e a carta desce do céu até o chantili.
+  - **Café, matcha e céu:** o matcha é batido na tigela e a carta sobe da espuma.
+  - **Rosa antigo:** a fita da caixa de lembranças se solta, a tampa abre e a carta sai entre pétalas secas.
+  - **Ameixa e pistache:** a ameixa cai do galho, quica no pistache, e a casca se abre com a carta dentro.
+  - **Pitanga madura:** a pitanga passa de verde a laranja, vermelha e quase roxa, cai na tigela de suco, e a carta salta do respingo.
+  - **Pitangueira:** as flores brancas viram pitangas, e um sabiá-laranjeira traz a carta e leva uma fruta.
+- Cinco envelopes novos (Chocolate com caramelo, Matcha latte, Ameixa com pistache, Pitanga madura e Folha de pitangueira) e sete cores de lacre (Caramelo, Azul-céu, Rosa antigo, Ameixa, Rosa seco, Pitanga e Pitanga roxa), que servem para qualquer carta.
+
 ## v22 · 24/12/2026
 
 ### Novidades

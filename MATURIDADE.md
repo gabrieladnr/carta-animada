@@ -18,7 +18,7 @@ Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo mod
 
 | Área | Nota | Resumo |
 | --- | --- | --- |
-| Acessibilidade | 4 | Teste automático em 156 situações, sem problemas: todas as telas, no computador e no celular, e a abertura e a carta dos 70 temas. Há opção de ler sem animação. Falta testar com leitor de tela. |
+| Acessibilidade | 4 | Teste automático em 168 situações, sem problemas: todas as telas, no computador e no celular, e a abertura e a carta dos 76 temas. Há opção de ler sem animação. Falta testar com leitor de tela. |
 | Segurança e privacidade | 4 | A carta vai dentro do link e não passa por servidor. Só o script da própria página pode rodar. Testes conferem que código escrito numa carta não funciona. As fontes ainda vêm do Google. |
 | Qualidade dos testes | 4 | Todos os temas, as cartas antigas, segurança, acessibilidade, medidas e o percurso completo de quem escreve e de quem recebe rodam a cada envio. Só no Chromium; falta celular de verdade, Safari, Firefox e o PDF. |
 | Peso e desempenho | 3 | Um arquivo só, leve depois de comprimido. A página de temas desenha tudo de uma vez e tem elementos demais. |
@@ -34,14 +34,14 @@ Medidas de 24/12/2026, feitas por `testes/medir.py`.
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página, sem compressão | 820 KB | até 1.000 KB |
-| Peso da página, comprimida (gzip) | 218 KB | até 300 KB |
+| Peso da página, sem compressão | 910 KB | até 1.000 KB |
+| Peso da página, comprimida (gzip) | 239 KB | até 300 KB |
 | Primeira pintura, processador 4× mais lento, sem contar as fontes | 0,1 s | até 1,8 s |
-| Elementos em `/` | 14.476 | até 5.000 ⚠️ |
-| Elementos em `/escrever` | 14.476 | até 5.000 ⚠️ |
-| Elementos em `/temas` | 69.270 | até 20.000 ⚠️ |
+| Elementos em `/` | 15.173 | até 5.000 ⚠️ |
+| Elementos em `/escrever` | 15.173 | até 5.000 ⚠️ |
+| Elementos em `/temas` | 74.765 | até 20.000 ⚠️ |
 | Telas sem título principal (`<h1>`) único | 0 | até 0 |
-| Temas disponíveis | 70 | — |
+| Temas disponíveis | 76 | — |
 <!-- medidas:fim -->
 
 As medidas são feitas num servidor local, com o tamanho de tela de um celular. A primeira pintura não inclui a internet nem as fontes, então no uso real ela demora mais. A coluna "Meta" diz aonde queremos chegar; ⚠️ marca o que ainda não chegou lá.
@@ -81,3 +81,4 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 | 23/12/2026 | v20 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 23/12/2026 | v21 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 24/12/2026 | v22 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
+| 24/12/2026 | v23 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
