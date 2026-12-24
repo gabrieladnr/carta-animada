@@ -6,6 +6,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v24 · 24/12/2026
+
+### Novidades
+
+- **Percurso pelos temas:** na página de temas, o botão "Ver todas as animações em sequência" mostra um tema depois do outro, com a animação e o modelo da carta. Dá para pausar, voltar ao anterior, repetir, pular para o próximo e ir direto para a carta com aquele tema. Com uma categoria escolhida, o percurso passa só por ela.
+- O percurso mostra a carta que a pessoa está escrevendo ou, se ainda não há nada escrito, uma carta de exemplo. Ver o percurso não muda a carta nem o rascunho.
+
+### Para quem cuida do site
+
+- Tema novo entra no percurso sozinho, na ordem da página de temas.
+- Teste novo, `testes/percurso.py`: confere os controles no computador e no celular e se a pausa para tudo em cada tema.
+
 ## v23 · 24/12/2026
 
 ### Novidades

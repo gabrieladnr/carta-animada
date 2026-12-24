@@ -82,6 +82,24 @@ jobs:
       - name: Escrever, enviar, receber e resgatar, no computador e no celular
         run: python testes/usabilidade.py
 
+  percurso:
+    name: Percurso pelos temas
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar o navegador de teste
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Pausar, voltar, repetir e ir para a carta, no computador e no celular
+        run: python testes/percurso.py
+
   temas:
     name: Todos os temas e as cartas da versão 12
     runs-on: ubuntu-latest

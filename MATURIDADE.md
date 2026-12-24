@@ -2,7 +2,7 @@
 
 Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo modelo do Sítio Tapiti. As notas são uma leitura de quem cuida do site; as medidas são feitas por programa.
 
-**Última avaliação:** 24/12/2026 (v22) · **Nota média:** 3,4 de 5 ("definido")
+**Última avaliação:** 24/12/2026 (v24) · **Nota média:** 3,4 de 5 ("definido")
 
 ## Escala
 
@@ -18,7 +18,7 @@ Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo mod
 
 | Área | Nota | Resumo |
 | --- | --- | --- |
-| Acessibilidade | 4 | Teste automático em 168 situações, sem problemas: todas as telas, no computador e no celular, e a abertura e a carta dos 76 temas. Há opção de ler sem animação. Falta testar com leitor de tela. |
+| Acessibilidade | 4 | Teste automático em 172 situações, sem problemas: todas as telas, no computador e no celular, e a abertura e a carta dos 76 temas. Há opção de ler sem animação. Falta testar com leitor de tela. |
 | Segurança e privacidade | 4 | A carta vai dentro do link e não passa por servidor. Só o script da própria página pode rodar. Testes conferem que código escrito numa carta não funciona. As fontes ainda vêm do Google. |
 | Qualidade dos testes | 4 | Todos os temas, as cartas antigas, segurança, acessibilidade, medidas e o percurso completo de quem escreve e de quem recebe rodam a cada envio. Só no Chromium; falta celular de verdade, Safari, Firefox e o PDF. |
 | Peso e desempenho | 3 | Um arquivo só, leve depois de comprimido. A página de temas desenha tudo de uma vez e tem elementos demais. |
@@ -82,3 +82,4 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 | 23/12/2026 | v21 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 24/12/2026 | v22 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 24/12/2026 | v23 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
+| 24/12/2026 | v24 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
