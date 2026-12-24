@@ -37,9 +37,9 @@ Medidas de 24/12/2026, feitas por `testes/medir.py`.
 | Peso da página, sem compressão | 910 KB | até 1.000 KB |
 | Peso da página, comprimida (gzip) | 239 KB | até 300 KB |
 | Primeira pintura, processador 4× mais lento, sem contar as fontes | 0,1 s | até 1,8 s |
-| Elementos em `/` | 15.173 | até 5.000 ⚠️ |
-| Elementos em `/escrever` | 15.173 | até 5.000 ⚠️ |
-| Elementos em `/temas` | 74.765 | até 20.000 ⚠️ |
+| Elementos em `/` | 15.170 | até 5.000 ⚠️ |
+| Elementos em `/escrever` | 15.170 | até 5.000 ⚠️ |
+| Elementos em `/temas` | 74.758 | até 20.000 ⚠️ |
 | Telas sem título principal (`<h1>`) único | 0 | até 0 |
 | Temas disponíveis | 76 | — |
 <!-- medidas:fim -->
