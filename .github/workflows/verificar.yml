@@ -64,6 +64,24 @@ jobs:
       - name: Acessibilidade
         run: python testes/acessibilidade.py
 
+  usabilidade:
+    name: Percurso completo e usabilidade
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar o navegador de teste
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Escrever, enviar, receber e resgatar, no computador e no celular
+        run: python testes/usabilidade.py
+
   temas:
     name: Todos os temas e as cartas da versão 12
     runs-on: ubuntu-latest
