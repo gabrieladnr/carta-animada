@@ -770,12 +770,12 @@
   }
  },
  "chocolateceu": {
-  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkuBSAYNUhIQcOnw6NvIGUgY2Fmw6kg4p2k77iPJ6G",
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkuBSAZNUhIQcOnw6NvIGUgY2Fmw6kg4p2k77iPJ7U",
   "aparece": {
    "tema": "chocolateceu",
-   "estilo": "f-serifa p-ceunevoa",
-   "animacao": "cena-sitio:Ligar o avião do correio",
-   "dica": "Toque no avião: tem carta a bordo.",
+   "estilo": "f-serifa p-caldacaramelo",
+   "animacao": "cena-sitio:Esquentar o chocolate",
+   "dica": "Toque na caneca e olhe para o céu.",
    "para": "Para Ana",
    "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
   }
@@ -803,12 +803,34 @@
   }
  },
  "ameixapistache": {
-  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkxBiIbOEtLQcOnw6NvIGUgY2Fmw6kg4p2k77iPETJ",
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkxBiIcOEtLQcOnw6NvIGUgY2Fmw6kg4p2k77iPIkG",
   "aparece": {
    "tema": "ameixapistache",
-   "estilo": "f-garamond p-ramoameixa",
-   "animacao": "cena-sitio:Derreter a cera do lacre",
-   "dica": "Toque na vela para lacrar a carta.",
+   "estilo": "f-garamond p-ameixaspistaches",
+   "animacao": "cena-sitio:Balançar o galho da ameixeira",
+   "dica": "Toque no galho: tem ameixa madura.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "pitangamadura": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkyByMeG0xMQcOnw6NvIGUgY2Fmw6kg4p2k77iPD7Q",
+  "aparece": {
+   "tema": "pitangamadura",
+   "estilo": "f-antiga p-sucopitanga",
+   "animacao": "cena-sitio:Esperar a pitanga amadurecer",
+   "dica": "Toque na pitanga para ela amadurecer.",
+   "para": "Para Ana",
+   "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "florpitanga": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV4BEdhYmkzASQdOU1NQcOnw6NvIGUgY2Fmw6kg4p2k77iPPHi",
+  "aparece": {
+   "tema": "florpitanga",
+   "estilo": "f-bilhete p-florpitangueira",
+   "animacao": "cena-sitio:Chamar o sabiá",
+   "dica": "Toque nas flores e espere o sabiá.",
    "para": "Para Ana",
    "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
   }
