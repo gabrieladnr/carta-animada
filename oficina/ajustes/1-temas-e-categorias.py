@@ -141,10 +141,10 @@ troca("(TEMAS.find(x => x[0] === C.tema) || TEMAS[0])[2]","(TEMAS.find(x => x[0]
 troca("|| HERO.primavera","|| HERO.basico || {}")
 troca("|| ORIG.TEMAS[0])[2]","|| ORIG.TEMAS.find(t => t[0] === 'basico'))[2]")
 # --- categorias
-CAT=[("Clássicos","basico classico correios cartasguardadas pergaminho"),("Ateliê","chocolateceu cafematcha rosaantigo ameixapistache pitangamadura florpitanga"),("Estações","ipe verao folhas neve depoisdachuva"),
-("Biomas","amazoniadia amazonianoite caatingadia caatinganoite cerradodia cerrado cerradonoite matadia matanoite pampadia pampanoite pantanaldia pantanalnoite"),("Jardim e quintal","botanico jardimsecreto recomeco broto banho matilde sitio pitanga"),
-("Amor e saudade","romance amorverao correioelegante veraopassado chuvatriste"),("Bichos","gatinhas profundo cascudo fogueira rio"),
-("Magia","primavera fadas gnomos bruxa noite"),("Mesa e casa","receita cafe cafecombolo boteco"),("Festas","anonovo aniversario natal orgulho"),("Passeios","biblioteca cinema trem espacial"),("Zodíaco"," ".join(SIG))]
+CAT=[("Clássicos","basico classico correios cartasguardadas pergaminho"),("Estações","ipe verao folhas neve depoisdachuva"),
+("Biomas","amazoniadia amazonianoite caatingadia caatinganoite cerradodia cerrado cerradonoite matadia matanoite pampadia pampanoite pantanaldia pantanalnoite"),("Jardim e quintal","botanico jardimsecreto recomeco broto banho matilde sitio pitanga pitangamadura florpitanga ameixapistache"),
+("Amor e saudade","romance amorverao correioelegante veraopassado chuvatriste rosaantigo"),("Bichos","gatinhas profundo cascudo fogueira rio"),
+("Magia","primavera fadas gnomos bruxa noite"),("Mesa e casa","receita cafe cafecombolo cafematcha chocolateceu boteco"),("Festas","anonovo aniversario natal orgulho"),("Passeios","biblioteca cinema trem espacial"),("Zodíaco"," ".join(SIG))]
 troca("const VERSAO_TEMAS =","""/* Categorias do catálogo e do editor. Cada tema fica em uma só; um tema que não
    estiver em nenhuma aparece no fim, em "Outros". */
 const CATEGORIAS = """+json.dumps([[a,b.split()] for a,b in CAT],ensure_ascii=False)+""";
