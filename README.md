@@ -45,6 +45,7 @@ Dentro de `site/`:
 | Cores com pouco contraste | `oficina/ajustes/4-contraste.py` |
 | Volta ao tema depois da prévia | `oficina/ajustes/5-volta-ao-tema.py` |
 | Animação do Café com bolo e carimbo da biblioteca | `oficina/ajustes/6-cafe-e-biblioteca.py` |
+| Celular deitado, avisos antes de perder a carta, resgate e títulos das abas | `oficina/ajustes/7-usabilidade.py` |
 | A página 404 | `oficina/pagina404.py` |
 
 `oficina/base/v12.html` é a versão 12, o ponto de partida. A montagem aplica as mudanças por cima dela, e o teste a usa para conferir se as cartas antigas ainda abrem.
@@ -57,6 +58,7 @@ Dentro de `site/`:
 | `testes/seguranca.py` | Carta com código malicioso, links estragados e se o texto da carta sai do aparelho | 20 segundos |
 | `testes/links.py` | Se as cartas já enviadas abrem iguais | 1 minuto |
 | `testes/volta.py` | Se a página de temas volta ao tema tocado depois da prévia | 1 minuto |
+| `testes/usabilidade.py` | O percurso inteiro (escrever, copiar o link, receber, resgatar, baixar) com cliques de verdade, no computador e no celular, e se tudo cabe na tela em cada tema | 3 minutos |
 | `testes/medir.py` | Peso e tamanho das páginas | 1 minuto |
 | `testes/acessibilidade.py` | Contraste, nomes de botões e outras regras da WCAG 2.2 AA | 4 minutos |
 | `testes/testar.py` | Todos os temas e as cartas feitas na v12 | 5 minutos |

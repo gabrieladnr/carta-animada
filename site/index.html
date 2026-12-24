@@ -27,7 +27,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H4T2ut+Fa50rHlDCodMSRvWiXFNrYxd3oNxPwMssQRs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jbJvZnWui19mq4d4xb1G449ITr4cYS+BMMbopP+gen8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Animada</title>
 <meta property="og:type" content="website">
@@ -529,6 +529,32 @@ button{cursor:pointer}
 .fly.on{visibility:visible}
 .fly .env .back svg,.fly .env .front svg{filter:drop-shadow(6px 6px 0 #00000038)}
 @media(max-width:520px){.stamp{top:20px;right:18px;transform:rotate(6deg) scale(.8)}}
+@media(max-height:700px) and (min-width:621px){
+ .scene{padding-top:26px}
+ .scene h1{font-size:clamp(28px,5vw,40px)}
+ .gato{--lado:min(100vw,640px,100svh - 110px);width:var(--lado);margin:14px calc(50% - var(--lado)/2) 0}
+ .box{width:min(78vw,440px,50svh)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .scene.scene{padding:22px 26px 58px}
+ .scene.scene:not(:has(> .rodape-cena)){padding-bottom:22px}
+ .scene>div:not(.noite,.nuvens,.stamp){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto 1fr;align-items:center;column-gap:22px;width:100%;max-width:900px}
+ .scene .top{grid-area:1/1/2/2;align-self:end}
+ .scene h1{font-size:clamp(20px,3.6vw,30px)}
+ .scene .para{max-width:100%;margin-bottom:0}
+ .scene .para-nome,.scene .para-nome.longo{font-size:calc(clamp(20px,4vw,32px)*var(--ajuste,1))}
+ .scene :is(.box,.pombo,.gato){grid-area:1/2/5/3;justify-self:center;margin:0!important}
+ .scene#scene .box{width:min(100%,52svh)}
+ .scene .pombo{width:min(100%,58svh)}
+ .scene .gato{width:100%}
+ .scene .go{grid-area:2/1/3/2;justify-self:center}
+ .scene .ler-direto{grid-area:3/1/4/2;margin:6px auto 0}
+ /* o cenário passa por trás do convite: o fundo do tema mantém o texto legível */
+ .scene .top,.scene .ler-direto{background:color-mix(in srgb,var(--bg) 82%,transparent);border-radius:14px;padding:6px 12px}
+ .scene .ler-direto{border-radius:999px}
+ .scene .stamp{display:none}
+ .scene > .rodape-cena.rodape{padding:6px 22px 14px}
+}
 </style>
 
 <!-- TELAS 6 e 7 · TERMOS DE USO (rota /termos) e POLÍTICA DE PRIVACIDADE (rota /privacidade).
@@ -938,6 +964,10 @@ body:has(#resgatar[open]){overflow:hidden}
  .passos,.feito{grid-template-columns:1fr}
 }
 @media(max-width:380px){#form-resgate .btn{width:100%}#form-resgate .acts{gap:8px}#pronto .summ .envbox{width:52px}}
+
+/* O formulário é sempre claro, então as caixas e as barras de rolagem também são */
+.form{color-scheme:light}
+.form label:has(> #guardar-rascunho){display:inline-flex;align-items:center;min-height:32px}
 
 /* Escrever (computador e celular): cada lista fica recolhida e mostra a escolha atual */
 .abre-lista{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:6px;padding:8px 14px 8px 10px;border:2px solid #5a3a2955;border-radius:8px;background:#fbf7ef;color:var(--pedra);font:500 16px/1.3 'Work Sans',system-ui,sans-serif;text-align:left;cursor:pointer}
@@ -5337,9 +5367,9 @@ function iniciarEditor(){
   voltar.className = 'back-ed'; voltar.textContent = '← Voltar para a edição'; voltar.hidden = true; document.body.append(voltar);
   $('ver').addEventListener('click', () => { setTimeout(() => { if (C.anim === 'nenhuma') $('ler-direto').click(); }, 0); VEL = 1; $('go').hidden = false; $('hint').hidden = false; ed.hidden = true; scene.hidden = false; voltar.hidden = false; scrollTo(0,0); box.focus({preventScroll:true}); });
   voltar.addEventListener('click', () => { fechar(); scene.hidden = true; voltar.hidden = true;
-    if (voltar.dataset.de === 'pronto') { delete voltar.dataset.de; pronto.hidden = false; $('abrir-link').focus(); } else { ed.hidden = false; $('ver').focus(); } });
+    if (voltar.dataset.de === 'pronto') { delete voltar.dataset.de; voltar.textContent = '← Voltar para a edição'; pronto.hidden = false; $('abrir-link').focus(); } else { ed.hidden = false; $('ver').focus(); } });
   /* "Abrir como quem recebe" mostra a carta aqui mesmo, como a pessoa vai ver */
-  $('abrir-link').addEventListener('click', e => { e.preventDefault(); setTimeout(() => { if (C.anim === 'nenhuma') $('ler-direto').click(); }, 0); VEL = 1; $('go').hidden = false; $('hint').hidden = false; pronto.hidden = true; scene.hidden = false; voltar.hidden = false; voltar.dataset.de = 'pronto'; scrollTo(0,0); });
+  $('abrir-link').addEventListener('click', e => { e.preventDefault(); voltar.textContent = '← Voltar para a carta pronta'; setTimeout(() => { if (C.anim === 'nenhuma') $('ler-direto').click(); }, 0); VEL = 1; $('go').hidden = false; $('hint').hidden = false; pronto.hidden = true; scene.hidden = false; voltar.hidden = false; voltar.dataset.de = 'pronto'; scrollTo(0,0); });
 
   /* ---- laboratório de temas: lê a planilha ---- */
   const SHEET = '715e0027-8a5d-4e92-9836-c49db7961b8a', NODE = 'e0a161d9-f569';
@@ -5446,7 +5476,7 @@ function iniciarEditor(){
       const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn alt'; b1.textContent = 'Prévia da animação';
       const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn alt'; b2.textContent = 'Ver e editar a carta com o tema';
       const b3 = document.createElement('button'); b3.type = 'button'; b3.className = 'btn'; b3.textContent = 'Aplicar tema ao site';
-      b1.addEventListener('click', () => { voltaAoTema = {botao:b1, altura:b1.getBoundingClientRect().top}; if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; VEL = 2; usar(t, k); lab.hidden = true; scene.hidden = false; voltarLab.hidden = false; $('go').hidden = true; $('hint').hidden = true; scrollTo(0,0); setTimeout(() => $('go').click(), 200); });
+      b1.addEventListener('click', () => { cartaAntes = {carta:{...C}, ativo:document.querySelector('.cartao.ativo')?.dataset.k}; voltaAoTema = {botao:b1, altura:b1.getBoundingClientRect().top}; if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; VEL = 2; usar(t, k); lab.hidden = true; scene.hidden = false; voltarLab.hidden = false; $('go').hidden = true; $('hint').hidden = true; scrollTo(0,0); setTimeout(() => $('go').click(), 200); });
       b2.addEventListener('click', () => { usar(t, k); lab.hidden = true; ed.hidden = false; scrollTo(0,0); });
       b3.addEventListener('click', () => usar(t, k));
       acts.append(b3, b1, b2); c.append(acts);
@@ -5493,6 +5523,15 @@ function iniciarEditor(){
     bt.disabled = false;
   }
   /* Põe o tema de volta na mesma altura da tela e devolve o foco ao botão, para quem usa teclado ou leitor de tela. */
+  let cartaAntes = null;
+  function devolverCarta(){
+    if (!cartaAntes) return;
+    const {carta, ativo} = cartaAntes; cartaAntes = null;
+    C = carta;
+    for (const n in OPC) { const el = document.querySelector(`input[name=${n}][value="${C[n]}"]`); if (el) el.checked = true; }
+    salvarRascunho(); aplicar(false);
+    document.querySelectorAll('.cartao').forEach(c => c.classList.toggle('ativo', c.dataset.k === ativo));
+  }
   let voltaAoTema = null;
   function reencontrarTema(){
     if (!voltaAoTema || !voltaAoTema.botao.isConnected) return;
@@ -5503,10 +5542,13 @@ function iniciarEditor(){
   }
   const voltarLab = document.createElement('button');
   voltarLab.className = 'back-ed'; voltarLab.textContent = '← Voltar aos temas'; voltarLab.hidden = true; document.body.append(voltarLab);
-  voltarLab.addEventListener('click', () => { fechar(); VEL = 1; $('go').hidden = false; $('hint').hidden = false; scene.hidden = true; voltarLab.hidden = true; lab.hidden = false; reencontrarTema(); });
+  voltarLab.addEventListener('click', () => { fechar(); VEL = 1; $('go').hidden = false; $('hint').hidden = false; scene.hidden = true; voltarLab.hidden = true; devolverCarta(); lab.hidden = false; reencontrarTema(); });
+  let antesDosTemas = inicio;
+  new MutationObserver(l => l.forEach(({target:t}) => { if (!t.hidden) antesDosTemas = t; })).observe(inicio, {attributes:true, attributeFilter:['hidden']});
+  new MutationObserver(l => l.forEach(({target:t}) => { if (!t.hidden) antesDosTemas = t; })).observe(ed, {attributes:true, attributeFilter:['hidden']});
   $('ir-lab').addEventListener('click', () => { if (!ultimos.length) desenharCartoes(cartoesPadrao()); inicio.hidden = true; lab.hidden = false; scrollTo(0,0); });
   if (/lab/.test(location.search + location.hash)) $('lab-ferramentas').hidden = false;
-  $('lab-sair').addEventListener('click', () => { lab.hidden = true; inicio.hidden = false; scrollTo(0,0); });
+  $('lab-sair').addEventListener('click', () => { lab.hidden = true; antesDosTemas.hidden = false; scrollTo(0,0); });
   /* "Ir para a carta": volta ao editor com a carta como estava (sem aplicar tema nenhum) */
   $('lab-carta').addEventListener('click', () => { lab.hidden = true; inicio.hidden = true; ed.hidden = false; scrollTo(0,0); });
   $('lab-ler').addEventListener('click', lerPlanilha);
@@ -5519,10 +5561,23 @@ function iniciarEditor(){
   try { const s0 = JSON.parse(localStorage.getItem('carta-lab')), g = s0 && s0.v === VERSAO_TEMAS ? s0.linhas : null; if (!g && s0) localStorage.removeItem('carta-lab'); if (Array.isArray(g)) { const r = lerTabela(g); if (r.temas) { ultimos = r.temas; aplicarLab(r.temas); desenharCartoes(r.temas); estado('Temas do último teste carregados. Toque em "Ler a planilha" para atualizar.'); } } } catch(e) {}
 
 
+  let levou = false;   /* a pessoa já copiou, compartilhou ou baixou esta carta */
+  const escreveu = () => ['texto','saudacao','despedida','assinatura'].some(k => $('f-' + k).value.trim() !== (VAZIA[k] || '').trim());
+  $('form').addEventListener('input', () => { levou = false; });
+  let clicouEmail = 0;   /* abrir o programa de e-mail não é sair da página */
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="mailto:"]')) clicouEmail = Date.now(); }, true);
+  addEventListener('beforeunload', e => {
+    if (levou || guardar.checked || !escreveu() || Date.now() - clicouEmail < 1000) return;
+    e.preventDefault(); e.returnValue = '';
+  });
+  let avisouBranco = false;
+  $('form').addEventListener('input', () => { if (avisouBranco) { avisouBranco = false; $('gmsg').textContent = ''; } });
+
   const msg = t => $('msg').textContent = t;
   $('gerar').addEventListener('click', async () => {
     const em = $('gmsg');
-
+    if (!escreveu() && !avisouBranco) { avisouBranco = true; em.textContent = 'A carta ainda está em branco. Escreva algo ou toque de novo em “Finalizar a carta” para enviar assim mesmo.'; return; }
+    avisouBranco = false;
     em.textContent = '';
     const botao=$('gerar');
     if(botao.disabled)return;
@@ -5551,7 +5606,7 @@ function iniciarEditor(){
   async function copiarEndereco(aviso = '') {
     const campo = $('endereco');
     try {
-      await navigator.clipboard.writeText(campo.value);
+      await navigator.clipboard.writeText(campo.value); levou = true;
       $('msg-link').textContent=aviso+'Link copiado.';
     } catch {
       $('ver-endereco').open=true;campo.focus();
@@ -5585,7 +5640,7 @@ function iniciarEditor(){
     if (!url) return; $('msg-link').textContent='';
     if (navigator.share) {
       try {
-        await navigator.share({title:'Carta animada', url});
+        await navigator.share({title:'Carta animada', url}); levou = true;
         return;
       } catch (erro) {
         if (erro.name === 'AbortError') return;
@@ -5613,7 +5668,7 @@ function iniciarEditor(){
       const a = document.createElement('a');
       a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], {type:tipo})); a.download = nome;
       document.body.append(a); a.click(); a.remove();
-      msg('Se o download não começou, tente de novo em outro navegador.'); return true;
+      levou = true; msg('Procure “' + nome + '” nos downloads do aparelho. Se o arquivo não estiver lá, tente em outro navegador.'); return true;
     } catch(e) { msg('O download não foi feito.'); return false; }
   }
   function montar(){
@@ -5641,7 +5696,8 @@ function iniciarEditor(){
     pagina.className = 'impressao-carta f-' + C.letra + ' p-' + C.papel;
     pagina.append(folha(C,true));
     document.body.append(pagina);
-    window.addEventListener('afterprint', () => pagina.remove(), {once:true});
+    const titulo = document.title; document.title = nomeArq('pdf').slice(0, -4);
+    window.addEventListener('afterprint', () => { pagina.remove(); document.title = titulo; }, {once:true});
     msg('Na janela de impressão, escolha Salvar como PDF. Para preservar as cores, habilite os gráficos de fundo se essa opção aparecer.');
     window.print();
   });
@@ -5697,6 +5753,13 @@ function mudarEndereco(rota, replace){
   history[replace ? 'replaceState' : 'pushState']({rota}, '', url);
 }
 
+const TITULOS = {ed:'Escrever uma carta', lab:'Temas', pronto:'Carta pronta', scene:'Chegou uma carta', termos:'Termos de uso', politica:'Privacidade'};
+function darTitulo(){
+  const m = telaVisivel(); if (!m) return;
+  document.title = (TITULOS[m.id] ? TITULOS[m.id] + ' · ' : '') + 'Carta Animada';
+}
+new MutationObserver(darTitulo).observe(document.body, {subtree:true, attributes:true, attributeFilter:['hidden']});
+
 /* Mostra uma tela pelo nome. Usa os mesmos botões que a pessoa usaria,
    para que cada tela se prepare do seu jeito (o catálogo, por exemplo,
    desenha os cartões dos temas na primeira vez). */
@@ -5742,6 +5805,13 @@ function codigoColado(raw){
  return '';
 }
 async function lerCodigo(raw){
+ const direto=await lerExato(raw);
+ if(direto||!raw||raw.length>450000)return direto;
+ /* Só os códigos 5 e 6 têm verificação de integridade: nos antigos, um pedaço poderia abrir como carta incompleta. */
+ const achado=raw.match(/(?:cartaanimada\.com\.br|localhost|127\.0\.0\.1)(?::\d+)?[^\s#]*#([56][A-Za-z0-9_-]+)/i)||raw.match(/^\s*#?([56][A-Za-z0-9_-]+)/);
+ return achado?lerExato(achado[1]):null;
+}
+async function lerExato(raw){
  try{
   const codigo=codigoColado(raw);
   if(!codigo)return null;

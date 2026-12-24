@@ -6,6 +6,28 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v22 · 24/12/2026
+
+### Novidades
+
+- **Aviso antes de perder a carta:** fechar ou recarregar a página com uma carta que ainda não foi copiada, compartilhada, baixada nem guardada como rascunho pede confirmação.
+- **Aviso de carta em branco:** finalizar sem ter escrito nada pede um segundo toque.
+- Cada tela tem o seu título na aba do navegador, e o PDF já sugere o nome "Carta para Ana".
+
+### Correções
+
+- **Celular deitado:** quem recebia a carta não via o desenho nem os botões. Agora o convite fica à esquerda e o desenho à direita, em todos os temas. Em notebooks de tela baixa, os botões também não saem mais da tela.
+- **Prévia de um tema** não troca mais o papel, a letra e as outras escolhas da carta que a pessoa estava escrevendo.
+- **"Voltar" na página de temas** leva ao editor quando a pessoa veio dele. Antes, levava sempre ao início.
+- **Resgatar uma carta** aceita a mensagem inteira colada, com texto ou pontuação em volta do link.
+- A caixa "Guardar rascunho" desmarcada aparecia toda escura, como se estivesse marcada.
+- Ao ver a carta pronta "como quem recebe", o botão de volta dizia "Voltar para a edição", mas voltava para a carta pronta.
+- Depois de baixar a carta, a mensagem diz o nome do arquivo e onde procurar.
+
+### Para quem cuida do site
+
+- Teste novo, `testes/usabilidade.py`: usa o site como uma pessoa, do começo ao fim, no computador e no celular. Roda no GitHub a cada envio e pull request.
+
 ## v21 · 23/12/2026
 
 ### Novidades

@@ -2,7 +2,7 @@
 
 Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo modelo do Sítio Tapiti. As notas são uma leitura de quem cuida do site; as medidas são feitas por programa.
 
-**Última avaliação:** 23/12/2026 (v21) · **Nota média:** 3,4 de 5 ("definido")
+**Última avaliação:** 24/12/2026 (v22) · **Nota média:** 3,4 de 5 ("definido")
 
 ## Escala
 
@@ -20,7 +20,7 @@ Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo mod
 | --- | --- | --- |
 | Acessibilidade | 4 | Teste automático em 156 situações, sem problemas: todas as telas, no computador e no celular, e a abertura e a carta dos 70 temas. Há opção de ler sem animação. Falta testar com leitor de tela. |
 | Segurança e privacidade | 4 | A carta vai dentro do link e não passa por servidor. Só o script da própria página pode rodar. Testes conferem que código escrito numa carta não funciona. As fontes ainda vêm do Google. |
-| Qualidade dos testes | 4 | Todos os temas, as cartas antigas, segurança, acessibilidade e medidas rodam a cada envio. Só no Chromium; falta celular de verdade, Safari, Firefox e o PDF. |
+| Qualidade dos testes | 4 | Todos os temas, as cartas antigas, segurança, acessibilidade, medidas e o percurso completo de quem escreve e de quem recebe rodam a cada envio. Só no Chromium; falta celular de verdade, Safari, Firefox e o PDF. |
 | Peso e desempenho | 3 | Um arquivo só, leve depois de comprimido. A página de temas desenha tudo de uma vez e tem elementos demais. |
 | Navegabilidade e UX | 3 | Endereço próprio para cada tela, página 404 e listas recolhidas. O tema é a última escolha, embora mude quase todas as outras. |
 | Padronização e design | 3 | Cada tema segue o mesmo molde de cores. Não há guia de estilo, e algumas miniaturas de papel não mostram tudo o que o papel tem. |
@@ -30,12 +30,12 @@ Avaliação de como o site está em oito áreas, com nota de 1 a 5, no mesmo mod
 ## Medidas
 
 <!-- medidas:inicio -->
-Medidas de 23/12/2026, feitas por `testes/medir.py`.
+Medidas de 24/12/2026, feitas por `testes/medir.py`.
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página, sem compressão | 815 KB | até 1.000 KB |
-| Peso da página, comprimida (gzip) | 217 KB | até 300 KB |
+| Peso da página, sem compressão | 820 KB | até 1.000 KB |
+| Peso da página, comprimida (gzip) | 218 KB | até 300 KB |
 | Primeira pintura, processador 4× mais lento, sem contar as fontes | 0,1 s | até 1,8 s |
 | Elementos em `/` | 14.476 | até 5.000 ⚠️ |
 | Elementos em `/escrever` | 14.476 | até 5.000 ⚠️ |
@@ -80,3 +80,4 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 | 23/12/2026 | v19 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 23/12/2026 | v20 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 23/12/2026 | v21 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
+| 24/12/2026 | v22 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
