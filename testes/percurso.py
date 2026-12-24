@@ -150,30 +150,36 @@ def pausa_em_todos(contexto, base, juntas=4):
     """Pausa cada tema em dois momentos e confere se algo ainda se mexe.
 
     Quatro páginas dividem os temas e esperam ao mesmo tempo, para o teste não demorar."""
+    def tocar(g, botao):   # sem o mouse, que ficaria esperando as outras páginas desenharem
+        g.evaluate("id => document.getElementById('percurso-' + id).click()", botao)
+
     paginas, ruins, vistos = [], [], set()
     for n in range(juntas):
         g = abrir(contexto, base + '/temas')
-        g.click('#percurso-comecar')
+        tocar(g, 'comecar')
         total = int(g.inner_text('#percurso-conta').split(' de ')[1].split()[0])
         for _ in range(n * total // juntas):
-            g.click('#percurso-proxima')
-        g.click('#percurso-pausa')   # espera as outras páginas abrirem
+            tocar(g, 'proxima')
+        tocar(g, 'pausa')   # espera as outras páginas abrirem
         paginas.append((g, (n + 1) * total // juntas - n * total // juntas))
     for i in range(max(quantos for _, quantos in paginas)):
         ativas = [g for g, quantos in paginas if i < quantos]
         for g in ativas:
-            g.click('#percurso-repetir' if i == 0 else '#percurso-proxima')
+            tocar(g, 'repetir' if i == 0 else 'proxima')
             vistos.add(tema(g))
-        for espera in (1300, 1500):
+        for vez, espera in enumerate((1300, 1500)):
+            if vez:
+                for g in ativas:
+                    tocar(g, 'pausa')
             ativas[0].wait_for_timeout(espera)
             for g in ativas:
-                g.click('#percurso-pausa')
+                tocar(g, 'pausa')
+            for g in ativas:   # com a tela lenta, o navegador leva alguns quadros para firmar a pausa
+                esperar(g, 'document.getAnimations().every(a => !a.pending)')
             ativas[0].wait_for_timeout(120)
             antes = [g.evaluate(RETRATO) for g in ativas]
             ativas[0].wait_for_timeout(500)
             ruins += [tema(g) for g, retrato in zip(ativas, antes) if g.evaluate(RETRATO) != retrato]
-            for g in ativas:
-                g.click('#percurso-pausa')
     erros = [e for g, _ in paginas for e in g.erros]
     conferir(not ruins and not erros and len(vistos) == total, f'a pausa para tudo nos {total} temas', ruins or erros or len(vistos))
     for g, _ in paginas:
