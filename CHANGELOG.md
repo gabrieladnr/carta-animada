@@ -6,6 +6,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v26 · 25/12/2026
+
+### Mudanças
+
+- **Percurso pelos temas:** o botão "Ver todas as animações" agora abre a linha das categorias, ao lado de "Todos", "Mesa e casa" e as outras. No celular ele se chama "Animações" e continua à vista enquanto a pessoa rola a página.
+- O tema **Boteco** passou de Mesa e casa para a categoria Passeios.
+
 ## v25 · 25/12/2026
 
 ### Novidades
