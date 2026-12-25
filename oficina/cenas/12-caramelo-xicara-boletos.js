@@ -31,7 +31,7 @@ const pires = (x, y, c = '#fcf8f1', s = '#d8c6b2') => bitmap(quadro(23, 23).el(1
 Object.assign(CENAS, {
   /* Caramelo: a colher deixa cair um fio, o fio vira cera e o sinete marca o lacre */
   caramelolacre:{
-    rotulo:'Derramar o caramelo', dica:'Toque na colher de caramelo.', folga:150,
+    rotulo:'Derramar o caramelo', dica:'Toque na colher de caramelo.', folga:112,
     desenhar(){
       const cr = cera3(), O = '#1f110d';
       /* camadas de papel recortado: a mesa de chocolate, com calda na beirada */
