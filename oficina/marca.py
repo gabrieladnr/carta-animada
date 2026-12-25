@@ -2,14 +2,15 @@
 # animações e temas (usado pelo montar.py, depois do Ano-novo, para as opções novas ficarem no
 # fim das listas do link). As cores são as do estudo de paletas de dezembro de 2026.
 import math as _m,random as _r
-P+=[["caldacaramelo","Calda de caramelo","#eef5fb"],["ramomatcha","Ramo de matcha","#eef4fa"],["rosapo","Rosas secas","#f7ecea"],["ameixaspistaches","Ameixas e pistaches","#f3f7ea"],["sucopitanga","Respingos de pitanga","#fdf0ec"],["florpitangueira","Flor de pitangueira","#f4f7ee"]]
+P+=[["caldacaramelo","Calda de caramelo","#fbf3e6"],["ramomatcha","Ramo de matcha","#eef4fa"],["rosapo","Rosas secas","#f7ecea"],["ameixaspistaches","Ameixas e pistaches","#f3f7ea"],["sucopitanga","Respingos de pitanga","#fdf0ec"],["florpitangueira","Flor de pitangueira","#f4f7ee"]]
 E+=[["envchocolate","Chocolate com caramelo","#5f3829"],["matchalatte","Matcha latte","#dce5c3"],["envameixa","Ameixa com pistache","#7b4a75"],["envpitanga","Pitanga madura","#e85a47"],["envpitangueira","Folha de pitangueira","#3f6b3a"]]
 CE=[["caramelo","Caramelo","#D9924A"],["ceraceu","Azul-céu","#A9CBEA"],["ceraantiga","Rosa antigo","#C98B8B"],["ceraameixa","Ameixa","#4A2545"],["cerarosaseco","Rosa seco","#E9B8C9"],["cerapitanga","Pitanga","#E85A47"],["cerapitangaroxa","Pitanga roxa","#5A1A2B"]]
 D+=[["bombom","Bombom"],["chawan","Tigela de matcha"],["rosaseca","Rosa"],["ameixa","Ameixa"],["sabia","Sabiá"]]
-A+=[["chocolatenuvem","Chocolate quente que vira nuvem"],["matchabatido","Matcha batido na tigela"],["caixalembrancas","Caixa de lembranças"],["ameixapistacheiro","Ameixa que abre o pistache"],["pitangasuco","Pitanga que amadurece e cai no suco"],["sabiapitangueira","Sabiá na pitangueira"]]
+A+=[["chocolatenuvem","Chocolate quente com caramelo"],["matchabatido","Matcha batido na tigela"],["caixalembrancas","Caixa de lembranças"],["ameixapistacheiro","Ameixa que abre o pistache"],["pitangasuco","Pitanga que amadurece e cai no suco"],["sabiapitangueira","Sabiá na pitangueira"]]
 # cores, na ordem do montar.py: fundo, botão, texto do botão, caixa (média, clara, escura) e as quatro listras da moldura
-T_MARCA=[("chocolateceu","Chocolate e céu","Calda de caramelo","Serifa","Chocolate com caramelo","Azul-céu","Bombom","Chocolate quente que vira nuvem","","9CCBF2 4A2A1F EEF5FB D9924A F2C48F A3662B 4A2A1F D9924A 7A4A37 EEF5FB"),
-("cafematcha","Café, matcha e céu","Ramo de matcha","À mão","Matcha latte","Azul-céu","Tigela de matcha","Matcha batido na tigela","","DCE5C3 4A2C21 EEF4FA A3B86C EEF4FA 4F6B2E A3B86C EEF4FA 4A2C21 A9CBEA"),
+T_MARCA=[# a chave "chocolateceu" e a da animação são as antigas: os links já enviados e os rascunhos dependem delas
+("chocolateceu","Chocolate e caramelo","Calda de caramelo","Serifa","Chocolate com caramelo","Caramelo","Bombom","Chocolate quente com caramelo","","F6DDB8 4A2A1F FBF3E6 D9924A F2C48F A3662B 4A2A1F D9924A 7A4A37 FBF3E6"),
+("cafematcha","Matcha","Ramo de matcha","À mão","Matcha latte","Azul-céu","Tigela de matcha","Matcha batido na tigela","","DCE5C3 4A2C21 EEF4FA A3B86C EEF4FA 4F6B2E A3B86C EEF4FA 4A2C21 A9CBEA"),
 ("rosaantigo","Rosa antigo","Rosas secas","Cursiva","Matcha latte","Rosa antigo","Rosa","Caixa de lembranças","","C98B8B 4A2C21 F7ECEA A3B86C DCE5C3 4F6B2E 4A2C21 F7ECEA A3B86C DCE5C3"),
 ("ameixapistache","Ameixa e pistache","Ameixas e pistaches","Clássica","Ameixa com pistache","Rosa seco","Ameixa","Ameixa que abre o pistache","","4A2545 B5D67E 4A2545 E9B8C9 F3F7EA B5788F B5D67E F3F7EA E9B8C9 7D4A76"),
 ("pitangamadura","Pitanga madura","Respingos de pitanga","Antiga","Pitanga madura","Pitanga roxa","Pitanga","Pitanga que amadurece e cai no suco","","FAD9CC 5A1A2B FDF0EC E85A47 F4A04B A8382C 5A1A2B F4A04B E85A47 3F6B3A"),
@@ -23,8 +24,8 @@ IC_MARCA={'bombom':["...xxx...","..x.xxx..",".xxx.xxx.","xxxxx.xxx","xxxxxxxxx",
 'rosaseca':["..xxxxx..",".xx...xx.",".x.xxx.x.",".x.x.x.x.",".xx.xxx..","..xxxx.x.","....x.xx.",".xx.xxx..","..xxx...."],
 'ameixa':["....x.xx.","....xxx..","..xxx....",".xxx.xxx.","xxxx.xxxx","xxxx.xxxx","xxxx.xxxx",".xxx.xxx.","..xx.xx.."],
 'sabia':["..xxx....",".xx.x....","xxxxx....","..xxxx...","..xxxxxx.","..xxxxxxx","...xxxx..","....x.x..","...xx.xx."]}
-ENV_MARCA="""  /* envelopes das propostas de marca; o de chocolate tem a aba de caramelo e o forro de céu, e o de ameixa, aba de pistache e forro rosa */
-  envchocolate:{e1:'#6b4030',e2:'#432519',e3:'#d9924a',fb:'#9ccbf2',fc:'#eef5fb',f:'pontos'},
+ENV_MARCA="""  /* envelopes das propostas de marca; o de chocolate tem a aba e o forro de caramelo, e o de ameixa, aba de pistache e forro rosa */
+  envchocolate:{e1:'#6b4030',e2:'#432519',e3:'#d9924a',fb:'#f2c48f',fc:'#fbf3e6',f:'pontos'},
   matchalatte:{e1:'#dce5c3',e2:'#b9c795',e3:'#cfdab1',fb:'#a3b86c',fc:'#eef4fa',f:'pontos'},
   envameixa:{e1:'#7b4a75',e2:'#532850',e3:'#b5d67e',fb:'#e9b8c9',fc:'#f3f7ea',f:'pontos'},
   envpitanga:{e1:'#e85a47',e2:'#b3352a',e3:'#f4a04b',fb:'#5a1a2b',fc:'#fdf0ec',f:'pontos'},
@@ -38,22 +39,22 @@ def _folha(o,x,y,dx,dy,n,c,l,s):
             o.append((round(x+dx*i-dy*k),round(y+dy*i+dx*k),1,1,s if k==0 else l if k<0 else c))
 def _papel(o): return list({(a,b):(a,b)+tuple(r) for a,b,*r in o if a>=0 and b>=0}.values())
 def papeis_marca():
-    # calda de caramelo: cobertura de chocolate e calda escorrendo no alto; nuvens, bombom e bala no pé
+    # calda de caramelo: cobertura de chocolate e calda escorrendo no alto; barra, bombom e bala no pé
     calda=[(0,0,48,3,'#4a2a1f'),(0,0,48,1,'#7a4a37')]
     for x in range(48):
         h=5+max([0]+[round(q*(1-((x-c)/l)**2)**.5) for c,l,q in((5,3.2,7),(14,2.4,3),(23,3.4,10),(33,2.6,5),(42,2.8,8)) if abs(x-c)<l])
         calda+=[(x,3,1,h-3,'#d9924a'),(x,h,1,1,'#b9742f'),(x,3,1,1,'#f2c48f')]
     calda+=[(4,6,1,4,'#f2c48f'),(22,6,1,6,'#f2c48f'),(41,6,1,4,'#f2c48f'),(32,5,1,3,'#f2c48f')]
-    ceu=[]
-    def nuvem(x,y,c,l):
-        for cx,cy,q in((0,0,3),(5,-2,4),(11,-1,3.4),(15,1,2.4)):
-            for a in range(-6,7):
-                for b in range(-6,3):
-                    if _m.hypot(a,b)<=q and cy+b<=2: ceu.append((x+cx+a,y+cy+b,1,1,l if b<-q*.35 else c))
-    nuvem(6,18,'#b9d9f6','#dcedfa');nuvem(27,11,'#cde4f8','#e4f1fb')
-    B={'c':'#6b4030','C':'#8f5c44','s':'#4a2a1f','k':'#d9924a','K':'#f2c48f','b':'#9ccbf2','B':'#6ba6da'}
+    doces=[]
+    # barra de chocolate com um canto mordido, por onde sai o caramelo
+    for a in range(5):
+        for b in range(2):
+            if (a,b)==(4,0): continue
+            doces+=[(4+a*6,9+b*6,6,6,'#5a3425'),(4+a*6,9+b*6,5,5,'#7a4a37'),(4+a*6,9+b*6,5,1,'#a56f50'),(5+a*6,11+b*6,3,2,'#6b4030')]
+    doces+=[(28,12,2,3,'#d9924a'),(30,13,2,2,'#d9924a'),(29,12,1,1,'#f2c48f')]
+    B={'c':'#6b4030','C':'#8f5c44','s':'#4a2a1f','k':'#d9924a','K':'#f2c48f','b':'#f2c48f','B':'#c98139'}
     for ox,oy,arte in((38,9,("....CCCC....","..CCcccccc..",".CckkccccKc.",".cccckkkkcc.","cccKkcccckks","ckkkccccccss",".ssssssssss.","bBbBbBbBbBbB",".bBbBbBbBbB.")),(53,14,("b..kkk..b","bbkKkkkbb","BbkkkkkbB","B..kkk..B"))):
-        ceu+=[(ox+i,oy+j,1,1,B[q]) for j,l in enumerate(arte) for i,q in enumerate(l) if q!='.']
+        doces+=[(ox+i,oy+j,1,1,B[q]) for j,l in enumerate(arte) for i,q in enumerate(l) if q!='.']
     # ramo de chá, com um broto novo na ponta
     cha=[]
     for i in range(44): cha.append((2+i,4+round(5*_m.sin(i/16)),1,1,'#4f6b2e'))
@@ -142,4 +143,4 @@ def papeis_marca():
 .p-florpitangueira .sheet{background-color:var(--paper);background-image:%s,%s;background-repeat:no-repeat;background-position:left top,right bottom;background-size:168px 138px;padding-top:128px;padding-bottom:132px}
 .papel-mini:is(.p-caldacaramelo,.p-ramomatcha,.p-rosapo,.p-ameixaspistaches,.p-sucopitanga,.p-florpitangueira) .sheet{padding:0}
 @media(max-width:560px){:is(.p-ramomatcha,.p-ameixaspistaches,.p-florpitangueira) .sheet{background-size:112px 92px;padding-top:96px;padding-bottom:100px}.p-rosapo .sheet{background-size:36px 27px,112px 92px;padding-bottom:112px}.p-sucopitanga .sheet{background-size:112px 92px,126px 54px;padding-top:84px;padding-bottom:88px}.p-caldacaramelo .sheet{background-size:96px 34px,128px 44px;padding-top:68px;padding-bottom:84px}}
-'''%(sv8((144,51),(48,17),calda),sv8((192,66),(64,22),_papel(ceu)),*canto(cha),sv8((36,27),(12,9),renda),sv8((168,138),(W,H),rosas),sv8((168,138),(W,H),am),sv8((168,138),(W,H),pi),sv8((168,138),(W,H),resp),sv8((168,72),(56,24),quatro),*canto(pf))
+'''%(sv8((144,51),(48,17),calda),sv8((192,66),(64,22),_papel(doces)),*canto(cha),sv8((36,27),(12,9),renda),sv8((168,138),(W,H),rosas),sv8((168,138),(W,H),am),sv8((168,138),(W,H),pi),sv8((168,138),(W,H),resp),sv8((168,72),(56,24),quatro),*canto(pf))

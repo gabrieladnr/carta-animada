@@ -775,7 +775,7 @@
    "tema": "chocolateceu",
    "estilo": "f-serifa p-caldacaramelo",
    "animacao": "cena-sitio:Esquentar o chocolate",
-   "dica": "Toque na caneca e olhe para o céu.",
+   "dica": "Toque na caneca de chocolate quente.",
    "para": "Para Ana",
    "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
   }
@@ -862,8 +862,19 @@
   "aparece": {
    "tema": "boletos",
    "estilo": "f-maquina p-boletocarinho",
-   "animacao": "cena-sitio:Soprar os boletos",
+   "animacao": "cena-sitio:Afastar os boletos",
    "dica": "Toque na xícara de café.",
+   "para": "Para Ana",
+   "texto": "25 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "lavanda": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV5BEdhYmk3AicfPVFRQcOnw6NvIGUgY2Fmw6kg4p2k77iPEzT",
+  "aparece": {
+   "tema": "lavanda",
+   "estilo": "f-cursiva p-ramolavanda",
+   "animacao": "cena-sitio:Servir o chá de lavanda",
+   "dica": "Toque no bule para servir o chá.",
    "para": "Para Ana",
    "texto": "25 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
   }

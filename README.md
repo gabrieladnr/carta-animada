@@ -40,7 +40,7 @@ Dentro de `site/`:
 | O desenho ou o movimento de uma animação | `oficina/cenas/`, um arquivo por grupo de cenas |
 | Temas, papéis e carimbos dos signos | `oficina/zodiaco.py` |
 | Tema, papel e carimbo de Ano-novo | `oficina/anonovo.py` |
-| Temas das propostas de marca (Chocolate e céu, Pitangueira e outros quatro), com papéis, envelopes, lacres e carimbos | `oficina/marca.py` |
+| Temas das propostas de marca (Chocolate e caramelo, Pitangueira e outros quatro), com papéis, envelopes, lacres e carimbos | `oficina/marca.py` |
 | Outros temas, papéis, cores e categorias | `oficina/montar.py` e `oficina/ajustes/1-temas-e-categorias.py` |
 | Nome na abertura e saudação | `oficina/ajustes/2-nome-e-saudacao.py` |
 | Celular, rodapé e listas com "Trocar" | `oficina/ajustes/3-celular-e-rodape.py` |
@@ -50,6 +50,7 @@ Dentro de `site/`:
 | Celular deitado, avisos antes de perder a carta, resgate e títulos das abas | `oficina/ajustes/7-usabilidade.py` |
 | Percurso pelos temas (sequência, pausa e controles) | `oficina/ajustes/8-percurso.py` |
 | Temas Caramelo, Xícara e Boletos | `oficina/caramelo.py` e `oficina/cenas/12-caramelo-xicara-boletos.js` |
+| Tema Lavanda | `oficina/lavanda.py` e `oficina/cenas/13-lavanda.js` |
 | Envelopes dos cartões de temas, desenhados só perto da tela | `oficina/ajustes/10-cartoes-leves.py` |
 | Salvar em PDF e em HTML no fim da carta recebida | `oficina/ajustes/9-salvar-na-leitura.py` |
 | A página 404 | `oficina/pagina404.py` |

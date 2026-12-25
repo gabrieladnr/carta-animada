@@ -34,14 +34,14 @@ Medidas de 25/12/2026, feitas por `testes/medir.py`.
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página, sem compressão | 957 KB | até 1.000 KB |
-| Peso da página, comprimida (gzip) | 251 KB | até 300 KB |
-| Primeira pintura, processador 4× mais lento, sem contar as fontes | 0,1 s | até 1,8 s |
-| Elementos em `/` | 15.597 | até 5.000 ⚠️ |
-| Elementos em `/escrever` | 15.597 | até 5.000 ⚠️ |
-| Elementos em `/temas` | 18.836 | até 20.000 |
+| Peso da página, sem compressão | 975 KB | até 1.000 KB |
+| Peso da página, comprimida (gzip) | 255 KB | até 300 KB |
+| Primeira pintura, processador 4× mais lento, sem contar as fontes | 0,2 s | até 1,8 s |
+| Elementos em `/` | 15.732 | até 5.000 ⚠️ |
+| Elementos em `/escrever` | 15.732 | até 5.000 ⚠️ |
+| Elementos em `/temas` | 18.999 | até 20.000 |
 | Telas sem título principal (`<h1>`) único | 0 | até 0 |
-| Temas disponíveis | 79 | — |
+| Temas disponíveis | 80 | — |
 <!-- medidas:fim -->
 
 As medidas são feitas num servidor local, com o tamanho de tela de um celular. A primeira pintura não inclui a internet nem as fontes, então no uso real ela demora mais. A coluna "Meta" diz aonde queremos chegar; ⚠️ marca o que ainda não chegou lá.
@@ -86,3 +86,4 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 | 25/12/2026 | v25 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 25/12/2026 | v26 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 25/12/2026 | v27 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
+| 25/12/2026 | v28 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
