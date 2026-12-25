@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cartas animadas da P.S.</title>
+<meta name="claude:search" content="Três cartas virtuais animadas em papel recortado, nas cores céu, caramelo e café: o caramelo que vira lacre, a marca da xícara que vira carimbo e o café entre os boletos. A pessoa escolhe a cena, toca no lacre, no carimbo ou na xícara, e o envelope abre e mostra a carta.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Young;src:url(fontes/young-serif-latin-400-normal.woff2)}
+@font-face{font-family:Karla;font-weight:400;src:url(fontes/karla-latin-400-normal.woff2)}
+@font-face{font-family:Karla;font-weight:700;src:url(fontes/karla-latin-700-normal.woff2)}
+@font-face{font-family:Caveat;src:url(fontes/caveat-latin-400-normal.woff2)}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;overflow:hidden}
+body{position:fixed;inset:0;margin:0;overflow:hidden;background:var(--fundo);color:var(--tinta);font:16px/1.4 Karla,sans-serif;display:flex;flex-direction:column;transition:background .4s}
+body[data-cena=caramelo]{--fundo:#2f1c16;--tinta:#fcf8f1;--botao:#d9924a;--txbotao:#2f1c16;--pe:#2f1c16;--txpe:#fcf8f1}
+body[data-cena=xicara]{--pe:#d9924a;--txpe:#2f1c16;--fundo:#98d0e2;--tinta:#2f1c16;--botao:#3e201b;--txbotao:#fcf8f1}
+body[data-cena=boletos]{--pe:#3e201b;--txpe:#fcf8f1;--fundo:#d9924a;--tinta:#2f1c16;--botao:#3e201b;--txbotao:#fcf8f1}
+nav{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:10px 12px 4px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+nav button{min-height:44px;padding:0 14px;border-radius:22px}
+nav button[aria-pressed=true]{background:var(--botao);color:var(--txbotao);font-weight:700}
+nav button:hover:not([aria-pressed=true]){text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#area{flex:1;position:relative}
+#fundo{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#fundo img{position:absolute;left:50%;bottom:0;width:max(100vw,1500px);transform:translateX(-50%);max-width:none;display:block}
+#fundo img.mesa{width:max(100vw,2200px);height:100%;object-fit:cover}
+#palco{position:absolute;left:50%;top:50%;width:900px;height:1240px;transform-origin:0 0}
+#palco>*{position:absolute;will-change:transform,opacity}
+#palco img{max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#carta{width:560px;height:800px;color:#3e201b;font:58px/1.16 Caveat,cursive}
+#carta p{margin:0 0 24px}
+#carta p:nth-child(2){min-height:285px;margin-bottom:0}
+#carta p:last-child{padding-top:14px}
+#carta p:first-child{padding-top:44px;margin-bottom:52px;font-size:70px;width:420px}
+#dica{left:270px;width:360px;top:1076px;padding:12px 0 16px;border-radius:40px;background:#fcf8f1;color:#2f1c16;text-align:center;font:36px Young,serif;pointer-events:none}
+#toque{border-radius:50%;z-index:2}
+#toque[hidden]{display:none}
+#pe{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:14px;min-height:56px;padding:4px 14px 10px}
+#pe button{min-height:44px;padding:0 20px;border-radius:22px;background:var(--pe);color:var(--txpe);font-weight:700}
+</style>
+</head>
+<body data-cena="caramelo">
+<div id="fundo" aria-hidden="true"></div>
+<nav aria-label="Escolha a carta">
+<button id="b-caramelo" data-ir="caramelo">Caramelo</button>
+<button id="b-xicara" data-ir="xicara">Xícara</button>
+<button id="b-boletos" data-ir="boletos">Boletos</button>
+</nav>
+<main id="area"><div id="palco"></div></main>
+<div id="pe"><button id="denovo">Ver de novo</button></div>
+<script>
+{
+// Textos de cada carta: troque aqui. O último item é a assinatura.
+const TEXTOS={
+ caramelo:['Querida Ana,','Fechei esta carta sem pressa, do jeito que a gente fazia antigamente.','Guarde o lacre. Ele é um pedacinho da minha tarde.','Com carinho, Bia'],
+ xicara:['Querida Ana,','Escrevi tomando café, e a xícara quis assinar comigo.','Da próxima vez, a segunda xícara é sua.','Com carinho, Bia'],
+ boletos:['Querida Ana,','Hoje chegou uma coisa boa no meio das contas.','Nem só de boletos vive a caixa de correio.','Com carinho, Bia']
+};
+const T={"e1-fundo":[860,1240],"folha-cima":[800,540],"folha-baixo":[800,540],selo:[180,220],lacre:[260,260],poca:[270,270],fio:[90,760],colher:[620,620],sinete:[330,560],"e3-frente":[860,1240],xicara3:[620,440],mancha:[420,420],carimbo:[340,340],pires:[500,500],xicara5:[520,420],boleto0:[380,470],boleto1:[370,480],boleto2:[390,460],boleto3:[360,490],boleto4:[380,450],vapor0:[420,520],vapor1:[420,520]};
+const tam=n=>T[n]||(n.startsWith('caco')?[90,90]:[860,1240]);
+const $=i=>document.getElementById(i),palco=$('palco'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// curvas de movimento
+const E={lin:t=>t,sai:t=>1-(1-t)**3,ent:t=>t**3,io:t=>t<.5?4*t**3:1-(2-2*t)**3/2,mola:t=>1+2.2*(t-1)**3+1.2*(t-1)**2};
+let ps=[],cena='',t=0,fim=0,paradas=[],prox=0,espera=false,antes=0,quadro=0;
+// peça: posição do centro no palco e trilhas de animação {x,y,r,s,sx,sy,o,a} = [[tempo,valor,curva],...]
+const peca=(n,x,y,tr={},op={})=>{const [w,h]=tam(n),e=document.createElement('img');e.src=`img/${n}.webp`;e.alt='';e.width=w;e.height=h;e.style.left=x-w/2+'px';e.style.top=y-h/2+'px';
+ if(op.eixo)e.style.transformOrigin=op.eixo;if(op.corte)e.style.clipPath=op.corte;palco.append(e);ps.push({e,tr});return e};
+const val=(k,t)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){const [t1,v1,c]=k[i],[t0,v0]=k[i-1];if(t<t1)return v0+(v1-v0)*E[c||'io']((t-t0)/(t1-t0))}return k[k.length-1][1]};
+const desenha=()=>{for(const {e,tr} of ps){const v=(p,d)=>tr[p]?val(tr[p],t):d,o=v('o',1);e.style.visibility=o<=0?'hidden':'visible';if(o<=0)continue;e.style.opacity=o;const s=v('s',1);
+ e.style.transform=`translate(${v('x',0)}px,${v('y',0)}px) rotate(${v('r',0)}deg) scale(${s*v('sx',1)},${s*v('sy',1)})`;
+ if(tr.a){const a=v('a',0),m=a>=360?'none':`conic-gradient(#000 ${a}deg,transparent ${a+14}deg)`;e.style.webkitMaskImage=m;e.style.maskImage=m}}};
+const mais=(a,b)=>({...a,...b});
+const DOBRA='50% 370px'; // dobradiça da aba, dentro da caixa do envelope
+
+// Abre o envelope a partir do tempo t0: aba sobe, folha sai, envelope desce, folha desdobra e o texto aparece
+const YE=720; // centro do envelope no palco
+const envelope=(k,t0,tr={},ini=0)=>{
+ const desce={y:[[0,0],[t0+1.35,0],[t0+2.25,1500,'ent']]},c=o=>{const m=mais(tr,o);return m};
+ peca(k+'-fundo',450,YE,c(desce));
+ peca(k+'-abaaberta',450,YE,c(mais(desce,{sy:[[t0+.28,0],[t0+.62,1,'sai']],o:[[t0+.28,0],[t0+.281,1]]})),{eixo:DOBRA});
+ // a folha sai recortada pela borda de baixo do envelope, porque é um pouco menor que ele
+ const sobe=[[t0+.55,0],[t0+1.35,-380],[t0+2.25,-YE+390+30,'io']];
+ const folha={y:sobe,o:[[Math.max(0,ini),0],[ini+.001,1]]};
+ const base=peca('folha-baixo',450,YE+449+10,{y:sobe,sy:[[t0+2.2,0],[t0+2.8,1,'sai']],o:[[t0+2.2,0],[t0+2.201,1]]},{eixo:'50% 45px'});
+ peca('folha-cima',450,YE+10,folha);
+ peca(k+'-bolso',450,YE,c(desce));
+ peca(k+'-aba',450,YE,c(mais(desce,{sy:[[t0,1],[t0+.28,0,'ent']],o:[...(tr.o||[[0,1]]),[t0+.279,1],[t0+.28,0]]})),{eixo:DOBRA});
+};
+const texto=(k,t0)=>{const d=document.createElement('div');d.id='carta';d.style.left='170px';d.style.top='215px';palco.append(d);
+ TEXTOS[k].forEach((x,i)=>{const p=document.createElement('p');p.textContent=x;d.append(p);ps.push({e:p,tr:{o:[[t0+i*.45,0],[t0+i*.45+.5,1,'lin']],y:[[t0+i*.45,14],[t0+i*.45+.5,0,'sai']]}})});
+ ps.push({e:d,tr:{}})};
+const selo=t0=>peca('selo',700,290,{s:[[t0,1.5],[t0+.3,1,'sai']],r:[[t0,14],[t0+.3,4,'sai']],o:[[t0,0],[t0+.12,1]]});
+
+const CENAS={
+ // 1. O caramelo vira lacre: o café ocupa o fundo, o céu é o envelope, o caramelo é o acento
+ caramelo(){
+  const A=6.6,LY=YE+62;paradas=[{t:6.2,dica:'Toque no lacre',x:450,y:LY,d:240}];
+  envelope('e1',A+.75);
+  const poca=peca('poca',450,LY,{s:[[1.35,0],[1.5,.16,'sai'],[3.1,1,'sai'],[4.1,1],[4.25,1.06]],r:[[1.35,-30],[3.1,0,'sai']],o:[[1.35,0],[1.36,1],[4.3,1],[4.31,0]]});
+  // lacre em duas metades, com a mesma linha de quebra
+  const L=['0% 0%','56% 0%','47% 24%','58% 42%','44% 60%','55% 78%','49% 100%','0% 100%'],R=['100% 0%','56% 0%','47% 24%','58% 42%','44% 60%','55% 78%','49% 100%','100% 100%'];
+  peca('lacre',450,LY,{o:[[4.3,0],[4.301,1],[A+.16,1],[A+.161,0]],s:[[4.3,1.05],[5.1,1.05],[5.4,1,'sai'],[A,1],[A+.08,.95],[A+.16,1.03]]});
+  [L,R].forEach((p,i)=>{const z=i?1:-1;peca('lacre',450,LY,{o:[[A+.16,0],[A+.161,1],[A+.95,1],[A+1.15,0]],x:[[A+.16,0],[A+.34,z*20,'sai'],[A+1.15,z*150,'lin']],y:[[A+.34,0],[A+1.15,640,'ent']],r:[[A+.16,0],[A+.34,z*7,'sai'],[A+1.15,z*60,'lin']]},{corte:`polygon(${p})`})});
+  [[-150,-120,200],[-60,-170,-160],[70,-160,220],[160,-100,-240],[-110,60,130],[130,70,-150]].forEach(([x,y,r],i)=>peca('caco'+i%4,450,LY,{o:[[A+.16,0],[A+.161,1],[A+.8,1],[A+1.05,0]],x:[[A+.16,0],[A+1.05,x*1.7,'sai']],y:[[A+.16,0],[A+.45,y,'sai'],[A+1.05,y+560,'ent']],r:[[A+.16,0],[A+1.05,r,'lin']],s:[[0,.75]]}));
+  // fio de caramelo: desce da colher, alimenta a poça e termina de cair
+  peca('fio',450,LY-120,{sy:[[.95,0],[1.38,.66,'ent']],sx:[[1.4,1],[2.2,1.25],[2.75,.7]],o:[[.95,0],[.951,1],[2.75,1],[2.751,0]]},{eixo:'50% 0'});
+  peca('fio',450,LY-380,{sy:[[2.75,.66],[3.05,0,'ent']],sx:[[0,.7]],o:[[2.75,0],[2.751,1],[3.05,1],[3.051,0]]},{eixo:'50% 100%'});
+  peca('colher',636,LY-680,{x:[[0,500],[.8,0,'sai'],[2.9,0],[3.6,620,'ent']],y:[[0,-260],[.8,0,'sai'],[2.9,0],[3.6,-320,'ent']],r:[[0,24],[.8,8,'sai'],[1.1,-4],[2.6,-4],[2.9,16]]});
+  peca('sinete',450,LY-140,{y:[[3.3,-1250],[4.12,-90,'sai'],[4.3,0,'ent'],[4.85,0],[5.0,-20],[5.7,-1300,'ent']],o:[[3.3,0],[3.301,1]],sy:[[4.24,1],[4.34,.96],[4.6,1]]});
+  selo(A+4);texto('caramelo',A+4.1);
+  peca('lacre',705,1010,{s:[[A+6,1],[A+6.28,.62,'ent']],r:[[0,-9]],o:[[A+6,0],[A+6.1,1]]});
+  fim=A+6.6},
+ // 3. A marca da xícara vira carimbo: o céu ocupa o fundo, o caramelo é o envelope, o café é a tinta
+ xicara(){
+  const A=5.6,X=265,Y=YE-60;paradas=[{t:5.2,dica:'Toque no carimbo',x:X,y:Y,d:310}];
+  const vira={sx:[[A+.2,1],[A+.45,0,'ent']],o:[[A+.45,1],[A+.451,0]]};
+  envelope('e3',A+.95,{sx:[[A+.45,0],[A+.72,1,'sai']],o:[[A+.45,0],[A+.451,1]]},A+.8);
+  peca('e3-frente',450,YE,mais(vira,{y:[[0,900],[.7,0,'sai']]}));
+  peca('selo',735,YE-130,{y:[[0,900],[.7,0,'sai']],x:[[A+.2,0],[A+.45,-285,'ent']],sx:vira.sx,s:[[0,1]],o:vira.o});
+  peca('mancha',X,Y,{o:[[1.75,0],[1.751,1],[3.3,1],[4.1,0]],r:[[2.5,0],[4.1,330]]});
+  peca('carimbo',X,Y,{o:[[2.6,0],[2.601,1],[A+.45,1],[A+.451,0]],r:[[2.5,-330],[4.1,-8]],a:[[2.9,0],[4.2,360]],s:[[4.2,1],[4.38,1.09,'sai'],[4.55,1],[A,1],[A+.1,.95],[A+.2,1]],x:[[A+.2,0],[A+.45,450-X,'ent']],sx:vira.sx});
+  peca('xicara3',X,Y,{x:[[.6,-760],[1.4,0,'sai'],[2.0,0],[2.8,-820,'ent']],y:[[.6,-300],[1.4,0,'sai'],[2.0,0],[2.8,-420,'ent']],s:[[.6,1.25],[1.3,1.1],[1.55,.97,'ent'],[1.68,1],[1.95,1],[2.8,1.25]],r:[[.6,-40],[1.4,24,'sai'],[2,24],[2.8,-10]]});
+  selo(A+4.2);texto('xicara',A+4.3);
+  peca('carimbo',680,1000,{s:[[A+6.2,1.1],[A+6.42,.62,'ent']],r:[[0,-12]],o:[[A+6.2,0],[A+6.36,1]]});
+  fim=A+6.7},
+ // 5. Café entre os boletos: o caramelo é a mesa, o café é a xícara, o céu é o envelope escondido
+ boletos(){
+  const V=2.2,A=7.2,LY=YE+62;paradas=[{t:1.8,dica:'Toque na xícara',x:450,y:640,d:430},{t:6.8,dica:'Toque no lacre',x:450,y:LY,d:240}];
+  envelope('e5',A+.55);
+  peca('lacre',450,LY,{s:[[A,1],[A+.1,.92],[A+.24,1.08]],y:[[A+.24,0],[A+.95,900,'ent']],r:[[A+.24,0],[A+.95,40,'ent']],o:[[A+.9,1],[A+.95,0]]});
+  [[120,480,-14,1],[770,520,11,0],[180,930,9,2],[730,950,-10,4],[450,380,4,3],[460,1020,-3,1],[80,720,-5,4],[820,740,6,2],[330,640,-8,0],[590,770,7,3]].forEach(([x,y,r,k],i)=>{
+   let dx=x-450,dy=y-650;const m=Math.hypot(dx,dy)||1,t0=V+.75+(i%5)*.16+Math.floor(i/5)*.05,z=1900;
+   peca('boleto'+k,x,y,{x:[[t0,0],[t0+.25,dx/m*26],[t0+1.35,dx/m*z,'ent']],y:[[t0,0],[t0+.25,dy/m*26-8],[t0+1.35,dy/m*z,'ent']],r:[[0,r],[t0,r],[t0+.25,r+(i%2?5:-5)],[t0+1.35,r+(i%2?210:-190),'ent']],s:[[t0,1],[t0+1.35,1.15]],o:[[t0+1.34,1],[t0+1.35,0]]})});
+  const sai={x:[[V+2.5,0],[V+3.6,350]],y:[[V+2.5,0],[V+3.6,-430],[A+1.6,-430],[A+2.3,-1300,'ent']],s:[[0,1],[V+2.5,1],[V+3.6,.62]]};
+  peca('pires',450,640,sai);
+  peca('xicara5',450,640,mais(sai,{r:[[0,24],[V,24],[V+.12,20],[V+.24,29],[V+.36,20],[V+.5,24]]}));
+  // vapor: um fio parado enquanto espera, depois cresce em espiral para todos os lados
+  peca('vapor0',450,540,{s:[[.2,0],[1.4,.62,'sai'],[V,.62],[V+.5,.9],[V+1.5,1.7,'sai']],r:[[.2,-30],[1.4,0,'sai'],[V,0],[V+1.7,-70]],y:[[.2,60],[1.4,0],[V,0],[V+1.7,-520,'ent']],o:[[.2,0],[.6,1],[V+1.2,1],[V+1.7,0]]},{eixo:'50% 92%'});
+  [0,60,120,180,240,300].forEach((g,i)=>{const q=g*Math.PI/180;peca('vapor'+i%2,450,640,{s:[[V+.3,.1],[V+1.1,1.05,'sai'],[V+1.9,1.7]],r:[[V+.3,g-60],[V+1.9,g+60,'sai']],x:[[V+.3,0],[V+1.9,Math.sin(q)*820,'io']],y:[[V+.3,0],[V+1.9,-Math.cos(q)*820,'io']],o:[[V+.3,0],[V+.45,1],[V+1.3,1],[V+1.9,0]]})});
+  selo(A+3.9);texto('boletos',A+4);
+  peca('lacre',705,1010,{s:[[A+5.9,1],[A+6.18,.62,'ent']],r:[[0,-9]],o:[[A+5.9,0],[A+6,1]]});
+  fim=A+6.5}
+};
+const FUNDO={caramelo:['f1a','f1b','f1c'],xicara:['f3a','f3b','f3c'],boletos:['f5a']};
+let dica,toque;
+const monta=c=>{cancelAnimationFrame(quadro);cena=c;document.body.dataset.cena=c;ps=[];t=0;prox=0;espera=false;palco.textContent='';
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ir===c));
+ $('fundo').replaceChildren(...FUNDO[c].map(n=>{const i=new Image();i.src=`img/${n}.webp`;i.alt='';if(c==='boletos')i.className='mesa';return i}));
+ CENAS[c]();
+ dica=document.createElement('p');dica.id='dica';dica.style.margin=0;dica.hidden=true;palco.append(dica);
+ toque=document.createElement('button');toque.id='toque';toque.hidden=true;toque.onclick=segue;palco.append(toque);
+ desenha();
+ const meu=[...palco.querySelectorAll('img')];
+ Promise.all(meu.map(i=>i.decode().catch(()=>0))).then(()=>{if(cena!==c||!meu[0].isConnected||window.PARADO)return;if(calmo){t=paradas[0].t}antes=performance.now();quadro=requestAnimationFrame(passo)})};
+const para=()=>{const p=paradas[prox];espera=true;t=p.t;dica.textContent=p.dica;dica.hidden=false;Object.assign(toque.style,{left:p.x-p.d/2+'px',top:p.y-p.d/2+'px',width:p.d+'px',height:p.d+'px'});toque.setAttribute('aria-label',p.dica);toque.hidden=false;desenha()};
+const segue=()=>{if(!espera)return;espera=false;prox++;dica.hidden=toque.hidden=true;if(calmo){t=prox<paradas.length?paradas[prox].t:fim}antes=performance.now();quadro=requestAnimationFrame(passo)};
+const passo=n=>{t+=Math.min(.05,Math.max(0,n-antes)/1000);antes=n;if(prox<paradas.length&&t>=paradas[prox].t)return para();desenha();if(t<fim)quadro=requestAnimationFrame(passo)};
+const ajusta=()=>{const a=$('area'),s=Math.min((a.clientWidth-20)/760,a.clientHeight/1130);palco.style.transform=`scale(${s}) translate(-450px,-625px)`};
+const medida=new ResizeObserver(ajusta);medida.observe($('area'));
+const rota=()=>{const h=location.hash.slice(1);return CENAS[h]?h:'caramelo'};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(rota()===b.dataset.ir)monta(b.dataset.ir);else location.hash=b.dataset.ir});
+addEventListener('hashchange',()=>monta(rota()));
+$('denovo').onclick=()=>monta(cena);
+window.quadroEm=x=>{cancelAnimationFrame(quadro);t=x;dica.hidden=true;desenha()}; // para conferir um instante da animação
+ajusta();monta(rota());
+}
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@ O texto da carta fica dentro do próprio link. Não há servidor nem banco de da
 |---|---|
 | `site/` | O site pronto. **É só isto que vai para o ar.** |
 | `oficina/` | Os arquivos que montam o site: base, temas, cenas e ajustes |
+| `ps-cartas/` | Três cartas animadas da marca P.S. Não vão para o ar com o site |
 | `testes/` | Os testes automáticos |
 | `CHANGELOG.md` | O que mudou em cada versão |
 | `MATURIDADE.md` | Como o site está em oito áreas, com notas, medidas e pendências |
@@ -63,6 +64,7 @@ Dentro de `site/`:
 | `testes/volta.py` | Se a página de temas volta ao tema tocado depois da prévia | 1 minuto |
 | `testes/usabilidade.py` | O percurso inteiro (escrever, copiar o link, receber, resgatar, baixar) com cliques de verdade, no computador e no celular, e se tudo cabe na tela em cada tema | 3 minutos |
 | `testes/percurso.py` | O percurso pelos temas: pausar, voltar, repetir, ir para a carta e se a pausa para tudo em cada tema | 5 minutos |
+| `testes/ps_cartas.py` | As três cartas de `ps-cartas/`: toques, fim da animação e se tudo cabe na tela | 5 minutos |
 | `testes/medir.py` | Peso e tamanho das páginas | 1 minuto |
 | `testes/acessibilidade.py` | Contraste, nomes de botões e outras regras da WCAG 2.2 AA | 4 minutos |
 | `testes/testar.py` | Todos os temas e as cartas feitas na v12 | 5 minutos |
