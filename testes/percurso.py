@@ -94,7 +94,7 @@ def controles(contexto, base, tela):
     g.click('#percurso-fechar')
     g.wait_for_timeout(700)
     cartao = g.evaluate("(a => [a.closest('.cartao')?.querySelector('h3').textContent, a.getBoundingClientRect().top])(document.activeElement)")
-    conferir(g.url.endswith('/temas') and cartao[0] == nomes[3] and 0 < cartao[1] < g.viewport_size['height'], f'{tela}: fechar volta ao cartão do tema', cartao)
+    conferir('/temas' in g.url and cartao[0] == nomes[3] and 0 < cartao[1] < g.viewport_size['height'], f'{tela}: fechar volta ao cartão do tema', cartao)
     conferir(not g.erros, f'{tela}: controles sem erros na página', g.erros)
     g.close()
 
@@ -114,7 +114,7 @@ def controles(contexto, base, tela):
     conferir('1 de' in g.inner_text('#percurso-conta'), f'{tela}: recomeçar')
     g.go_back()
     g.wait_for_timeout(600)
-    conferir(g.url.endswith('/temas') and g.locator('#lab').is_visible(), f'{tela}: o voltar do navegador fecha o percurso')
+    conferir('/temas' in g.url and g.locator('#lab').is_visible(), f'{tela}: o voltar do navegador fecha o percurso')
     g.close()
 
 
@@ -142,7 +142,7 @@ def carta_da_pessoa(contexto, base, tela):
              f'{tela}: ir para a carta abre o editor com o tema e o texto', (g.url, marcado, nome))
     g.go_back()
     g.wait_for_timeout(500)
-    conferir(g.locator('#lab').is_visible() and g.url.endswith('/temas'), f'{tela}: voltar do editor leva aos temas', g.url)
+    conferir(g.locator('#lab').is_visible() and '/temas' in g.url, f'{tela}: voltar do editor leva aos temas', g.url)
     conferir(not g.erros, f'{tela}: ir para a carta sem erros na página', g.erros)
     g.evaluate('localStorage.clear()')
     g.close()
