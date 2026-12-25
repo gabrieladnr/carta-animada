@@ -12,6 +12,10 @@ Nada por enquanto.
 
 - Cada categoria de temas tem o seu endereço, como `/temas/passeios`, `/temas/festas` e `/temas/mesa-e-casa`. O link abre o catálogo já na categoria, e o endereço muda quando a pessoa escolhe outra. `/temas` continua mostrando todas.
 
+### Mudanças
+
+- O tema **Lavanda** passou de Festas para Mesa e casa.
+
 ## v28 · 25/12/2026
 
 ### Novidades
