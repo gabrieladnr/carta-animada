@@ -5,70 +5,71 @@ const pitanguinha = (x, y, cor, semCabo) => { const q = quadro(12, 12).el(3, 6, 
 const pitangona = cor => { const q = quadro(19, 20).el(3.6, 9.5, 2.6, 4.4, 'c').el(14.4, 9.5, 2.6, 4.4, 'c').el(7, 9.5, 2.4, 5.4, 'c').el(11, 9.5, 2.4, 5.4, 'c').vol('c', 'C', 's'); for (const [x, y, h] of [[5, 5, 9],[9, 4, 11],[13, 5, 9]]) q.r(x, y, 1, h, 's'); q.r(3, 6, 1, 4, 'C').r(6, 5, 2, 3, 'C').r(10, 5, 1, 3, 'C').p(6, 5, 'w').p(6, 6, 'w').r(9, 0, 1, 4, 'g').r(5, 16, 2, 2, 'f').r(8, 16, 3, 1, 'f').r(8, 17, 1, 1, 'f').r(12, 16, 2, 2, 'f').p(4, 17, 'f').p(14, 17, 'f'); return bitmap(q.borda('o').rows, {...PITANGA[cor], w:'#ffffff', g:'#5b8b50', f:'#5b8b50', o:'#2e0e16'}, 0, 0); };
 
 Object.assign(CENAS, {
-  /* Chocolate e céu: o vapor do chocolate quente vira nuvem, chove caramelo e a carta desce */
+  /* Chocolate e caramelo: quadradinhos de chocolate e de caramelo pulam na caneca, e a carta sobe do chantili */
   chocolatenuvem:{
-    rotulo:'Esquentar o chocolate', dica:'Toque na caneca e olhe para o céu.', folga:66,
+    rotulo:'Esquentar o chocolate', dica:'Toque na caneca de chocolate quente.', folga:66,
     desenhar(){
-      const nuvem = (x, y, l, c = '#eef5fb', s = '#c9e2f8') => bitmap(quadro(l, 8).el(l*.28, 5, l*.18, 2.2, 'n').el(l*.5, 3.6, l*.2, 3.2, 'n').el(l*.72, 5, l*.18, 2, 'n').r(0, 6, l, 2, '.').r(Math.round(l*.1), 6, Math.round(l*.8), 1, 's').rows, {n:c, s}, x, y);
-      const ceu = repete(84, (x, i) => nuvem(x + 2, 1 + i % 2*2, 20) + nuvem(x + 58, -3, 24) + nuvem(x + 27, 9, 15, '#dcedfb', '#b9d9f6') + nuvem(x + 74, 11, 13, '#dcedfb', '#b9d9f6'));
+      const O = '#2b1710';
+      /* vidros de bombom e de caramelo, que aparecem nas telas largas */
+      const vidro = (x, a, b) => { const q = quadro(15, 15).r(2, 4, 11, 10, 'w').r(1, 5, 13, 8, 'w').r(3, 1, 9, 3, 't').vol('t', 'T', 'u'); for (let i = 0; i < 11; i++) q.r(2 + (i*4 + (i >> 2 & 1)*2) % 11, 12 - (i >> 2)*2, 2, 2, i % 2 ? 'a' : 'b'); return bitmap(q.r(3, 5, 1, 5, 'W').borda('o').rows, {w:'#fbf3e6', W:'#ffffff', t:'#d9924a', T:'#f2c48f', u:'#a3662b', a, b, o:O}, x, 7); };
+      const vidros = vidro(-32, '#7a4a37', '#4a2a1f') + vidro(-50, '#d9924a', '#f2c48f') + vidro(99, '#d9924a', '#f2c48f') + vidro(117, '#7a4a37', '#4a2a1f');
+      const parede = repete(20, (x, i) => ret(x + 3, -6 + i % 2*8, 1, 1, '#d9924a') + ret(x + 2, -5 + i % 2*8, 3, 1, '#ecc893') + ret(x + 3, -4 + i % 2*8, 1, 1, '#d9924a') + ret(x + 13, 10 - i % 2*9, 2, 2, '#ecc893'));
       /* a mesa é uma barra de chocolate gigante, com calda de caramelo escorrendo */
       const barra = chaoLargo(22, 13, '#4a2a1f') + repete(16, x => ret(x + 1, 25, 14, 8, '#6b4030') + ret(x + 1, 25, 14, 1, '#8f5c44') + ret(x + 1, 25, 1, 8, '#8f5c44') + ret(x + 3, 27, 10, 4, '#7a4a37') + ret(x + 3, 30, 10, 1, '#5a3425') + ret(x + 14, 26, 1, 7, '#5a3425'));
       let calda = chaoLargo(21, 3, '#d9924a') + chaoLargo(21, 1, '#f2c48f');
       calda += repete(20, (x, i) => { const g = (a, l, h) => ret(x + a, 24, l, h, '#d9924a') + ret(x + a + 1, 24 + h, l - 2, 1, '#d9924a') + ret(x + a + l - 1, 24, 1, h, '#b9742f') + ret(x + a, 24, 1, Math.max(1, h - 1), '#f2c48f'); return g(1, 4, 3 + i % 3) + g(8, 3, 1 + i % 2) + g(14, 4, 2 + (i + 1) % 3*2); });
-      /* barra mordida, com recheio de caramelo e papel azul-céu */
-      const dc = {c:'#7a4a37', C:'#a56f50', s:'#5a3425', k:'#d9924a', K:'#f2c48f', b:'#6ba6da', B:'#c3dff6', w:'#eef5fb', o:'#2b1710'};
+      /* barra mordida, com recheio e papel de caramelo */
+      const dc = {c:'#7a4a37', C:'#a56f50', s:'#5a3425', k:'#d9924a', K:'#f2c48f', b:'#c98139', B:'#f2c48f', w:'#fbf3e6', o:O};
       const tablete = quadro(23, 19).r(3, 3, 15, 9, 'c').vol('c', 'C', 's').r(7, 3, 1, 9, 's').r(12, 3, 1, 9, 's').r(3, 7, 15, 1, 's'); [[3,3],[8,3],[13,3],[3,8],[8,8],[13,8]].forEach(([x, y]) => tablete.r(x, y, 3, 1, 'C'));
       tablete.r(15, 1, 5, 4, '.').r(17, 4, 2, 2, '.').r(14, 4, 1, 2, 'k').r(15, 5, 2, 1, 'k').r(17, 6, 1, 1, 'K').r(2, 10, 17, 8, 'b').vol('b', 'B', 'b').r(2, 10, 17, 1, 'w'); for (let x = 3; x < 19; x += 4) tablete.r(x, 9, 2, 1, 'w'); tablete.r(6, 13, 9, 3, 'w').r(8, 14, 5, 1, 'c').borda('o');
       /* pote de caramelo com a colher de pau */
       const pote = quadro(21, 22).lin(14, 1, 11, 9, 'm', 2).r(4, 8, 13, 12, 'k').r(3, 10, 15, 9, 'k').vol('k', 'K', 'q').r(3, 7, 15, 2, 'w').r(5, 11, 1, 5, 'w').r(6, 12, 9, 4, 'w').r(8, 13, 5, 1, 'c').r(8, 14, 3, 1, 'c').r(12, 5, 3, 3, 'k').r(4, 9, 2, 3, 'K').borda('o');
-      const bala = (x, y) => bitmap(quadro(11, 6).arte(['b..kkk..b','bbkKkkkbb','bbkkkkkbb','b..kkk..b'], 1, 1).borda('o').rows, {b:'#eef5fb', k:'#d9924a', K:'#f2c48f', o:'#2b1710'}, x, y);
+      const bala = (x, y) => bitmap(quadro(11, 6).arte(['b..kkk..b','bbkKkkkbb','bbkkkkkbb','b..kkk..b'], 1, 1).borda('o').rows, {b:'#fbf3e6', k:'#d9924a', K:'#f2c48f', o:O}, x, y);
       /* caneca cheia, com chantili e fio de caramelo */
-      const cc = {w:'#eef5fb', W:'#ffffff', s:'#b9d3ea', a:'#9ccbf2', c:'#4a2a1f', h:'#ffffff', H:'#dcedfb', k:'#d9924a', o:'#2b1710'};
-      const caneca = quadro(32, 16).r(23, 3, 5, 2, 'w').r(26, 4, 2, 6, 'w').r(23, 9, 5, 2, 'w').r(3, 1, 21, 12, 'w').r(4, 13, 19, 1, 'w').vol('w', 'W', 's').r(3, 1, 21, 2, 'c').r(7, 7, 13, 2, 'a').r(9, 6, 8, 1, 'a').r(11, 5, 4, 1, 'a').r(4, 11, 19, 1, 'c').borda('o');
+      const cc = {w:'#fbf3e6', W:'#ffffff', s:'#dfc7a6', a:'#d9924a', c:'#4a2a1f', h:'#ffffff', H:'#f3e3cb', k:'#d9924a', o:O};
+      const caneca = quadro(32, 16).r(23, 3, 5, 2, 'w').r(26, 4, 2, 6, 'w').r(23, 9, 5, 2, 'w').r(3, 1, 21, 12, 'w').r(4, 13, 19, 1, 'w').vol('w', 'W', 's').r(3, 1, 21, 2, 'c').arte(['.aa.aa.','aaaaaaa','.aaaaa.','..aaa..','...a...'], 10, 5).r(4, 11, 19, 1, 'c').borda('o');
       const creme = quadro(26, 11).el(7, 7, 4.6, 2, 'h').el(17.5, 7, 4.6, 2, 'h').el(12.5, 4.6, 5.4, 2.6, 'h').vol('h', 'h', 'H').r(8, 4, 4, 1, 'k').r(12, 3, 3, 1, 'k').r(15, 4, 2, 1, 'k').r(5, 7, 3, 1, 'k').r(8, 8, 4, 1, 'k').r(12, 7, 4, 1, 'k').r(16, 8, 4, 1, 'k').borda('o');
       const vapor = [0, 1, 2].map(i => `<g class="cs-vapor" style="--i:${i}">${ret(33 + i*6, 1 - i % 2*2, 1, 2, '#ffffff')}${ret(34 + i*6, -1 - i % 2*2, 1, 2, '#ffffff')}</g>`).join('');
-      /* a nuvem nasce em três tamanhos, um por vez */
-      const nv = k => { const q = quadro(44, 17), e = (x, y, a, b) => q.el(22 + (x - 22)*k, 14 - (14 - y)*k, a*k, b*k, 'n'); e(10, 10, 7, 3.6); e(18, 7, 7, 5.4); e(27, 6, 7.5, 5); e(35, 10, 6.5, 3.8); q.r(0, 14, 44, 3, '.').vol('n', 'n', 's'); return bitmap(q.borda('o').rows, {n:'#ffffff', s:'#c9e2f8', o:'#7a4a37'}, 18, -19); };
-      const fofos = Array.from({length:12}, (_, i) => `<g class="cs-fofo" opacity="0">${bitmap(i % 3 ? ['.xx.','xxxx','.xx.'] : ['.xxx.','xxxxx','xxxxx','.xxx.'], {x:i % 2 ? '#ffffff' : '#eef5fb'}, 0, 0)}</g>`).join('');
-      const gotas = Array.from({length:22}, (_, i) => `<g class="cs-gt" opacity="0">${i % 3 ? ret(0, 0, 1, 2, '#d9924a') + ret(0, 0, 1, 1, '#f2c48f') : ret(0, 0, 2, 2, '#4a2a1f') + ret(0, 0, 1, 1, '#8f5c44')}</g>`).join('');
-      return ceu + barra + calda + bitmap(tablete.rows, dc, 1, 4) + bitmap(pote.rows, {...dc, q:'#b9742f', m:'#a56f50'}, 62, 1) + bala(84, 16) + bala(-13, 16)
-        + `<g id="cs-creme" style="transform-box:view-box;transform-origin:40px 11px">${bitmap(creme.rows, cc, 27, 1)}</g>` + bitmap(caneca.rows, cc, 26, 8) + `<g id="cs-fumaca">${vapor}</g>`
-        + fofos + gotas + cartinha(36, -11, true) + [.4, .7, 1].map((k, i) => `<g class="cs-nv n${i}" visibility="hidden">${nv(k)}</g>`).join('');
+      /* quadradinhos que pulam: os de chocolate saem da barra, e os de caramelo, do pote */
+      const cubo = i => bitmap(quadro(7, 7).r(1, 1, 5, 5, 'c').vol('c', 'C', 's').r(3, 3, 1, 1, 'C').borda('o').rows, i % 2 ? {c:'#d9924a', C:'#f2c48f', s:'#a3662b', o:O} : {c:'#7a4a37', C:'#a56f50', s:'#5a3425', o:O}, 0, 0);
+      const pingos = Array.from({length:12}, (_, i) => `<g class="cs-gt" opacity="0">${ret(0, 0, i % 3 ? 1 : 2, i % 3 ? 1 : 2, ['#4a2a1f','#d9924a','#f2c48f'][i % 3])}</g>`).join('');
+      return parede + barra + calda + vidros + bitmap(tablete.rows, dc, 1, 4) + bitmap(pote.rows, {...dc, q:'#b9742f', m:'#a56f50'}, 62, 1) + bala(84, 16) + bala(-13, 16)
+        + cartinha(36, 9, true) + Array.from({length:6}, (_, i) => `<g class="cs-cubo" visibility="hidden">${cubo(i)}</g>`).join('')
+        + `<g id="cs-creme" style="transform-box:view-box;transform-origin:40px 11px">${bitmap(creme.rows, cc, 27, 1)}</g>` + bitmap(caneca.rows, cc, 26, 8) + `<g id="cs-fumaca">${vapor}</g>` + pingos;
     },
     async abrir({ok, T, brilho, todos, el}){
-      const e = $('cs-env'), r = dado(41), nv = todos('.cs-nv'), creme = $('cs-creme');
+      const e = $('cs-env'), r = dado(41), creme = $('cs-creme');
+      const treme = (a, d = 260) => anim(creme, [{transform:'scale(1,1)'},{transform:`scale(${1 + a*.4},${1 - a})`},{transform:`scale(${1 - a*.2},${1 + a*.7})`},{transform:'scale(1,1)'}], {duration:d, easing:'steps(4)'});
       /* o chocolate ferve: o chantili treme e o vapor engrossa */
-      el.classList.add('forte');
-      anim(creme, [{transform:'scale(1,1)'},{transform:'scale(1.03,.9)'},{transform:'scale(.98,1.08)'},{transform:'scale(1,1)'}], {duration:420, iterations:3, easing:'steps(4)'});
-      todos('.cs-fofo').forEach((p, i) => { const x = Math.round(31 + r()*14), f = Math.round(24 + r()*28); anim(p, [{opacity:0, transform:T(x, 1)},{opacity:1, transform:T(x, -2), offset:.2},{opacity:.95, transform:T(f, -13), offset:.9},{opacity:0, transform:T(f, -14)}], {duration:1100, delay:i*130, easing:'steps(12)'}); });
-      /* os fiapos se juntam no céu e viram nuvem */
-      await wait(850);
-      for (let k = 0; k < 3; k++) { nv.forEach((n, i) => n.setAttribute('visibility', i === k ? 'visible' : 'hidden')); await ok(anim(nv[k], [{transform:'translateY(1px)'},{transform:'translateY(0)'}], {duration:200, easing:'steps(2)'})); await wait(300); }
-      $('cs-fumaca').setAttribute('visibility', 'hidden');
-      /* chove caramelo e pedacinhos de chocolate */
-      todos('.cs-gt').forEach((p, i) => { const x = Math.round(22 + r()*35), fim = x > 27 && x < 51 ? 3 : 19; anim(p, [{opacity:1, transform:T(x, -6)},{opacity:1, transform:T(x, fim), offset:.92},{opacity:0, transform:T(x, fim)}], {duration:520 + r()*180, delay:i*62, easing:'cubic-bezier(.5,0,1,.8)'}); });
-      await wait(1150); brilho(40, -4, ['#f2c48f','#d9924a','#ffffff']);
-      /* a carta sai da nuvem, desce balançando e pousa no chantili */
-      e.setAttribute('visibility', 'visible');
-      await ok(anim(e, [{transform:'translate(0,0)'},{transform:'translate(-3px,4px)', offset:.35},{transform:'translate(3px,6px)', offset:.7},{transform:'translate(0,8px)'}], {duration:1500, easing:'steps(18)'}));
-      anim(creme, [{transform:'scale(1,1)'},{transform:'scale(1.06,.8)'},{transform:'scale(1,1)'}], {duration:300, easing:'steps(4)'}); brilho(40, 4, ['#ffffff','#9ccbf2','#d9924a']);
-      await ok(anim(e, [{transform:'translate(0,8px)'},{transform:'translate(0,9px)'},{transform:'translate(0,6px)'},{transform:'translate(0,7px)'}], {duration:420, easing:'steps(5)'})); await wait(380);
+      el.classList.add('forte'); await ok(treme(.1, 420)); await ok(treme(.12, 420));
+      /* um de chocolate, um de caramelo: cada quadradinho pula e afunda no chantili */
+      await Promise.all(todos('.cs-cubo').map(async (c, i) => { const X = i % 2 ? 68 : 6, m = Math.round((X + 37)/2);
+        await wait(i*330); c.setAttribute('visibility', 'visible');
+        await ok(anim(c, [{transform:T(X, 3)},{transform:T(X + (37 - X)*.12, -4), offset:.2},{transform:T(m, -12 + i % 3), offset:.5},{transform:T(37, -5), offset:.82},{transform:T(37, 6)}], {duration:760, easing:'steps(20)'}));
+        c.setAttribute('visibility', 'hidden'); treme(.14);
+        todos('.cs-gt').slice(i*2, i*2 + 2).forEach((p, k) => { const l = k ? 1 : -1, d = Math.round(5 + r()*5); anim(p, [{opacity:1, transform:T(40, 2)},{opacity:1, transform:T(40 + l*d, -5), offset:.45},{opacity:0, transform:T(40 + l*d*2, 12)}], {duration:480, easing:'steps(10)'}); }); }));
+      $('cs-fumaca').setAttribute('visibility', 'hidden'); brilho(40, 2, ['#f2c48f','#d9924a','#ffffff']);
+      /* o chantili cresce e a carta sobe de dentro dele */
+      await ok(anim(creme, [{transform:'scale(1,1)'},{transform:'scale(1.08,1.3)'},{transform:'scale(1,1)'}], {duration:520, easing:'steps(7)'}));
+      e.setAttribute('visibility', 'visible'); treme(.12, 500);
+      await ok(anim(e, [{transform:'translateY(0)'},{transform:'translateY(-17px)', offset:.75},{transform:'translateY(-14px)'}], {duration:1100, easing:'steps(17)'}));
+      brilho(40, -3, ['#ffffff','#f2c48f','#d9924a']); await wait(420);
     }
   },
 
-  /* Café, matcha e céu: o matcha espuma na tigela e a carta sobe da espuma */
+  /* Matcha: o matcha espuma na tigela e a carta sobe da espuma */
   matchabatido:{
     rotulo:'Bater o matcha', dica:'Toque na tigela para bater o matcha.', folga:46,
     desenhar(){
-      /* janela larga com o céu, balcão de café e um jogo americano de palha */
+      /* janela larga com o céu, balcão de madeira e um jogo americano de palha */
       const janela = repete(80, x => ret(x + 6, -5, 68, 22, '#4a2c21') + ret(x + 7, -4, 66, 20, '#a9cbea') + ret(x + 7, 8, 66, 8, '#c4dcf2') + ret(x + 12, 1, 9, 2, '#eef4fa') + ret(x + 14, 0, 5, 1, '#eef4fa') + ret(x + 58, 4, 11, 2, '#eef4fa') + ret(x + 60, 3, 6, 1, '#eef4fa')
         + ret(x + 28, -4, 1, 20, '#4a2c21') + ret(x + 51, -4, 1, 20, '#4a2c21') + ret(x + 5, 16, 70, 2, '#7a5141') + ret(x + 5, 16, 70, 1, '#9b6f5b'));
       const morro = repete(80, x => { let o = ''; for (let k = 0; k < 66; k++) { if (k === 21 || k === 44) continue; const h = 3 + Math.round(1.6*Math.sin(k/7) + 1.2*Math.sin(k/3 + 2)); o += ret(x + 7 + k, 16 - h, 1, h, k % 5 < 2 ? '#8fa557' : '#a3b86c'); } return o; });
       const balcao = chaoLargo(23, 11, '#5f3a2c') + chaoLargo(23, 1, '#8a5c48') + chaoLargo(24, 1, '#734837') + repete(22, (x, i) => ret(x + i % 3*4, 27 + i % 2*3, 9, 1, '#4f2f23'));
       const palha = ret(17, 27, 46, 3, '#a3b86c') + ret(17, 27, 46, 1, '#c3d392') + repete(4, x => x >= 17 && x < 62 ? ret(x, 28, 1, 2, '#8a9f55') : '');
-      /* lata de chá e xícara de café */
+      /* lata de chá e xícara de matcha */
       const lata = bitmap(quadro(15, 17).r(2, 5, 11, 11, 'v').r(1, 2, 13, 3, 't').vol('v', 'V', 's').r(4, 8, 7, 5, 'w').p(7, 9, 'v').r(6, 10, 3, 1, 'v').p(7, 11, 's').borda('o').rows, {v:'#4f6b2e', V:'#7f9a4e', s:'#3a5020', t:'#a3b86c', w:'#eef4fa', o:'#2b1a14'}, 2, 9);
-      const xic = bitmap(quadro(17, 11).r(2, 2, 10, 6, 'w').r(3, 8, 8, 1, 'w').r(12, 3, 2, 1, 'w').r(13, 4, 1, 2, 'w').r(12, 6, 2, 1, 'w').vol('w', 'W', 's').r(3, 2, 8, 1, 'k').r(2, 5, 10, 1, 'w').borda('o').rows, {w:'#a9cbea', W:'#dcebf8', s:'#7fa9cf', k:'#4a2c21', o:'#2b1a14'}, 65, 16);
+      const xic = bitmap(quadro(17, 12).r(2, 3, 10, 6, 'w').r(3, 9, 8, 1, 'w').r(12, 4, 2, 1, 'w').r(13, 5, 1, 2, 'w').r(12, 7, 2, 1, 'w').vol('w', 'W', 's').r(3, 2, 8, 1, 'e').r(2, 3, 10, 1, 'm').r(4, 3, 4, 1, 'e').r(6, 5, 1, 3, 'm').p(5, 5, 'm').p(7, 6, 'm').borda('o').rows, {w:'#eef4fa', W:'#ffffff', s:'#c3d392', m:'#8fa850', e:'#d6e6a8', o:'#2b1a14'}, 65, 15);
       const vapor = [0, 1].map(i => `<g class="cs-vapor" style="--i:${i}">${ret(69 + i*4, 13 - i, 1, 2, '#ffffff')}${ret(70 + i*4, 11 - i, 1, 2, '#ffffff')}</g>`).join('');
       /* tigela: a boca atrás, o chá e a carta no meio, e a frente por cima de tudo */
       const boca = quadro(33, 11).el(16, 5, 14, 3.6, 'd').borda('o');

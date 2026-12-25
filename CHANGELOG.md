@@ -6,6 +6,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v28 · 25/12/2026
+
+### Novidades
+
+- Tema **Lavanda**, para ocasiões especiais, na categoria Festas: o bule serve o chá, um biscoito mergulha na xícara, e a carta sobe entre as flores que se abrem. Tem papel, envelope, cera, carimbo e animação próprios.
+
+### Mudanças
+
+- **Chocolate e céu** agora é **Chocolate e caramelo**. Saíram a nuvem e o azul: quadradinhos de chocolate e de caramelo pulam na caneca, e a carta sobe do chantili. O papel Calda de caramelo e o envelope Chocolate com caramelo também perderam o azul.
+- **Café, matcha e céu** agora é **Matcha**, e a xícara de café da cena virou uma xícara de matcha.
+- **Boletos:** saíram as faixas de vapor. A xícara vai para o lado, e as contas saem do meio.
+- As cartas já enviadas com esses temas continuam abrindo, com o desenho novo.
+
 ## v27 · 25/12/2026
 
 ### Novidades

@@ -124,9 +124,9 @@ Object.assign(CENAS, {
     }
   },
 
-  /* Boletos: o vapor do café sopra as contas para longe, e a carta estava embaixo delas */
+  /* Boletos: a xícara vai para o lado, as contas saem do meio e a carta estava embaixo delas */
   cafeboletos:{
-    rotulo:'Soprar os boletos', dica:'Toque na xícara de café.', folga:128,
+    rotulo:'Afastar os boletos', dica:'Toque na xícara de café.', folga:128,
     desenhar(){
       const O = '#2a1712';
       const mesa = chaoLargo(-12, 46, '#d9924a') + chaoLargo(-12, 1, '#f2c48f') + [-1, 11, 23].map(y => chaoLargo(y, 1, '#b9742f') + chaoLargo(y + 1, 1, '#e5a968')).join('') + repete(34, (x, i) => [-6, 5, 17, 29].map((y, k) => ret(x + (i*7 + k*13) % 22, y, 5 + (i + k) % 4, 1, '#c98139')).join('')) + chaoLargo(33, 1, '#a3662b');
@@ -138,26 +138,22 @@ Object.assign(CENAS, {
         return bitmap(q.borda('o').rows, {p:n % 3 === 1 ? '#f1e3d0' : '#fcf8f1', s:'#d8c6b2', t:'#b9a08c', k:'#3e201b', b:'#98d0e2', v:'#d9924a', o:O}, 0, 0); };
       const lugares = [[-4,-9,1,0],[24,-13,0,1],[53,-9,1,2],[63,3,0,3],[-7,8,0,4],[9,-3,0,5],[48,0,0,6],[11,15,1,7],[41,14,1,8],[28,10,0,9]];
       const contas = lugares.map(([x, y, d, n]) => `<g class="cs-conta" data-x="${x}" data-y="${y}" style="transform:translate(${x}px,${y}px);transform-box:fill-box;transform-origin:center">${boleto(n, d)}</g>`).join('');
-      /* sopros de vapor: fitas onduladas, mais finas nas pontas */
-      const sopro = v => { const q = quadro(27, 13); for (let x = 0; x < 27; x++) q.r(x, 5 + Math.round(3.2*Math.sin(x/3.6)), 1, x < 3 || x > 23 ? 2 : 4, 'v'); return bitmap(q.vol('v', 'V', 'u').rows, {v:v ? '#c5e6f0' : '#98d0e2', V:'#fcf8f1', u:v ? '#98d0e2' : '#5f9db3'}, 0, 0); };
       const vapor = [0, 1, 2].map(i => `<g class="cs-vapor" style="--i:${i}">${[0, 1, 2, 3, 4].map(j => ret(34 + i*4 + [0, 1, 1, 0, -1][(j + i) % 5], 11 - j - i % 2*3, 1, 1, '#fcf8f1')).join('')}</g>`).join('');
       return mesa + `<g id="cs-env">${cartaDePerto(18, 3)}${C.desenho === 'nenhum' ? '' : lacreDePerto(40, 20, 7, true)}</g>` + contas
-        + Array.from({length:8}, (_, i) => `<g class="cs-sopro" opacity="0">${sopro(i % 2)}</g>`).join('')
         + `<g id="cs-xic" style="transform:translate(28px,2px)">${pires(0, 0)}${bitmap(xicaraDeCima(false), XICARA_COR, 2, 2)}</g>`
         + `<g id="cs-fumaca">${vapor}</g>`;
     },
     async abrir({ok, T, brilho, todos, fora, topo}){
       const x = $('cs-xic'), e = $('cs-env'), r = dado(23);
-      /* a xícara treme e solta o vapor para todos os lados */
-      await ok(anim(x, [{transform:T(28, 2)},{transform:T(27, 2)},{transform:T(29, 2)},{transform:T(28, 2)}], {duration:220, iterations:3, easing:'steps(3)'}));
+      /* a xícara treme e vai para o lado */
+      await ok(anim(x, [{transform:T(28, 2)},{transform:T(27, 2)},{transform:T(29, 2)},{transform:T(28, 2)}], {duration:220, iterations:2, easing:'steps(3)'}));
       $('cs-fumaca').setAttribute('visibility', 'hidden');
-      const sopra = todos('.cs-sopro').map((s, i) => { const a = i*Math.PI/4 + .3, X = Math.round(31 + Math.cos(a)*(40 + fora)), Y = Math.round(6 + Math.sin(a)*34); return ok(anim(s, [{opacity:0, transform:T(31, 6)},{opacity:1, transform:T(Math.round(31 + (X - 31)*.2), Math.round(6 + (Y - 6)*.25)), offset:.2},{opacity:1, transform:T(Math.round(31 + (X - 31)*.7), Math.round(6 + (Y - 6)*.7)), offset:.75},{opacity:0, transform:T(X, Y)}], {duration:1500, delay:i*70, easing:'steps(30)'})); });
-      /* as contas voam, uma depois da outra, para fora da tela */
+      const sai = ok(anim(x, [{transform:T(28, 2)},{transform:T(46, -5), offset:.5},{transform:T(66, -11)}], {duration:900, easing:'steps(24)'}));
+      /* as contas saem do meio, uma depois da outra, para fora da tela */
       const voa = todos('.cs-conta').reverse().map((c, i) => { const X = +c.dataset.x, Y = +c.dataset.y, lado = X < 26 ? -1 : 1, longe = (80 + fora)*lado, sobe = Math.round(-8 - r()*(topo*.4 + 14));
-        return ok(anim(c, [{transform:T(X, Y)},{transform:T(X - lado*2, Y - 2) + ` rotate(${-lado*5}deg)`, offset:.18},{transform:T(X + Math.round(longe*.45), Y + Math.round(sobe*.6)) + ` rotate(${lado*50}deg)`, offset:.6},{transform:T(X + longe, Y + sobe) + ` rotate(${lado*130}deg)`}], {duration:1250, delay:380 + i*110, easing:'steps(34)'})); });
-      await Promise.all([...sopra, ...voa]);
-      /* a xícara abre espaço e a carta aparece inteira */
-      await ok(anim(x, [{transform:T(28, 2)},{transform:T(46, -5), offset:.5},{transform:T(66, -11)}], {duration:800, easing:'steps(22)'}));
+        return ok(anim(c, [{transform:T(X, Y)},{transform:T(X - lado*2, Y - 2) + ` rotate(${-lado*5}deg)`, offset:.18},{transform:T(X + Math.round(longe*.45), Y + Math.round(sobe*.6)) + ` rotate(${lado*50}deg)`, offset:.6},{transform:T(X + longe, Y + sobe) + ` rotate(${lado*130}deg)`}], {duration:1250, delay:450 + i*110, easing:'steps(34)'})); });
+      await Promise.all([sai, ...voa]);
+      /* a carta aparece inteira */
       brilho(40, 18, ['#98d0e2','#fcf8f1','#d9924a']);
       await ok(anim(e, [{transform:'translateY(0)'},{transform:'translateY(-3px)'},{transform:'translateY(0)'}], {duration:420, easing:'steps(6)'})); await wait(480);
     }
