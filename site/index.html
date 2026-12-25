@@ -27,7 +27,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oh+l4T0TfDDVrwV6ZakktuRxaeaF4ol8fwL+yUUanA4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hS202+VVpN3BxxZGPUHFYJG/DMvrWBcM7mBvTq5BOag='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Animada</title>
 <meta property="og:type" content="website">
@@ -1401,7 +1401,7 @@ TEMA_PADRAO["aniversario"]={"papel":"rosa","letra":"bilhete","envelope":"lilas",
 Object.assign(VAZIA, {tema:'basico'}, TEMA_PADRAO.basico || {}, {anim:TEMA_ANIM.basico || 'pomba'});
 /* Categorias do catálogo e do editor. Cada tema fica em uma só; um tema que não
    estiver em nenhuma aparece no fim, em "Outros". */
-const CATEGORIAS = [["Clássicos", ["basico", "classico", "correios", "cartasguardadas", "pergaminho"]], ["Estações", ["ipe", "verao", "folhas", "neve", "depoisdachuva"]], ["Biomas", ["amazoniadia", "amazonianoite", "caatingadia", "caatinganoite", "cerradodia", "cerrado", "cerradonoite", "matadia", "matanoite", "pampadia", "pampanoite", "pantanaldia", "pantanalnoite"]], ["Jardim e quintal", ["botanico", "jardimsecreto", "recomeco", "broto", "banho", "matilde", "sitio", "pitanga", "pitangamadura", "florpitanga", "ameixapistache"]], ["Amor e saudade", ["romance", "amorverao", "correioelegante", "veraopassado", "chuvatriste", "rosaantigo"]], ["Bichos", ["gatinhas", "profundo", "cascudo", "fogueira", "rio"]], ["Magia", ["primavera", "fadas", "gnomos", "bruxa", "noite"]], ["Mesa e casa", ["receita", "cafe", "cafecombolo", "cafematcha", "chocolateceu", "caramelo", "xicara", "boletos"]], ["Festas", ["anonovo", "aniversario", "lavanda", "natal", "orgulho"]], ["Passeios", ["biblioteca", "cinema", "boteco", "trem", "espacial"]], ["Zodíaco", ["aries", "touro", "gemeos", "cancer", "leao", "virgem", "libra", "escorpiao", "sagitario", "capricornio", "aquario", "peixes"]]];
+const CATEGORIAS = [["Clássicos", ["basico", "classico", "correios", "cartasguardadas", "pergaminho"]], ["Estações", ["ipe", "verao", "folhas", "neve", "depoisdachuva"]], ["Biomas", ["amazoniadia", "amazonianoite", "caatingadia", "caatinganoite", "cerradodia", "cerrado", "cerradonoite", "matadia", "matanoite", "pampadia", "pampanoite", "pantanaldia", "pantanalnoite"]], ["Jardim e quintal", ["botanico", "jardimsecreto", "recomeco", "broto", "banho", "matilde", "sitio", "pitanga", "pitangamadura", "florpitanga", "ameixapistache"]], ["Amor e saudade", ["romance", "amorverao", "correioelegante", "veraopassado", "chuvatriste", "rosaantigo"]], ["Bichos", ["gatinhas", "profundo", "cascudo", "fogueira", "rio"]], ["Magia", ["primavera", "fadas", "gnomos", "bruxa", "noite"]], ["Mesa e casa", ["receita", "cafe", "cafecombolo", "cafematcha", "chocolateceu", "caramelo", "xicara", "boletos", "lavanda"]], ["Festas", ["anonovo", "aniversario", "natal", "orgulho"]], ["Passeios", ["biblioteca", "cinema", "boteco", "trem", "espacial"]], ["Zodíaco", ["aries", "touro", "gemeos", "cancer", "leao", "virgem", "libra", "escorpiao", "sagitario", "capricornio", "aquario", "peixes"]]];
 /* Temas antigos: não aparecem mais para escolher, mas continuam aqui para que
    as cartas já enviadas com eles abram com as mesmas cores. */
 const APOSENTADOS = ['outono','inverno'];
@@ -6462,6 +6462,7 @@ function iniciarEditor(){
      /           -> #inicio   (apresentação)
      /escrever   -> #ed       (editor da carta)
      /temas      -> #lab      (catálogo de temas)
+     /temas/passeios, /temas/festas... -> #lab, já na categoria
      /pronta     -> #pronto   (carta pronta: link e downloads)
      /carta#...  -> #scene    (quem recebe: a cena e a carta)
      /termos     -> #termos   (termos de uso)
@@ -6485,6 +6486,10 @@ try { embutida = JSON.parse($('dados').textContent); } catch(e) {}
 const ROTAS = {'/':'inicio', '/escrever':'ed', '/temas':'lab', '/pronta':'pronto', '/carta':'scene', '/termos':'termos', '/privacidade':'politica'};
 const ROTA_DA_TELA = Object.fromEntries(Object.entries(ROTAS).map(([rota, tela]) => [tela, rota]));
 const USA_ROTAS = NO_SITE && !embutida;
+/* /temas/passeios -> "Passeios": cada categoria do catálogo tem o seu endereço */
+const rotaDaCategoria = nome => '/temas/' + nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-');
+const CATEGORIA_DA_ROTA = Object.fromEntries(CATEGORIAS.map(([nome]) => [rotaDaCategoria(nome), nome]));
+for (const r in CATEGORIA_DA_ROTA) ROTAS[r] = 'lab';
 /* "/escrever/" e "/index.html" contam como "/escrever" e "/" */
 const caminho = () => (location.pathname.replace(/\/index\.html$/, '/').replace(/(.)\/+$/, '$1')) || '/';
 const telas = () => [...document.querySelectorAll('body > main')];
@@ -6505,7 +6510,22 @@ function mudarEndereco(rota, replace){
 const TITULOS = {ed:'Escrever uma carta', lab:'Temas', pronto:'Carta pronta', scene:'Chegou uma carta', termos:'Termos de uso', politica:'Privacidade'};
 function darTitulo(){
   const m = telaVisivel(); if (!m) return;
-  document.title = (TITULOS[m.id] ? TITULOS[m.id] + ' · ' : '') + 'Carta Animada';
+  const categoria = m.id === 'lab' && CATEGORIA_DA_ROTA[ROTA_DA_TELA.lab];
+  document.title = (categoria ? categoria + ' · ' : '') + (TITULOS[m.id] ? TITULOS[m.id] + ' · ' : '') + 'Carta Animada';
+}
+/* Escolher uma categoria troca o endereço sem criar um passo no "voltar", que continua saindo do catálogo. */
+$('lab-filtro').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const r = rotaDaCategoria(b.textContent);
+  ROTA_DA_TELA.lab = CATEGORIA_DA_ROTA[r] ? r : '/temas';
+  mudarEndereco(ROTA_DA_TELA.lab, true); darTitulo();
+});
+/* O contrário: deixa marcada a categoria que está no endereço. */
+function categoriaDoEndereco(){
+  if (ROTAS[caminho()] !== 'lab') return;
+  const nome = CATEGORIA_DA_ROTA[caminho()] || 'Todos';
+  const b = [...$('lab-filtro').children].find(x => x.textContent === nome);
+  if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
 }
 new MutationObserver(darTitulo).observe(document.body, {subtree:true, attributes:true, attributeFilter:['hidden']});
 
@@ -6517,7 +6537,7 @@ function mostrarTela(tela){
   if (tela === 'pronto' && !$('endereco').value) tela = 'ed';   /* sem carta finalizada, volta ao editor */
   if (tela === 'scene') tela = 'inicio';                         /* /carta sem carta: vai para o início */
   telas().forEach(m => { if (m.id !== tela) m.hidden = true; });
-  if (tela === 'lab') $('ir-lab').click();
+  if (tela === 'lab') { $('ir-lab').click(); if (USA_ROTAS) categoriaDoEndereco(); }
   else $(tela).hidden = false;
   scrollTo(0, 0);
   return tela;

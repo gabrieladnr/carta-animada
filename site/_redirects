@@ -12,3 +12,26 @@
 /termos/ / 200
 /privacidade / 200
 /privacidade/ / 200
+# Categorias de temas: o nome sem acento e com hífen (testes/verificar.py avisa se faltar alguma).
+/temas/classicos / 200
+/temas/classicos/ / 200
+/temas/estacoes / 200
+/temas/estacoes/ / 200
+/temas/biomas / 200
+/temas/biomas/ / 200
+/temas/jardim-e-quintal / 200
+/temas/jardim-e-quintal/ / 200
+/temas/amor-e-saudade / 200
+/temas/amor-e-saudade/ / 200
+/temas/bichos / 200
+/temas/bichos/ / 200
+/temas/magia / 200
+/temas/magia/ / 200
+/temas/mesa-e-casa / 200
+/temas/mesa-e-casa/ / 200
+/temas/festas / 200
+/temas/festas/ / 200
+/temas/passeios / 200
+/temas/passeios/ / 200
+/temas/zodiaco / 200
+/temas/zodiaco/ / 200

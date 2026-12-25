@@ -152,8 +152,43 @@ def resgate(contexto, base, codigo):
     g.close()
 
 
+def enderecos(contexto, base, tela):
+    """Cada categoria de temas tem o seu endereço: /temas/passeios, /temas/mesa-e-casa..."""
+    marcada = "document.querySelector('#lab-filtro [aria-pressed=true]').textContent"
+    visiveis = "[...document.querySelectorAll('#lab-cartoes .categoria')].filter(s => !s.hidden).map(s => s.getAttribute('aria-label'))"
+    g = abrir(contexto, base + '/temas')
+    nomes = g.evaluate("[...document.querySelectorAll('#lab-filtro button')].map(b => b.textContent)")[1:]
+    conferir(g.evaluate(marcada) == 'Todos' and g.evaluate(visiveis) == nomes, f'{tela}: /temas mostra todas as categorias')
+    rotas = []
+    for nome in nomes:
+        g.locator('#lab-filtro').get_by_role('button', name=nome, exact=True).click()
+        rotas.append(g.evaluate('location.pathname'))
+    conferir(len(set(rotas)) == len(nomes) and all(r.startswith('/temas/') for r in rotas), f'{tela}: escolher a categoria troca o endereço', rotas)
+    g.locator('#lab-filtro').get_by_role('button', name='Todos', exact=True).click()
+    conferir(g.evaluate('location.pathname') == '/temas', f'{tela}: "Todos" volta para /temas')
+    g.close()
+    errados = []
+    for nome, rota in zip(nomes, rotas):
+        g = abrir(contexto, base + rota + ('/' if nome == nomes[0] else ''))
+        if g.evaluate(marcada) != nome or g.evaluate(visiveis) != [nome] or not g.title().startswith(nome + ' · ') or g.evaluate('location.pathname') != rota:
+            errados.append(rota)
+        g.close()
+    conferir(not errados, f'{tela}: cada endereço abre na sua categoria', errados)
+    g = abrir(contexto, base + '/temas/passeios')
+    g.evaluate("document.querySelector('.rodape [data-ir=ed]').click()")
+    g.wait_for_timeout(300)
+    conferir(g.evaluate('location.pathname') == '/escrever', f'{tela}: da categoria para o editor')
+    g.go_back()
+    g.wait_for_timeout(300)
+    conferir(g.evaluate('location.pathname') == '/temas/passeios' and g.evaluate(visiveis) == ['Passeios'], f'{tela}: o voltar do navegador devolve a categoria')
+    g.close()
+    g = contexto.new_page()
+    conferir(g.goto(base + '/temas/nao-existe').status == 404, f'{tela}: categoria que não existe mostra a página 404')
+    g.close()
+
+
 def telas(contexto, base, tela):
-    for rota in ('/', '/escrever', '/temas', '/termos', '/privacidade', '/nao-existe'):
+    for rota in ('/', '/escrever', '/temas', '/temas/passeios', '/termos', '/privacidade', '/nao-existe'):
         g = abrir(contexto, base + rota)
         achados = g.evaluate(PROBLEMAS_DE_TELA)
         conferir(not achados, f'{tela}: {rota} cabe na tela', achados[:5])
@@ -302,6 +337,7 @@ def main():
         for tela, (largura, altura) in TELAS.items():
             contexto = navegador.new_context(viewport={'width': largura, 'height': altura}, permissions=['clipboard-read', 'clipboard-write'])
             telas(contexto, base, tela)
+            enderecos(contexto, base, tela)
             if tela != 'celular pequeno':
                 codigo = percurso(contexto, base, tela)
             if tela == 'celular':

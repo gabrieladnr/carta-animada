@@ -23,7 +23,7 @@ Dentro de `site/`:
 - `404.html`: a página animada para endereços que não existem.
 - `previa.png`: a imagem que aparece ao compartilhar o link.
 - `_headers`: os cabeçalhos de segurança que a Cloudflare manda com cada página.
-- `_redirects`: faz `/temas`, `/escrever` e as outras telas abrirem o `index.html`.
+- `_redirects`: faz `/temas`, `/escrever` e as outras telas abrirem o `index.html`. Cada categoria de temas também tem a sua linha, como `/temas/passeios`.
 
 ## Como mudar o site
 
@@ -52,6 +52,7 @@ Dentro de `site/`:
 | Temas Caramelo, Xícara e Boletos | `oficina/caramelo.py` e `oficina/cenas/12-caramelo-xicara-boletos.js` |
 | Tema Lavanda | `oficina/lavanda.py` e `oficina/cenas/13-lavanda.js` |
 | Envelopes dos cartões de temas, desenhados só perto da tela | `oficina/ajustes/10-cartoes-leves.py` |
+| Endereço de cada categoria de temas | `oficina/ajustes/11-enderecos-das-categorias.py` e `site/_redirects` |
 | Salvar em PDF e em HTML no fim da carta recebida | `oficina/ajustes/9-salvar-na-leitura.py` |
 | A página 404 | `oficina/pagina404.py` |
 

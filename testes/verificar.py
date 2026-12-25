@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -128,6 +129,10 @@ def conferir_publicacao(rotas):
     exigir(config.get('assets', {}).get('not_found_handling') == '404-page', 'wrangler.jsonc: a página 404 não está ligada')
     for tela in ('escrever', 'temas', 'pronta', 'carta', 'termos', 'privacidade'):
         exigir({f'/{tela}', f'/{tela}/'} <= rotas, f'_redirects: faltam os endereços de /{tela}')
+    categorias = json.loads(re.search(r'^const CATEGORIAS = (.*);$', (SITE / 'index.html').read_text(encoding='utf-8'), re.M)[1])
+    esperadas = {'/temas/' + unicodedata.normalize('NFD', nome).encode('ascii', 'ignore').decode().lower().replace(' ', '-') for nome, _ in categorias}
+    achadas = {r.rstrip('/') for r in rotas if r.startswith('/temas/') and r != '/temas/'}
+    exigir(achadas == esperadas and all(r + '/' in rotas for r in esperadas), f'_redirects: as categorias de temas não batem: {sorted(achadas ^ esperadas)}')
 
 
 def conferir_documentos():

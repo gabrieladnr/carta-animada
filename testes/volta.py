@@ -35,7 +35,7 @@ def main():
                     g.wait_for_timeout(700)
                     depois = botao.evaluate(ALTURA)
                     foco = botao.evaluate('b => b === document.activeElement')
-                    ok = abs(depois - antes) <= 2 and foco and g.url.endswith('/temas')
+                    ok = abs(depois - antes) <= 2 and foco and g.url.endswith('/temas' if filtro == 'Todos' else '/temas/zodiaco')
                     print('ok   ' if ok else 'FALHA', f'{largura}px, {filtro}, {tema}, pelo {jeito}: altura {antes} -> {depois}, foco {foco}')
                     if not ok:
                         falhas.append((largura, filtro, jeito))
