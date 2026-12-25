@@ -27,7 +27,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FddsEP6NnnOcbz89+xotAVQQ/WxAENDoVmOePJ86mIo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oT4uikfdhEePNZK1U4c8GOb2rJr48aL82iz6p79j0Ao='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Animada</title>
 <meta property="og:type" content="website">
@@ -156,7 +156,7 @@ button{cursor:pointer}
    <li><b><span>1</span>Escreva</b><p>Nome de quem recebe, saudação, texto, despedida e assinatura. Você pode escolher guardar o rascunho neste navegador.</p></li>
    <li><b><span>2</span>Escolha o visual</b><p>Papel, letra, envelope, cor e desenho do lacre e o tema. Cada tema já vem com uma configuração inicial, e <b class="forte">você pode trocar tudo!</b> A prévia muda enquanto você escolhe.</p></li>
    <li><b><span>3</span>Compartilhe o link</b><p>Finalize a carta e toque em “Copiar link” ou “Compartilhar carta”. Você escolhe por onde enviar o link.</p></li>
-   <li><b><span>4</span>A pessoa abre</b><p>Quem recebe abre o link e escolhe ver a animação ou ir direto à leitura.</p></li>
+   <li><b><span>4</span>A pessoa abre</b><p>Quem recebe abre o link e escolhe ver a animação ou ir direto à leitura. No fim da carta, pode salvar uma cópia em PDF ou com a animação.</p></li>
   </ol>
  </section>
 
@@ -929,6 +929,9 @@ body:has(#scene:not([hidden])) > .rodape{display:none}
 #mini{max-height:60vh;overflow:auto}
 .f-mao#mini .sheet{font-size:21px}
 .after{flex-direction:column;align-items:center;gap:10px;max-width:640px;margin:28px auto 0;display:flex;justify-content:center;opacity:0;transition:opacity .6s 1s}
+.guardar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.guardar-msg{margin:0;max-width:44ch;text-align:center;font-size:15px;line-height:1.45}
+.guardar-msg:empty{display:none}
 .ir-site{display:inline-flex;align-items:center;text-decoration:none}
 .read:not(.show):not(.direta) .rodape{visibility:hidden}
 body:has(#read.bg) #scene{visibility:hidden;transition:visibility 0s .45s}
@@ -1106,7 +1109,8 @@ body:has(#resgatar[open]){overflow:hidden}
 <!-- A carta aberta. aria-live avisa leitores de tela quando o texto aparece. -->
 <section class="read" id="read" aria-live="polite">
  <div id="folha"></div>
- <div class="after"><p class="antigo" id="alerta-legado" hidden>Este link antigo não permite confirmar se a carta está completa. Se a mensagem terminar de repente, peça o link original a quem escreveu.</p><button class="again" id="again">Fechar e ver de novo</button>
+ <div class="after"><p class="antigo" id="alerta-legado" hidden>Este link antigo não permite confirmar se a carta está completa. Se a mensagem terminar de repente, peça o link original a quem escreveu.</p><div class="guardar" role="group" aria-label="Guardar esta carta"><button type="button" class="again" id="ler-pdf">Salvar em PDF</button><button type="button" class="again" id="ler-html">Salvar com a animação (.html)</button></div>
+  <p class="guardar-msg" id="ler-msg" role="status"></p><button class="again" id="again">Fechar e ver de novo</button>
   <a class="again ir-site" href="https://cartaanimada.com.br/">Ir para o site</a>
  </div>
  <footer class="rodape">
@@ -4957,7 +4961,7 @@ function aplicar(recebe){
   $('pombo').setAttribute('aria-label', C.anim === 'pomba' ? 'Receber a carta da pomba branca' : 'Chamar o pombo-correio');
   $('nuvens').hidden = !['pomba','pombo','gato','carteiro','ariranha'].includes(C.anim);
   $('noite').replaceChildren(...[...$('noite').children].filter(e => !e.classList.contains('ceu-preto')));
-  $('again').hidden = C.anim === 'nenhuma';
+  $('again').hidden = C.anim === 'nenhuma'; $('ler-msg').textContent = '';
   $('hint').textContent = {nenhuma:'', correioelegante:'Toque nas bandeirinhas para receber o correio elegante.', panela:'Toque na panela para descobrir a receita.', noel:'Toque no coqueiro para chamar o Papai Noel.', varal:'Toque no varal para acender as bandeirinhas.', cochilo:'Toque nas gatinhas para ver quem acorda.', picole:'Toque no sol para esquentar o dia.', beijaflor:'Toque nas flores para chamar o beija-flor.', mangueira:'Toque na mangueira para refrescar.', tartaruga:'Toque no mar para ver quem chega.', jardim:'Toque na terra para o jardim florescer.', boteco:'Toque no balcão para pedir a sua carta.', baleia:'Toque no mar para chamar a baleia-jubarte.', unicornio:'Toque no céu para chamar o unicórnio.', cupido:'Toque no coração para chamar o cupido.', amorverao:'Toque no coração para chamar o cupido.', caixa:'Toque na caixa de correio para abrir.', pomba:'Toque na pomba branca para receber a carta.', pombo:'Toque no pombo-correio para receber.', gato:'Toque no mato para ver quem encontrou sua carta.', lobo:'Toque na fogueira para chamar o lobo-guará.', carteiro:'Toque para chamar o carteiro.', ariranha:'Toque na água para ver quem traz sua carta.', gatas:'Toque na cama para acordar as gatinhas.', yinyang:'Toque no yin-yang.'}[C.anim];
   const dicas={cafecombolo:['cochilo','Toque no gato para acordá-lo.'],correioelegante:['correioelegante','Toque nas bandeirinhas para receber o correio elegante.']};
   if(dicas[C.tema]?.[0]===C.anim)$('hint').textContent=dicas[C.tema][1];
@@ -5629,6 +5633,55 @@ function medirCarta(){
 }
 new MutationObserver(medirCarta).observe(ed,{attributes:true,attributeFilter:['hidden']});
 
+/* ---- salvar a carta: usado na carta pronta e no fim da carta recebida ---- */
+let levou = false;   /* a pessoa já copiou, compartilhou ou baixou esta carta */
+let dl = null;
+if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+const nomeArq = ext => ('Carta' + (C.para ? ' para ' + C.para : '')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').trim() + '.' + ext;
+async function salvar(nome, data, tipo, msg){
+  if (dl) {
+    try { await dl.save({filename: nome, data}); msg('Pronto: ' + nome); return true; }
+    catch(e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : 'O download não foi feito aqui.'); return false; }
+  }
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], {type:tipo})); a.download = nome;
+    document.body.append(a); a.click(); a.remove();
+    msg('Procure “' + nome + '” nos downloads do aparelho. Se o arquivo não estiver lá, tente em outro navegador.'); return true;
+  } catch(e) { msg('O download não foi feito.'); return false; }
+}
+function montar(){
+  const ini = '<' + '!--INICIO-->', fim = '<' + '!--FIM-->', fs = '</' + 'script>';
+  const i = FONTE.indexOf(ini), j = FONTE.lastIndexOf(fs);
+  if (i < 0 || j < 0) return null;
+  let html = FONTE.slice(i, j + fs.length) + '\n</body>\n' + fim;
+  /* no site a carta está vazia ("null"); no arquivo já baixado, a que veio dentro dele é trocada */
+  const abre = '<script id="dados" type="application/json">', a = html.indexOf(abre), b = html.indexOf('<' + '/script>', a);
+  if (a < 0 || b < 0) return null;
+  const dados = JSON.stringify(C).replace(/</g, '\\u003c');
+  html = html.slice(0, a) + abre + dados + html.slice(b);
+  return '<!DOCTYPE html>\n<html lang="pt-BR">\n' + html + '\n</html>\n';
+}
+function imprimirCarta(msg){
+  if (typeof window.print !== 'function') { msg('Este aplicativo não salva em PDF. Abra a carta no navegador do aparelho e tente de novo.'); return; }
+  document.querySelector('.impressao-carta')?.remove();
+  const pagina = document.createElement('div');
+  pagina.className = 'impressao-carta f-' + C.letra + ' p-' + C.papel;
+  pagina.append(folha(C,true));
+  document.body.append(pagina);
+  const titulo = document.title; document.title = nomeArq('pdf').slice(0, -4);
+  window.addEventListener('afterprint', () => { pagina.remove(); document.title = titulo; }, {once:true});
+  msg('Na janela de impressão, escolha Salvar como PDF. Para preservar as cores, habilite os gráficos de fundo se essa opção aparecer.');
+  window.print();
+}
+const avisoLeitura = t => $('ler-msg').textContent = t;
+$('ler-pdf').addEventListener('click', () => imprimirCarta(avisoLeitura));
+$('ler-html').addEventListener('click', async () => {
+  const html = montar();
+  if (!html) { avisoLeitura('Não consegui montar o arquivo. Abra o link da carta de novo e tente outra vez.'); return; }
+  await salvar(nomeArq('html'), html, 'text/html', avisoLeitura);
+});
+
 /* ---- editor e página de saída ---- */
 /* Prepara o editor: lê o rascunho salvo, desenha as opções (rádios) a
    partir dos catálogos e liga cada campo à carta C. Também prepara o
@@ -6023,7 +6076,6 @@ function iniciarEditor(){
   try { const s0 = JSON.parse(localStorage.getItem('carta-lab')), g = s0 && s0.v === VERSAO_TEMAS ? s0.linhas : null; if (!g && s0) localStorage.removeItem('carta-lab'); if (Array.isArray(g)) { const r = lerTabela(g); if (r.temas) { ultimos = r.temas; aplicarLab(r.temas); desenharCartoes(r.temas); estado('Temas do último teste carregados. Toque em "Ler a planilha" para atualizar.'); } } } catch(e) {}
 
 
-  let levou = false;   /* a pessoa já copiou, compartilhou ou baixou esta carta */
   const escreveu = () => ['texto','saudacao','despedida','assinatura'].some(k => $('f-' + k).value.trim() !== (VAZIA[k] || '').trim());
   $('form').addEventListener('input', () => { levou = false; });
   let clicouEmail = 0;   /* abrir o programa de e-mail não é sair da página */
@@ -6117,52 +6169,16 @@ function iniciarEditor(){
        O arquivo funciona sozinho, abrindo direto na cena.
      - PDF: a janela de impressão do próprio navegador gera o arquivo. */
 
-  /* salvar */
-  let dl = null;
-  if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; }).catch(() => {});
-  const nomeArq = ext => ('Carta' + (C.para ? ' para ' + C.para : '')).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,'').trim() + '.' + ext;
-  async function salvar(nome, data, tipo){
-    if (dl) {
-      try { await dl.save({filename: nome, data}); msg('Pronto: ' + nome); return true; }
-      catch(e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : 'O download não foi feito aqui.'); return false; }
-    }
-    try {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], {type:tipo})); a.download = nome;
-      document.body.append(a); a.click(); a.remove();
-      levou = true; msg('Procure “' + nome + '” nos downloads do aparelho. Se o arquivo não estiver lá, tente em outro navegador.'); return true;
-    } catch(e) { msg('O download não foi feito.'); return false; }
-  }
-  function montar(){
-    const ini = '<' + '!--INICIO-->', fim = '<' + '!--FIM-->', fs = '</' + 'script>';
-    const i = FONTE.indexOf(ini), j = FONTE.lastIndexOf(fs);
-    if (i < 0 || j < 0) return null;
-    let html = FONTE.slice(i, j + fs.length) + '\n</body>\n' + fim;
-    const vaz = '<script id="dados" type="application/json">' + 'null<' + '/script>';
-    const dados = JSON.stringify(C).replace(/</g, '\\u003c');
-    html = html.replace(vaz, () => '<script id="dados" type="application/json">' + dados + '<' + '/script>');
-    return '<!DOCTYPE html>\n<html lang="pt-BR">\n' + html + '\n</html>\n';
-  }
   $('baixar').addEventListener('click', async () => {
     const html = montar();
     if (!html) { msg('Não consegui montar o arquivo. Use "Copiar o HTML".'); $('copiar').hidden = false; return; }
-    if (!await salvar(nomeArq('html'), html, 'text/html')) $('copiar').hidden = false;
+    if (await salvar(nomeArq('html'), html, 'text/html', msg)) levou = true; else $('copiar').hidden = false;
   });
   $('copiar').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(montar()); msg('HTML copiado. Cole num arquivo e salve como .html.'); }
     catch(e) { msg('Não foi possível copiar.'); }
   });
-  $('baixar-pdf').addEventListener('click', () => {
-    document.querySelector('.impressao-carta')?.remove();
-    const pagina = document.createElement('div');
-    pagina.className = 'impressao-carta f-' + C.letra + ' p-' + C.papel;
-    pagina.append(folha(C,true));
-    document.body.append(pagina);
-    const titulo = document.title; document.title = nomeArq('pdf').slice(0, -4);
-    window.addEventListener('afterprint', () => { pagina.remove(); document.title = titulo; }, {once:true});
-    msg('Na janela de impressão, escolha Salvar como PDF. Para preservar as cores, habilite os gráficos de fundo se essa opção aparecer.');
-    window.print();
-  });
+  $('baixar-pdf').addEventListener('click', () => imprimirCarta(msg));
 }
 
 /* ==================================================================

@@ -6,6 +6,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v25 · 25/12/2026
+
+### Novidades
+
+- **Quem recebe pode salvar a carta:** no fim da leitura há dois botões, "Salvar em PDF" e "Salvar com a animação (.html)". Funcionam também na carta aberta pelo arquivo baixado.
+
 ## v24 · 24/12/2026
 
 ### Novidades

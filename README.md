@@ -48,6 +48,7 @@ Dentro de `site/`:
 | Animação do Café com bolo e carimbo da biblioteca | `oficina/ajustes/6-cafe-e-biblioteca.py` |
 | Celular deitado, avisos antes de perder a carta, resgate e títulos das abas | `oficina/ajustes/7-usabilidade.py` |
 | Percurso pelos temas (sequência, pausa e controles) | `oficina/ajustes/8-percurso.py` |
+| Salvar em PDF e em HTML no fim da carta recebida | `oficina/ajustes/9-salvar-na-leitura.py` |
 | A página 404 | `oficina/pagina404.py` |
 
 `oficina/base/v12.html` é a versão 12, o ponto de partida. A montagem aplica as mudanças por cima dela, e o teste a usa para conferir se as cartas antigas ainda abrem.
