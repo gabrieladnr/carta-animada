@@ -100,6 +100,22 @@ def percurso(contexto, base, tela):
         conferir(q.locator('#go').is_visible(), f'{tela}: fechar e ver de novo pelo {origem}')
         q.click('#ler-direto')
         conferir(q.locator('#folha .sheet').is_visible(), f'{tela}: ler sem animação pelo {origem}')
+        # Quem recebe salva a própria cópia, e a cópia abre com a mesma carta
+        with q.expect_download() as espera:
+            q.click('#ler-html')
+        copia = os.path.join(tempfile.mkdtemp(), 'copia.html')
+        espera.value.save_as(copia)
+        conferir('Carta para Ana.html' in q.inner_text('#ler-msg'), f'{tela}: salvar a carta recebida pelo {origem}', q.inner_text('#ler-msg'))
+        r = abrir(contexto, 'file://' + copia)
+        r.click('#ler-direto')
+        conferir(r.inner_text('#folha') == q.inner_text('#folha') and not r.erros, f'{tela}: a cópia salva pelo {origem} abre igual', r.erros)
+        r.close()
+        q.evaluate("void (window.print = () => { window.impressa = document.title + '|' + document.querySelector('.impressao-carta').textContent; dispatchEvent(new Event('afterprint')); })")
+        q.click('#ler-pdf')
+        impressa = q.evaluate('window.impressa')
+        conferir(impressa.startswith('Carta para Ana|') and 'Primeiro parágrafo.' in impressa, f'{tela}: PDF da carta recebida pelo {origem}', impressa)
+        achados = q.evaluate(PROBLEMAS_DE_TELA)
+        conferir(not achados, f'{tela}: o fim da carta aberta pelo {origem} cabe na tela', achados)
         conferir(not q.erros, f'{tela}: abrir pelo {origem} sem erros na página', q.erros)
         q.close()
     return codigo

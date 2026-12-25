@@ -438,6 +438,7 @@ exec(open('ajustes/5-volta-ao-tema.py',encoding='utf-8').read())
 exec(open('ajustes/6-cafe-e-biblioteca.py',encoding='utf-8').read())
 exec(open('ajustes/7-usabilidade.py',encoding='utf-8').read())
 exec(open('ajustes/8-percurso.py',encoding='utf-8').read())
+exec(open('ajustes/9-salvar-na-leitura.py',encoding='utf-8').read())
 # --- hash da CSP: precisa bater com o script novo
 i=s.rindex('<script>')+8;j=s.rindex('</script>')
 h=base64.b64encode(hashlib.sha256(s[i:j].encode()).digest()).decode()
