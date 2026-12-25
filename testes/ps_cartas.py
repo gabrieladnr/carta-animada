@@ -22,10 +22,13 @@ TELAS = {
 }
 DICAS = {'caramelo': ['Toque no lacre'], 'xicara': ['Toque no carimbo'], 'boletos': ['Toque na xícara', 'Toque no lacre']}
 MEDIR = """() => {
-  const q = s => document.querySelector(s).getBoundingClientRect(), c = q('#carta'), fim = q('#carta p:last-child');
+  const q = s => document.querySelector(s).getBoundingClientRect(), c = q('#carta');
   const marca = [...document.querySelectorAll('#palco img')].pop().getBoundingClientRect();
+  // caixa de cada linha escrita (não do parágrafo, que ocupa a largura toda da folha)
+  const linhas = [...document.querySelectorAll('#carta p')].flatMap(p => { const r = document.createRange(); r.selectNodeContents(p); return [...r.getClientRects()]; });
+  const encosta = linhas.some(l => l.right > marca.left && l.left < marca.right && l.bottom > marca.top && l.top < marca.bottom);
   return {esq: c.left, dir: c.right, topo: c.top, base: marca.bottom, larg: innerWidth, alt: innerHeight,
-    folga: marca.top - fim.bottom, menu: q('nav').bottom, faltam: [...document.images].filter(i => !i.naturalWidth).map(i => i.src)};
+    encosta, linhas: linhas.length, menu: q('nav').bottom, faltam: [...document.images].filter(i => !i.naturalWidth).map(i => i.src)};
 }"""
 problemas = []
 
@@ -69,7 +72,7 @@ def conferir(navegador, base, tela, opcoes, cena, calmo=False):
         exigir((m['larg'], m['alt']) == (largura, altura), f"{onde}: a tela esticou para {m['larg']}x{m['alt']}")
         exigir(m['esq'] >= 0 and m['dir'] <= largura, f'{onde}: a carta sai pelos lados')
         exigir(m['topo'] >= m['menu'] and m['base'] <= altura, f'{onde}: a carta sai por cima ou por baixo')
-        exigir(m['folga'] >= 0, f'{onde}: o texto encosta na assinatura')
+        exigir(m['linhas'] >= 4 and not m['encosta'], f'{onde}: o texto encosta na assinatura')
         exigir(not m['faltam'], f"{onde}: imagens que não abriram: {m['faltam']}")
         g.locator('#denovo').click()
         esperar(g, "document.querySelector('#carta p').style.visibility === 'hidden'", 10)
