@@ -44,7 +44,7 @@ def medir():
                     tempos.append(g.evaluate("performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0") / 1000)
             elementos[rota] = g.evaluate("document.querySelectorAll('*').length")
             titulos[rota] = g.evaluate("[...document.querySelectorAll('h1')].filter(h => h.checkVisibility()).length")
-            linhas.append((f'Elementos em `{rota}`', elementos[rota], '', {'/temas': 20000}.get(rota, 5000), {'/temas': 75000}.get(rota, 16000), 0))
+            linhas.append((f'Elementos em `{rota}`', elementos[rota], '', {'/temas': 20000}.get(rota, 5000), {'/temas': 21000}.get(rota, 16000), 0))
         linhas.insert(2, ('Primeira pintura, processador 4× mais lento, sem contar as fontes', sorted(tempos)[1], 's', 1.8, 1.8, 1))
         linhas.append(('Telas sem título principal (`<h1>`) único', sum(n != 1 for n in titulos.values()), '', 0, 0, 0))
         g.goto(base + '/escrever')

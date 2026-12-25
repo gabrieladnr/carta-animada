@@ -834,5 +834,38 @@
    "para": "Para Ana",
    "texto": "24 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
   }
+ },
+ "caramelo": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV5BEdhYmk0BSUYOk5OQcOnw6NvIGUgY2Fmw6kg4p2k77iPJv4",
+  "aparece": {
+   "tema": "caramelo",
+   "estilo": "f-serifa p-fiocaramelo",
+   "animacao": "cena-sitio:Derramar o caramelo",
+   "dica": "Toque na colher de caramelo.",
+   "para": "Para Ana",
+   "texto": "25 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "xicara": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV5BEdhYmk1ACYZO09PQcOnw6NvIGUgY2Fmw6kg4p2k77iPI5O",
+  "aparece": {
+   "tema": "xicara",
+   "estilo": "f-mao p-marcaxicara",
+   "animacao": "cena-sitio:Levantar a xícara",
+   "dica": "Toque na xícara: ela deixou uma marca.",
+   "para": "Para Ana",
+   "texto": "25 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
+ },
+ "boletos": {
+  "codigo": "6FBIyz8DQW5hDFF1ZXJpZGEgQW5hLDV5BEdhYmk2AyUYPFBQQcOnw6NvIGUgY2Fmw6kg4p2k77iPNPC",
+  "aparece": {
+   "tema": "boletos",
+   "estilo": "f-maquina p-boletocarinho",
+   "animacao": "cena-sitio:Soprar os boletos",
+   "dica": "Toque na xícara de café.",
+   "para": "Para Ana",
+   "texto": "25 de dezembro de 2026Querida Ana,Ação e café ❤️Com carinho,Gabi"
+  }
  }
 }

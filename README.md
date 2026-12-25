@@ -49,6 +49,8 @@ Dentro de `site/`:
 | Animação do Café com bolo e carimbo da biblioteca | `oficina/ajustes/6-cafe-e-biblioteca.py` |
 | Celular deitado, avisos antes de perder a carta, resgate e títulos das abas | `oficina/ajustes/7-usabilidade.py` |
 | Percurso pelos temas (sequência, pausa e controles) | `oficina/ajustes/8-percurso.py` |
+| Temas Caramelo, Xícara e Boletos | `oficina/caramelo.py` e `oficina/cenas/12-caramelo-xicara-boletos.js` |
+| Envelopes dos cartões de temas, desenhados só perto da tela | `oficina/ajustes/10-cartoes-leves.py` |
 | Salvar em PDF e em HTML no fim da carta recebida | `oficina/ajustes/9-salvar-na-leitura.py` |
 | A página 404 | `oficina/pagina404.py` |
 

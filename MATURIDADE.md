@@ -34,14 +34,14 @@ Medidas de 25/12/2026, feitas por `testes/medir.py`.
 
 | Medida | Valor | Meta |
 | --- | --- | --- |
-| Peso da página, sem compressão | 922 KB | até 1.000 KB |
-| Peso da página, comprimida (gzip) | 242 KB | até 300 KB |
+| Peso da página, sem compressão | 957 KB | até 1.000 KB |
+| Peso da página, comprimida (gzip) | 251 KB | até 300 KB |
 | Primeira pintura, processador 4× mais lento, sem contar as fontes | 0,1 s | até 1,8 s |
-| Elementos em `/` | 15.200 | até 5.000 ⚠️ |
-| Elementos em `/escrever` | 15.200 | até 5.000 ⚠️ |
-| Elementos em `/temas` | 74.788 | até 20.000 ⚠️ |
+| Elementos em `/` | 15.597 | até 5.000 ⚠️ |
+| Elementos em `/escrever` | 15.597 | até 5.000 ⚠️ |
+| Elementos em `/temas` | 18.836 | até 20.000 |
 | Telas sem título principal (`<h1>`) único | 0 | até 0 |
-| Temas disponíveis | 76 | — |
+| Temas disponíveis | 79 | — |
 <!-- medidas:fim -->
 
 As medidas são feitas num servidor local, com o tamanho de tela de um celular. A primeira pintura não inclui a internet nem as fontes, então no uso real ela demora mais. A coluna "Meta" diz aonde queremos chegar; ⚠️ marca o que ainda não chegou lá.
@@ -59,7 +59,7 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 | Segurança | Conferir a verificação em duas etapas nas contas do GitHub, da Cloudflare e do registro do domínio | #2 | P1 |
 | Testes | Abrir e escrever uma carta num celular de verdade, no Android e no iPhone | #3 | P1 |
 | Testes | Conferir o PDF e repetir os testes no Firefox e no Safari (WebKit) | #7 | P2 |
-| Peso | Desenhar os cartões de temas só quando aparecem na tela | #8 | P2 |
+| ~~Peso~~ | ~~Desenhar os cartões de temas só quando aparecem na tela~~ (25/12/2026) | #8 | ~~P2~~ |
 | Peso | Montar o editor só quando a pessoa vai escrever, para aliviar a página inicial | #9 | P3 |
 | Navegação | Decidir se o tema passa a ser a primeira escolha visual | #10 | P2 |
 | Design | Revisar as miniaturas dos papéis, a começar pelo Areia | #11 | P2 |
@@ -85,3 +85,4 @@ Cada pendência tem uma issue no GitHub, com objetivo, checklist e como conferir
 | 24/12/2026 | v24 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 25/12/2026 | v25 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
 | 25/12/2026 | v26 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
+| 25/12/2026 | v27 | 3,4 | 3 | 3 | 4 | 3 | 4 | 3 | 3 | 4 |
