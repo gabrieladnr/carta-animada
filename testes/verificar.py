@@ -106,7 +106,7 @@ def conferir_arquivos():
         lista = [str(p.relative_to(RAIZ)) for p in RAIZ.rglob('*') if p.is_file() and '.git' not in p.parts and 'node_modules' not in p.parts]
     for nome in lista:
         caminho = RAIZ / nome
-        if not caminho.is_file() or caminho.suffix in {'.png', '.zip'}:
+        if not caminho.is_file() or caminho.suffix in {'.png', '.webp', '.woff2', '.zip'}:
             continue
         exigir(not re.match(r'\.env|\.dev\.vars', caminho.name), f'{nome}: arquivo de senhas não pode ir para o repositório')
         texto = re.sub(r'base64,[A-Za-z0-9+/=]+', '', caminho.read_text(encoding='utf-8', errors='replace'))
