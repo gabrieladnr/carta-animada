@@ -6,6 +6,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). As 
 
 Nada por enquanto.
 
+## v27 · 25/12/2026
+
+### Novidades
+
+- Três temas novos em Mesa e casa, feitos a partir das cartas animadas da P.S. escrito com cuidado, cada um com papel, carimbo e animação próprios:
+  - **Caramelo:** o fio de caramelo cai da colher, vira cera, e o sinete marca o lacre.
+  - **Xícara:** a marca de café deixada no envelope roda, ganha tinta e vira carimbo. Depois a carta vira e mostra o lacre.
+  - **Boletos:** o vapor do café sopra as contas para longe, e a carta estava embaixo delas.
+- Dois envelopes novos, Céu com café e Caramelo com café, que servem para qualquer carta. Nas três animações, o envelope, a cera e o carimbo são os que a pessoa escolheu.
+
+### Mudanças
+
+- **Página de temas mais leve:** o envelope de cada cartão só é desenhado quando chega perto da tela. Ao abrir no celular, a página passou de cerca de 75 mil para menos de 20 mil elementos.
+
 ## v26 · 25/12/2026
 
 ### Mudanças
