@@ -56,6 +56,14 @@ def tema(g):
 
 def controles(contexto, base, tela):
     g = abrir(contexto, base + '/temas')
+    linha = g.evaluate("""() => { const [a, b] = ['#percurso-comecar', '#lab-filtro button'].map(q => document.querySelector(q).getBoundingClientRect());
+      return Math.abs((a.top + a.bottom - b.top - b.bottom) / 2) < 3 && a.right <= b.left; }""")
+    conferir(linha, f'{tela}: o botão fica na mesma linha das categorias')
+    g.locator('#lab-filtro button', has_text='Mesa e casa').click()
+    g.wait_for_timeout(200)
+    a, b = g.locator('#percurso-comecar').bounding_box(), g.locator('#lab-filtro button', has_text='Mesa e casa').bounding_box()
+    conferir(a['x'] >= 0 and b['x'] + b['width'] <= g.viewport_size['width'] and (abs(a['y'] - b['y']) > 40 or a['x'] + a['width'] <= b['x']), f'{tela}: com "Mesa e casa" escolhida, os dois botões aparecem', (a, b))
+    filtrar(g, 'Todos')
     nomes = g.evaluate("[...document.querySelectorAll('.cartao h3')].map(h => h.textContent)")
     g.click('#percurso-comecar')
     conferir(tema(g) == nomes[0] and f'1 de {len(nomes)}' in g.inner_text('#percurso-conta'), f'{tela}: começa no primeiro de todos os temas')
@@ -93,7 +101,7 @@ def controles(contexto, base, tela):
     # Uma categoria só, até o fim
     g = abrir(contexto, base + '/temas')
     filtrar(g, 'Festas')
-    conferir('Festas' in g.inner_text('#percurso-comecar'), f'{tela}: o botão acompanha a categoria')
+    conferir('Festas' in g.get_attribute('#percurso-comecar', 'aria-label'), f'{tela}: o botão acompanha a categoria')
     quantos = g.locator('.cartao:visible').count()
     g.click('#percurso-comecar')
     conferir(f'1 de {quantos} · Festas' in g.inner_text('#percurso-conta'), f'{tela}: percurso de uma categoria')

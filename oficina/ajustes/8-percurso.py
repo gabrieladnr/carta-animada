@@ -33,9 +33,10 @@ troca("  if (C.papel !== 'sementes' || !read.classList.contains('on')) return;",
   if (PAUSA) { clearTimeout(ramoTempo); ramoInicio += 250; ramoTempo = setTimeout(crescerRamo, 250); return; }""")
 troca("let ramoInicio = 0, ramoAltura = 0, ramoTempo;\nnew MutationObserver","new MutationObserver")
 
-# --- Página de temas: o convite, que acompanha a categoria escolhida
-troca(""" <div class="filtro" id="lab-filtro\"""",""" <div class="acts percurso-convite"><button type="button" class="btn" id="percurso-comecar"></button></div>
- <div class="filtro" id="lab-filtro\"""")
+# --- Página de temas: o convite abre a linha das categorias e acompanha a que foi escolhida.
+# No celular ele fica parado à esquerda, enquanto as categorias rolam para o lado.
+troca(""" <div class="filtro" id="lab-filtro" role="group" aria-label="Mostrar temas da categoria"></div>""",""" <div class="linha-categorias"><button type="button" class="btn" id="percurso-comecar">▶ <span class="convite-curto">Animações</span><span class="convite-longo"></span></button>
+ <div class="filtro" id="lab-filtro" role="group" aria-label="Mostrar temas da categoria"></div></div>""")
 
 # --- A barra de controles, embaixo da cena
 def icone(d): return '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="'+d+'"/></svg>'
@@ -56,7 +57,16 @@ troca('<div class="fly" id="fly" aria-hidden="true"></div>','''<div class="fly" 
  <button type="button" class="back-ed" id="percurso-fechar" aria-label="Fechar o percurso" title="Fechar o percurso" hidden>×</button>
 </section>''')
 troca("/* Na cena de quem recebe, o rodapé sai de cena","""/* Percurso pelos temas: a barra fica embaixo, com cores fixas, e a cena e a carta param acima dela (--barra é a altura) */
-.percurso-convite{margin:0 0 18px}
+.linha-categorias{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.linha-categorias .filtro{display:contents}
+#percurso-comecar{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;font-size:15px;line-height:1.2}
+.convite-curto{display:none}
+@media(max-width:620px){
+ .linha-categorias{position:sticky;top:10px;z-index:4;flex-wrap:nowrap;align-items:center;margin:0 -12px 20px;padding:10px 0 10px 12px;background:var(--bg)}
+ .lab .linha-categorias .filtro{display:flex;position:relative;top:auto;flex:1;min-width:0;margin:0;padding:3px 12px 3px 3px}
+ #percurso-comecar{flex:none;padding:8px 14px}
+ .convite-curto{display:inline}.convite-longo{display:none}
+}
 .percurso{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px 16px;padding:14px 20px max(12px,env(safe-area-inset-bottom));background:var(--areia);color:var(--pedra)}
 .percurso-anda{position:absolute;inset:0 0 auto;height:4px;background:#5a3a2933}
 .percurso-anda i{display:block;height:100%;background:var(--pedra)}
@@ -92,7 +102,9 @@ troca("  const voltarLab = document.createElement('button');",r"""  /* ---- perc
   const barra = $('percurso');
   let catalogo = [], passos = [], passo = 0, acabou = false, minhaCarta = null;
   function convidar(categoria){
-    $('percurso-comecar').textContent = categoria === 'Todos' ? '▶ Ver todas as animações em sequência' : '▶ Ver em sequência: ' + categoria;
+    const todas = categoria === 'Todos';
+    document.querySelector('.convite-longo').textContent = todas ? 'Ver todas as animações' : 'Ver animações: ' + categoria;
+    $('percurso-comecar').setAttribute('aria-label', todas ? 'Animações: ver todas as animações em sequência' : 'Animações: ver animações: ' + categoria);
   }
   $('lab-filtro').addEventListener('click', e => { const b = e.target.closest('button'); if (b) convidar(b.textContent); });
   function botaoPausa(){

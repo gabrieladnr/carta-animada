@@ -27,7 +27,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oT4uikfdhEePNZK1U4c8GOb2rJr48aL82iz6p79j0Ao='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EXfQo9gEuJipgb9B/GJvjEGq/q4paOrVBl+oYYEdHHc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Animada</title>
 <meta property="og:type" content="website">
@@ -303,8 +303,8 @@ button{cursor:pointer}
   <div class="acts" style="margin-top:10px"><button type="button" class="btn" id="lab-aplicar">Aplicar o que colei</button></div>
  </details>
  </div>
- <div class="acts percurso-convite"><button type="button" class="btn" id="percurso-comecar"></button></div>
- <div class="filtro" id="lab-filtro" role="group" aria-label="Mostrar temas da categoria"></div>
+ <div class="linha-categorias"><button type="button" class="btn" id="percurso-comecar">▶ <span class="convite-curto">Animações</span><span class="convite-longo"></span></button>
+ <div class="filtro" id="lab-filtro" role="group" aria-label="Mostrar temas da categoria"></div></div>
  <div id="lab-cartoes"></div>
 </main>
 
@@ -660,7 +660,16 @@ button{cursor:pointer}
 .rodape a{color:inherit;text-underline-offset:3px}
 .rodape a:hover{opacity:1;text-decoration-thickness:2px}
 /* Percurso pelos temas: a barra fica embaixo, com cores fixas, e a cena e a carta param acima dela (--barra é a altura) */
-.percurso-convite{margin:0 0 18px}
+.linha-categorias{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.linha-categorias .filtro{display:contents}
+#percurso-comecar{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;font-size:15px;line-height:1.2}
+.convite-curto{display:none}
+@media(max-width:620px){
+ .linha-categorias{position:sticky;top:10px;z-index:4;flex-wrap:nowrap;align-items:center;margin:0 -12px 20px;padding:10px 0 10px 12px;background:var(--bg)}
+ .lab .linha-categorias .filtro{display:flex;position:relative;top:auto;flex:1;min-width:0;margin:0;padding:3px 12px 3px 3px}
+ #percurso-comecar{flex:none;padding:8px 14px}
+ .convite-curto{display:inline}.convite-longo{display:none}
+}
 .percurso{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px 16px;padding:14px 20px max(12px,env(safe-area-inset-bottom));background:var(--areia);color:var(--pedra)}
 .percurso-anda{position:absolute;inset:0 0 auto;height:4px;background:#5a3a2933}
 .percurso-anda i{display:block;height:100%;background:var(--pedra)}
@@ -1374,7 +1383,7 @@ TEMA_PADRAO["aniversario"]={"papel":"rosa","letra":"bilhete","envelope":"lilas",
 Object.assign(VAZIA, {tema:'basico'}, TEMA_PADRAO.basico || {}, {anim:TEMA_ANIM.basico || 'pomba'});
 /* Categorias do catálogo e do editor. Cada tema fica em uma só; um tema que não
    estiver em nenhuma aparece no fim, em "Outros". */
-const CATEGORIAS = [["Clássicos", ["basico", "classico", "correios", "cartasguardadas", "pergaminho"]], ["Estações", ["ipe", "verao", "folhas", "neve", "depoisdachuva"]], ["Biomas", ["amazoniadia", "amazonianoite", "caatingadia", "caatinganoite", "cerradodia", "cerrado", "cerradonoite", "matadia", "matanoite", "pampadia", "pampanoite", "pantanaldia", "pantanalnoite"]], ["Jardim e quintal", ["botanico", "jardimsecreto", "recomeco", "broto", "banho", "matilde", "sitio", "pitanga", "pitangamadura", "florpitanga", "ameixapistache"]], ["Amor e saudade", ["romance", "amorverao", "correioelegante", "veraopassado", "chuvatriste", "rosaantigo"]], ["Bichos", ["gatinhas", "profundo", "cascudo", "fogueira", "rio"]], ["Magia", ["primavera", "fadas", "gnomos", "bruxa", "noite"]], ["Mesa e casa", ["receita", "cafe", "cafecombolo", "cafematcha", "chocolateceu", "boteco"]], ["Festas", ["anonovo", "aniversario", "natal", "orgulho"]], ["Passeios", ["biblioteca", "cinema", "trem", "espacial"]], ["Zodíaco", ["aries", "touro", "gemeos", "cancer", "leao", "virgem", "libra", "escorpiao", "sagitario", "capricornio", "aquario", "peixes"]]];
+const CATEGORIAS = [["Clássicos", ["basico", "classico", "correios", "cartasguardadas", "pergaminho"]], ["Estações", ["ipe", "verao", "folhas", "neve", "depoisdachuva"]], ["Biomas", ["amazoniadia", "amazonianoite", "caatingadia", "caatinganoite", "cerradodia", "cerrado", "cerradonoite", "matadia", "matanoite", "pampadia", "pampanoite", "pantanaldia", "pantanalnoite"]], ["Jardim e quintal", ["botanico", "jardimsecreto", "recomeco", "broto", "banho", "matilde", "sitio", "pitanga", "pitangamadura", "florpitanga", "ameixapistache"]], ["Amor e saudade", ["romance", "amorverao", "correioelegante", "veraopassado", "chuvatriste", "rosaantigo"]], ["Bichos", ["gatinhas", "profundo", "cascudo", "fogueira", "rio"]], ["Magia", ["primavera", "fadas", "gnomos", "bruxa", "noite"]], ["Mesa e casa", ["receita", "cafe", "cafecombolo", "cafematcha", "chocolateceu"]], ["Festas", ["anonovo", "aniversario", "natal", "orgulho"]], ["Passeios", ["biblioteca", "cinema", "boteco", "trem", "espacial"]], ["Zodíaco", ["aries", "touro", "gemeos", "cancer", "leao", "virgem", "libra", "escorpiao", "sagitario", "capricornio", "aquario", "peixes"]]];
 /* Temas antigos: não aparecem mais para escolher, mas continuam aqui para que
    as cartas já enviadas com eles abram com as mesmas cores. */
 const APOSENTADOS = ['outono','inverno'];
@@ -5996,7 +6005,9 @@ function iniciarEditor(){
   const barra = $('percurso');
   let catalogo = [], passos = [], passo = 0, acabou = false, minhaCarta = null;
   function convidar(categoria){
-    $('percurso-comecar').textContent = categoria === 'Todos' ? '▶ Ver todas as animações em sequência' : '▶ Ver em sequência: ' + categoria;
+    const todas = categoria === 'Todos';
+    document.querySelector('.convite-longo').textContent = todas ? 'Ver todas as animações' : 'Ver animações: ' + categoria;
+    $('percurso-comecar').setAttribute('aria-label', todas ? 'Animações: ver todas as animações em sequência' : 'Animações: ver animações: ' + categoria);
   }
   $('lab-filtro').addEventListener('click', e => { const b = e.target.closest('button'); if (b) convidar(b.textContent); });
   function botaoPausa(){
